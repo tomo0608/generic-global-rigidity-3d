@@ -92,5 +92,5 @@ local rank algorithm.
 
 The formalization uses Lean and mathlib. The bit cost of an individual rank
 query relies on van Dobben de Bruyn and Tyomkyn, Theorem 3.2. Neither main
-equivalence uses this bound. The higher-dimensional extension in Section 9 and Section 12 are outside the formalization.
+equivalence uses this bound. Section 12 is outside the formalization. Its four-dimensional Harary graph example has a separate [finite check](checks/check_c18.py).
 Conjecture 20 remains open.

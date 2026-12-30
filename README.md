@@ -28,8 +28,9 @@ The [audit](AuditEuclidean3.lean) also checks private helpers in the Euclidean3 
 Use `LEAN_NUM_THREADS=2 python3 verify.py` to limit parallelism on a memory-constrained machine.
 
 The separate example checks are listed in [Rigidity.lean](Rigidity.lean).
+Run `python3 checks/check_c18.py` to verify the four-dimensional deletion ranks of the Harary graph on 18 vertices.
 The formal proofs do not include the bit cost of an individual rank query
-or the higher-dimensional arguments in Sections 9 and 12. Conjecture 20 is open.
+or the higher-dimensional arguments in Section 12. Conjecture 20 is open.
 
 ## AI assistance
 

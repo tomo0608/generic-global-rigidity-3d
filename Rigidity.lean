@@ -18,6 +18,7 @@ Section 12 are on paper. Conjecture 20 is open.
 
 Run the finite checks with Python 3.9 or later from the same directory.
 
+    python3 checks/check_c18.py
     python3 checks/check_core.py
     python3 checks/check_torso.py
     python3 checks/check_hinges.py
