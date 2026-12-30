@@ -1,0 +1,4 @@
+.lake/
+__pycache__/
+audit-local.log
+.DS_Store

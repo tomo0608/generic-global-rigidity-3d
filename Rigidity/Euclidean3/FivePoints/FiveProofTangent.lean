@@ -1,0 +1,93 @@
+import Rigidity.Euclidean3.FivePoints.FiveProofInside
+
+/-! Tangent differentiation at an internal vertex. The first derivative
+gives a bilinear identity on all motions. Subtracting its polarization
+from the second derivative isolates the mixed polar coefficient. -/
+noncomputable section
+open Finset Matrix
+open scoped Classical
+namespace Rigidity.E3.FiveProof
+variable {n : ℕ} {G : Graph n} {S V : Finset (Fin n)} {p q r : Config n 4}
+  {v i j w : Fin n} {A : Mat4}
+
+def along (p q : Config n 4) (v i j : Fin n) :=
+  sigma p q v j • p i - sigma p q v i • p j
+
+lemma tangent (hp : AlgebraicGeneric p) (c : Minimal G V S p) (hv : v ∈ S)
+    (test : ExtTest G V S p v) (hi : i ∈ S.erase v) (hj : j ∈ S.erase v)
+    (hw : w ∈ nbr G V v) (m : Motion (restrict G V) p q) :
+    sigma p q v j * sigma p q i w = sigma p q v i * sigma p q j w ∧
+    ∃ R : Rule, ∃ r, Motion (restrict G V) p r ∧
+      R.relate (sigma p q i w) (sigma p r i w) ∧ R.relate (sigma p q j w) (sigma p r j w) ∧
+      R.relate (sigma p q v i) (sigma p r v i - sigma p q v i * sigma p q i j) ∧
+      R.relate (sigma p q v j) (sigma p r v j + sigma p q v j * sigma p q i j) := by
+  let x := along p q v i j
+  obtain ⟨A,f⟩ := c.aff.1 q m
+  have niv := (mem_erase.mp hi).1
+  have njv := (mem_erase.mp hj).1
+  have nwv := (mem_erase.mp (nbr_subset hw)).1
+  have is := (mem_erase.mp hi).2
+  have js := (mem_erase.mp hj).2
+  have e (k) (hk : k ∈ S) : p k ⬝ᵥ polar A (p v) = sigma p q v k := by
+    rw [polar_eval,sigma,f _ hk,f v hv,add_comm]
+  have z : x ⬝ᵥ polar A (p v) = 0 := by
+    rw [show x = along p q v i j from rfl,along,sub_dotProduct,smul_dotProduct,smul_dotProduct,e i is,e j js,
+      smul_eq_mul,smul_eq_mul,mul_comm,sub_self]
+  obtain ⟨R,dq,dA,dv,dp,d,da⟩ := ruleAt hp v x q A
+  have ms := derivative_delete (restrict_motion m v) dp d
+  have fs : Fits (S.erase v) p (Function.update dq v 0) dA := derivative_fits
+    (fun k hk => f k (mem_erase.mp hk).2) (not_mem_erase v S) dp d da
+  have zq : quadratic A (p v) = 0 := by rw [quadratic,← f v hv]; exact m.1 v
+  have u := diff_quad da dv zq
+  rw [z,add_zero] at u
+  let r := Function.update (Function.update dq v 0) v (dA *ᵥ p v)
+  have mr : Motion (restrict G V) p r := test _ _ ms fs u
+  have ev : dq v = A *ᵥ x + dA *ᵥ p v := Rule.vecEq (d v) (Rule.mv da dv) (f v hv)
+  have ev' : dq v = A *ᵥ x + r v := by simpa [r] using ev
+  have other (k) (ne : k ≠ v) : dq k = r k := by simp [r,ne]
+  have rel (k) (ne : k ≠ v) :
+      R.relate (sigma p q v k) (sigma p r v k + (x ⬝ᵥ q k + p k ⬝ᵥ A *ᵥ x)) := by
+    have t := R.add (Rule.dot dv (d k)) (Rule.dot (dp k ne) (d v))
+    rw [ev',other k ne,dotProduct_add,zero_dotProduct,add_zero] at t
+    unfold sigma
+    convert t using 1
+    ring
+  have fix (k) (ne : k ≠ v) : R.relate (sigma p q k w) (sigma p r k w) := by
+    have t := R.add (Rule.dot (dp k ne) (d w)) (Rule.dot (dp w nwv) (d k))
+    simpa only [sigma,other k ne,other w nwv,zero_dotProduct,add_zero] using t
+  refine ⟨?_,R,r,mr,fix i niv,fix j njv,?_,?_⟩
+  · have adj : (restrict G V).Adj v w := ⟨c.sub hv,mem_filter.mp hw⟩
+    have t := Rule.eqZero (rel w nwv) (m.2 _ _ adj)
+    rw [mr.2 _ _ adj,zero_add] at t
+    simp only [x,along,sub_dotProduct,smul_dotProduct,mulVec_sub,mulVec_smul,dotProduct_sub,
+      dotProduct_smul,smul_eq_mul,← f i is,← f j js] at t
+    unfold sigma
+    unfold sigma at t; linear_combination t
+  · convert rel i niv using 1
+    simp only [x,along,sub_dotProduct,smul_dotProduct,mulVec_sub,mulVec_smul,dotProduct_sub,
+      dotProduct_smul,smul_eq_mul,← f i is,← f j js,m.1 i,sigma]
+    ring
+  · convert rel j njv using 1
+    simp only [x,along,sub_dotProduct,smul_dotProduct,mulVec_sub,mulVec_smul,dotProduct_sub,
+      dotProduct_smul,smul_eq_mul,← f i is,← f j js,m.1 j,sigma]
+    ring
+
+lemma fixed_inside (hp : AlgebraicGeneric p) (c : Minimal G V S p) (hv : v ∈ S)
+    (test : ExtTest G V S p v) (hi : i ∈ S.erase v) (hj : j ∈ S.erase v)
+    (hw : w ∈ nbr G V v) (m : Motion (restrict G V) p q)
+    (nj : sigma p q v j ≠ 0) (nij : sigma p q i j ≠ 0) :
+    sigma p q i w = 0 := by
+  obtain ⟨eq,R,r,mr,x,y,u,t⟩ := tangent hp c hv test hi hj hw m
+  have z := R.unique (R.mul t x) (show R.relate (sigma p q v j * sigma p q i w) _ by
+    rw [eq]; exact R.mul u y)
+  have a := (tangent hp c hv test hi hj hw mr).1
+  have b := (tangent hp c hv test hi hj hw (motion_sub mr m 1)).1
+  have sub (k l) : sigma p (q - (1 : ℝ) • r) k l = sigma p q k l - sigma p r k l := by
+    simp only [one_smul,sigma,Pi.sub_apply,dotProduct_sub]
+    ring
+  simp only [sub] at b
+  apply (mul_eq_zero.mp (show (2 * sigma p q v j * sigma p q i j) * sigma p q i w = 0 from ?_)).resolve_left
+    (mul_ne_zero (mul_ne_zero (by norm_num) nj) nij)
+  linear_combination z + b - a + (sigma p q i j - 1) * eq
+
+end Rigidity.E3.FiveProof

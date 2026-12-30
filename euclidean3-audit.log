@@ -1,0 +1,903 @@
+Checked 498 Euclidean modules including private declarations
+Axioms: [Classical.choice, Quot.sound, propext]
+def Rigidity.E3.Source.jt11 : Prop :=
+∀ {n : ℕ} (V : Finset (Fin n)), GreatestK5 V (euclideanRank V)
+def Rigidity.E3.Source.jt12 : Prop :=
+∀ {n : ℕ} (V : Finset (Fin n)), ∀ F ⊆ pairs V, euclideanRank V F = Finset.card F ↔ SequenceTest V F
+def Rigidity.E3.Source.jt42 : Prop :=
+∀ (p : Rigidity.Config 5 4),
+  Rigidity.AlgebraicGeneric p →
+    ∀ (U : Submodule ℝ (Rigidity.Config 5 4)),
+      (∀ (q : Rigidity.Config 5 4), TrivialOn Finset.univ p q → q ∈ U) →
+        (∀ q ∈ U, VertexMotion p q) →
+          8 ≤ Module.finrank ℝ ↥U →
+            ∀ (o : Fin 5),
+              DependentForms p U o →
+                (∀ q ∈ U, AffineOn Finset.univ p q) ∨
+                  BadB (↑U) Finset.univ p ∨ ∃ X, X.card = 4 ∧ ∀ q ∈ U, TrivialOn X p q
+def Rigidity.E3.Source.jt44 : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (p : Rigidity.Config n 4),
+  Rigidity.AlgebraicGeneric p →
+    ∀ (S : Finset (Fin n)), S.card = 5 → ¬BadA {q | Motion G p q} S p ∧ ¬BadB {q | Motion G p q} S p
+def Rigidity.E3.Source.cjt45 : Prop :=
+∀ {n : ℕ} (V : Finset (Fin n)), GreatestK5 V cofactorRank
+def Rigidity.E3.Source.cjt63 : Prop :=
+∀ {n : ℕ} (V : Finset (Fin n)), FlatFormula V cofactorRank
+def Rigidity.E3.Source.hendrickson : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)), 5 ≤ V.card → GGR G V → Conn G V 4 ∧ RR G V
+def Rigidity.E3.Source.survey48 : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)),
+  5 ≤ V.card →
+    GGR G V →
+      ∀ (F : Pairs n) (L : Blocks n),
+        Shell V 3 L → Covers G V F L → ↑(Finset.card F) + value V L = capacity V → F = ∅ ∧ List.length L = 1
+def Rigidity.E3.Source.ghtRank : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)),
+  5 ≤ V.card → ∀ (p : Rigidity.Config n 3), Rigidity.AlgebraicGeneric p → (GGR G V ↔ MaxStress G V p)
+def Rigidity.E3.Source.ght44 : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)),
+  5 ≤ V.card →
+    ∀ (p : Rigidity.Config n 3),
+      Rigidity.AlgebraicGeneric p → (GGR G V ↔ ∀ (x : Fin n → ℝ), SharedKernel G V p x → AffineValues V p x)
+def Rigidity.E3.Source.k55 : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)), K55 G V → ¬GGR G V
+def Rigidity.E3.Source.cgt210 : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)),
+  5 ≤ V.card →
+    GGR G V →
+      ∃ U, IsOpen U ∧ U.Nonempty ∧ ∀ p ∈ U, Rigidity.rowRank (restrict G V) 2 p = 3 * V.card - 6 ∧ SuperStable G V p
+def Rigidity.E3.Source.dbt32 : Prop :=
+∃ f,
+  Nonempty (Turing.TM2ComputableInPolyTime bitEncoding bitEncoding f) ∧
+    ∀ {n : ℕ} (G : Rigidity.Graph n), f (encodeGraph G) = List.replicate (rank G Finset.univ) true
+def Rigidity.E3.Statement.torsoCriterion : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)), 5 ≤ V.card → (GGR G V ↔ TorsoCondition G V)
+def Rigidity.E3.Statement.elimination : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)) (v : Fin n),
+  Step G V v → (GGR G V ↔ ¬K55 G V ∧ GGR (fill G {v}) (V.erase v))
+def Rigidity.E3.Statement.dichotomy : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)) (v : Fin n),
+  OneStep G V v →
+    (∀ (p q : Rigidity.Config n 3), Witness G V v p q → SplitWitness G V v p q ∨ Bv G V v) ∧
+      (Bv G V v → missing G (V.erase v) (nbr G V v) = pairs (nbr G V v) ∧ ¬GGR G V) ∧
+        ((¬∃ L R I, Split G V v L R I) → (GGR G V ↔ ¬Bv G V v ∧ GGR (fill G {v}) (V.erase v)))
+def Rigidity.E3.Statement.affineFive : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (p : Rigidity.Config n 4),
+  Rigidity.AlgebraicGeneric p →
+    ∀ (S : Finset (Fin n)),
+      S.card = 5 →
+        (AffineNontrivial {q | Motion G p q} S p ↔
+            (∃ D, CommonFour G Finset.univ S D) ∧ Finset.Nonempty (missing G Finset.univ S)) ∧
+          (AffineNontrivial {q | Motion G p q} S p →
+            OneDimOn {q | Motion G p q} S p ∧ missing G Finset.univ S = pairs S)
+def Rigidity.E3.Statement.special : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)),
+  ∀ v ∈ V,
+    Conn G V 4 →
+      RR G V →
+        (nbr G V v).card = 5 →
+          (freedom G V v = 1 ∧ Bv G V v ↔ ∃ A L, SpecialCover G V v A L) ∧
+            (freedom G V v = 1 ∧ Bv G V v → ¬GGR G V ∧ ∃! A, CommonFour G (V.erase v) (nbr G V v) A)
+def Rigidity.E3.Statement.collapse : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)) (v : Fin n),
+  OneStep G V v → Bv G V v → GGR (fill G {v}) (V.erase v) → K55 G V
+def Rigidity.E3.Statement.mirrorExclusion : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)) (v : Fin n),
+  OneStep G V v →
+    ∀ (p q : Rigidity.Config n 3), Witness G V v p q → DifferencePlane (nbr G V v) p q → ¬GGR (fill G {v}) (V.erase v)
+def Rigidity.E3.Statement.freedomSum : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)), Conn G V 4 → RR G V → ∑ v ∈ V, freedom G V v + 10 ≤ 2 * V.card
+def Rigidity.E3.Statement.fiveConnected : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)), Conn G V 5 → (GGR G V ↔ RR G V ∧ ¬K55 G V)
+def Rigidity.E3.Statement.coverCriterion : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)), 5 ≤ V.card → ¬K55 G V → (GGR G V ↔ CoverTest G V)
+def Rigidity.E3.DistanceBranches : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)) (v : Fin n),
+  Step G V v →
+    ∀ (p q : Rigidity.Config n 3),
+      Witness G V v p q → freedom G V v = 1 ∧ (DifferencePlane (nbr G V v) p q ∧ SplitWitness G V v p q ∨ Bv G V v)
+def Rigidity.E3.MovingBranches : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)) (v : Fin n),
+  OneStep G V v →
+    ∀ (p q : Rigidity.Config n 3),
+      Witness G V v p q →
+        (DifferencePlane (nbr G V v) p q ∧
+            ∃ L R I, Partition (nbr G V v) L R I ∧ changedPairs (nbr G V v) p q = cross L R) ∨
+          Bv G V v
+def Rigidity.E3.ConstantBranch : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)) (v : Fin n),
+  OneStep G V v → ∀ (p q : Rigidity.Config n 3), Witness G V v p q → 1 ∈ Star.space G V v p → Bv G V v
+def Rigidity.E3.FiveForward : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (p : Rigidity.Config n 4),
+  Rigidity.AlgebraicGeneric p →
+    ∀ (S : Finset (Fin n)), S.card = 5 → AffineNontrivial {r | Motion G p r} S p → ∃ D, CommonFour G Finset.univ S D
+Rigidity.E3.generic_scale {n : ℕ} {p : Rigidity.Config n 3} (hp : Rigidity.AlgebraicGeneric p) :
+  ∃ a, Rigidity.AlgebraicGeneric ((homogenize p) a) ∧ ∀ (i : Fin n), a i ≠ 0
+Rigidity.E3.normalized_generic {n : ℕ} {y : Rigidity.Config n 4} (hy : Rigidity.AlgebraicGeneric y) :
+  ∃ x a, Rigidity.AlgebraicGeneric x ∧ (∀ (i : Fin n), a i ≠ 0) ∧ y = (homogenize x) a
+Rigidity.E3.fixed_iff_closed {n : ℕ} {G : Rigidity.Graph n} {p : Rigidity.Config n 4} (hp : Rigidity.AlgebraicGeneric p)
+  {i j : Fin n} (ne : i ≠ j) : FixedPair {q | Motion G p q} p i j ↔ Closed G Finset.univ i j
+Rigidity.E3.affine_five (jt : Source.jt44) (forward : FiveForward) : Statement.affineFive
+Rigidity.E3.constant_of_five (five : Statement.affineFive) : ConstantBranch
+Rigidity.E3.distance_of_five (five : Statement.affineFive) : DistanceBranches
+Rigidity.E3.Bv.constant {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3} {v : Fin n}
+  (b : Bv G V v) (s : OneStep G V v) (hp : Rigidity.AlgebraicGeneric p) : 1 ∈ Star.space G V v p
+Rigidity.E3.Bv.unique {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {v : Fin n} (b : Bv G V v)
+  (s : OneStep G V v) : ∃! D, CommonFour G (V.erase v) (nbr G V v) D
+Rigidity.E3.nine_skew {n : ℕ} {Y : Finset (Fin n)} {p : Rigidity.Config n 4} {i j : Fin n}
+  (hp : Rigidity.AlgebraicGeneric p) (sz : Y.card = 9) (hi : i ∈ Y) (hj : j ∈ Y) (ne : i ≠ j) {M : Mat4}
+  (zero : ∀ k ∈ Y, quadratic M (p k) = 0) (mix : p i ⬝ᵥ Matrix.mulVec M (p j) + p j ⬝ᵥ Matrix.mulVec M (p i) = 0) :
+  Matrix.transpose M = -M
+Rigidity.E3.CommonFour.no_side {n : ℕ} {G : Rigidity.Graph n} {V S A : Finset (Fin n)} {i j : Fin n}
+  (d : CommonFour G V S A) (sub : S ⊆ V) (sz : S.card = 5) (miss : Finset.Nonempty (missing G V S)) (ne : i ≠ j)
+  (side : i ∈ S ∧ j ∈ S ∨ i ∈ A ∧ j ∈ A) : ¬Closed G V i j
+Rigidity.E3.CommonFour.one_dim {n : ℕ} {G : Rigidity.Graph n} {S A : Finset (Fin n)} {p : Rigidity.Config n 4}
+  (d : CommonFour G Finset.univ S A) (hp : Rigidity.AlgebraicGeneric p) (sz : S.card = 5)
+  (a : AffineNontrivial {q | Motion G p q} S p) : OneDimOn {q | Motion G p q} S p
+Rigidity.E3.affineFive_iff : Statement.affineFive ↔ FiveForward
+Rigidity.E3.no_type_a {n : ℕ} {G : Rigidity.Graph n} {S : Finset (Fin n)} {p : Rigidity.Config n 4}
+  (forward : FiveForward) (hp : Rigidity.AlgebraicGeneric p) (sz : S.card = 5) : ¬BadA {q | Motion G p q} S p
+Rigidity.E3.dichotomy_of_forward (cgt : Source.cgt210) (five : FiveForward) : Statement.dichotomy
+Rigidity.E3.star_upper {n : ℕ} {G T : Rigidity.Graph n} {V A : Finset (Fin n)} {v : Fin n} {F : Pairs n}
+  (d : CommonFour (graphOf F) (V.erase v) (nbr G V v) A) (sub : edges T (V.erase v) ⊆ F) (t : T ≤ G) :
+  rank T V ≤ euclideanRank (V.erase v) F + 4
+Rigidity.E3.singles_cross {n : ℕ} {G : Rigidity.Graph n} {V A : Finset (Fin n)} {v : Fin n} {F : Pairs n}
+  (s : OneStep G V v) (d : CommonFour G (V.erase v) (nbr G V v) A) (sz : (nbr G V v).card = 5)
+  (fs : F ⊆ pairs (V.erase v)) (sub : edges G (V.erase v) ⊆ F) (ps : cross A (nbr G V v) ⊆ F) {L : Blocks n}
+  (sh : Shell (V.erase v) 2 L) (eq : ↑(rank G (V.erase v)) = ↑(Finset.card (F \ covered L)) + value (V.erase v) L) :
+  F \ covered L ⊆ cross A (nbr G V v)
+Rigidity.E3.special_forward {n : ℕ} {G : Rigidity.Graph n} {V A : Finset (Fin n)} {v : Fin n}
+  (flat : FlatFormula (V.erase v) (euclideanRank (V.erase v))) (s : OneStep G V v) (sz : (nbr G V v).card = 5)
+  (d : CommonFour G (V.erase v) (nbr G V v) A) : ∃ L, SpecialCover G V v A L
+Rigidity.E3.special_reverse {n : ℕ} {G : Rigidity.Graph n} {V A : Finset (Fin n)} {v : Fin n} {L : Blocks n}
+  (hc : Conn G V 4) (hr : RR G V) (hv : v ∈ V) (sz : (nbr G V v).card = 5) (d : SpecialCover G V v A L) :
+  freedom G V v = 1 ∧ Bv G V v
+Rigidity.E3.special_of_flats (flat : ∀ {n : ℕ} (U : Finset (Fin n)), FlatFormula U (euclideanRank U))
+  (cgt : Source.cgt210) : Statement.special
+Rigidity.E3.cross_rank {n : ℕ} {V A W : Finset (Fin n)} (sa : A ⊆ V \ W) (sw : W ⊆ V) (an : A.card = 4)
+  (wn : W.card = 5) : euclideanRank V (cross A W) = Finset.card (cross A W)
+Rigidity.E3.Attained.paste {n : ℕ} {V : Finset (Fin n)} {F D : Pairs n} {p : Rigidity.Config n 3} {x : Fin n → ℝ}
+  (hp : Rigidity.AlgebraicGeneric p) (fs : F ⊆ pairs V) (ds : D ⊆ pairs V)
+  (eq : euclideanRank V F + euclideanRank V D ≤ euclideanRank V (F ∪ D) + euclideanRank V (F ∩ D)) (a : Attained F p x)
+  (b : Attained D p x) : Attained (F ∪ D) p x
+Rigidity.E3.Attained.shared {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {F : Pairs n} {p : Rigidity.Config n 3}
+  {x : Fin n → ℝ} (a : Attained F p x) (sub : edges G V ⊆ F) : SharedKernel G V p x
+Rigidity.E3.shell_attained {n : ℕ} {V X : Finset (Fin n)} {p : Rigidity.Config n 3} {x : Fin n → ℝ}
+  (hp : Rigidity.AlgebraicGeneric p) (size : 5 ≤ V.card) {L : Blocks n} (sh : Shell X 3 L) (xs : X ⊆ V)
+  (eq : ↑(euclideanRank V (covered L)) = value X L) (aff : ∀ Y ∈ L, AffineValues Y p x) : Attained (covered L) p x
+Rigidity.E3.hinge_lower {n : ℕ} {V : Finset (Fin n)} {L : Blocks n} {p : Rigidity.Config n 3}
+  (hp : Rigidity.AlgebraicGeneric p) (size : 4 ≤ V.card) (big : ∀ X ∈ L, 4 ≤ X.card)
+  (glue : ∀ (x : Fin n → ℝ), (∀ X ∈ L, AffineValues X p x) → AffineValues V p x) :
+  capacity V + 6 * (↑(List.length L) - 1) ≤ (List.map capacity L).sum
+Rigidity.E3.hinges_upper {n : ℕ} {V Y : Finset (Fin n)} {L : Blocks n} (sh : Shell V 2 L)
+  (thin : ∀ X ∈ L, (X ∩ Y).card ≤ 2) (yn : Y.card = 9) (ne : L ≠ []) : hinges V Y L < 6 * ↑(List.length L)
+Rigidity.E3.no_blocks {n : ℕ} {G : Rigidity.Graph n} {V Y : Finset (Fin n)} {L : Blocks n} (kernel : Source.ght44)
+  (hg : GGR G V) (ys : Y ⊆ V) (yn : Y.card = 9) (sh : Shell V 2 L) (thin : ∀ X ∈ L, (X ∩ Y).card ≤ 2)
+  (sub : edges G V ⊆ covered L ∪ pairs Y)
+  (eq : value V L + capacity Y - ↑(Finset.card (covered L ∩ pairs Y)) = capacity V)
+  (ind : euclideanRank V (covered L ∩ pairs Y) = Finset.card (covered L ∩ pairs Y)) : L = []
+Rigidity.E3.nil_k55 {n : ℕ} {G : Rigidity.Graph n} {V A : Finset (Fin n)} {v : Fin n} (s : OneStep G V v)
+  (sz : (nbr G V v).card = 5) (d : SpecialCover G V v A []) : K55 G V
+Rigidity.E3.collapse_of_flats (flat : ∀ {n : ℕ} (U : Finset (Fin n)), FlatFormula U (euclideanRank U))
+  (kernel : Source.ght44) : Statement.collapse
+Rigidity.E3.CoverLift.lift_torso {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {L : Blocks n} {B : Finset (Fin n)}
+  (sub : B ⊆ V) (big : 5 ≤ B.card) (old : CoverLift.Obstruction (torso G V B) B L) : ∃ M, CoverLift.Obstruction G V M
+Rigidity.E3.CoverTest.connected {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} (h : CoverTest G V)
+  (big : 5 ≤ V.card) : Conn G V 4
+Rigidity.E3.CoverTest.torso_condition {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} (h : CoverTest G V)
+  (big : 5 ≤ V.card) (exc : ¬K55 G V) (flat : ∀ B ⊆ V, 5 ≤ B.card → FlatFormula B (euclideanRank B)) :
+  TorsoCondition G V
+Rigidity.E3.cover_of_flats (flat : ∀ {n : ℕ} (U : Finset (Fin n)), FlatFormula U (euclideanRank U))
+  (tor : Statement.torsoCriterion) : Statement.coverCriterion
+Rigidity.E3.five_of_flats (flat : ∀ {n : ℕ} (U : Finset (Fin n)), FlatFormula U (euclideanRank U))
+  (tor : Statement.torsoCriterion) : Statement.fiveConnected
+Rigidity.E3.main_of_flats (cgt : Source.cgt210) (flat : ∀ {n : ℕ} (U : Finset (Fin n)), FlatFormula U (euclideanRank U))
+  (five : FiveForward) (mirror : Statement.mirrorExclusion) :
+  Statement.torsoCriterion ∧
+    Statement.elimination ∧
+      Statement.dichotomy ∧
+        Statement.affineFive ∧
+          Statement.special ∧ Statement.collapse ∧ Statement.fiveConnected ∧ Statement.coverCriterion
+Rigidity.E3.mirror_exclusion (cgt : Source.cgt210) (jt : Source.jt44) : Statement.mirrorExclusion
+Rigidity.E3.Flat.simplicial {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} (ri : Flat.Rich G V)
+  (ne : Finset.Nonempty (edges G V)) (flat : RankClosure V (euclideanRank V) (edges G V) = edges G V) :
+  ∃ v ∈ V, 4 ≤ (nbr G V v).card ∧ Clique G (nbr G V v)
+def Rigidity.E3.CyclicCliques : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)),
+  RankClosure V (euclideanRank V) (edges G V) = edges G V →
+    (∀ e ∈ edges G V, euclideanRank V (Finset.erase (edges G V) e) = euclideanRank V (edges G V)) → Flat.Rich G V
+Rigidity.E3.jt12_iff_cyclic : Source.jt12 ↔ CyclicCliques
+Rigidity.E3.jt12_iff_flats : Source.jt12 ↔ ∀ {n : ℕ} (V : Finset (Fin n)), FlatFormula V (euclideanRank V)
+Rigidity.E3.Gale.positive_stress {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3}
+  (hp : Rigidity.AlgebraicGeneric p) (size : 5 ≤ V.card) (maximal : MaxStress G V p) :
+  ∃ q, Rigidity.AlgebraicGeneric q ∧ ∃ N, Stress G V q N ∧ Matrix.PosSemidef N ∧ Matrix.rank N = V.card - 4
+Rigidity.E3.kernel_section {n : ℕ} {p : Rigidity.Config n 3} {ι κ : Type} [Fintype ι] [Fintype κ]
+  (hp : Rigidity.AlgebraicGeneric p) (A : Matrix ι κ (Rigidity.Four.Poly n 3)) (x : κ → ℝ)
+  (h : (A.map ⇑(Rigidity.Four.evaluate p)).mulVec x = 0) :
+  ∃ y, Continuous y ∧ y p = x ∧ ∀ (q : Rigidity.Config n 3), (A.map ⇑(Rigidity.Four.evaluate q)).mulVec (y q) = 0
+Rigidity.E3.Stress.section_at {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3}
+  {M : StressMatrix n} (s : Stress G V p M) (hp : Rigidity.AlgebraicGeneric p) :
+  ∃ N, Continuous N ∧ N p = M ∧ ∀ (q : Rigidity.Config n 3), Stress G V q (N q)
+Rigidity.E3.MaxStress.open_stable {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3}
+  (hp : Rigidity.AlgebraicGeneric p) (size : 5 ≤ V.card) (maximal : MaxStress G V p) :
+  ∃ U, IsOpen U ∧ U.Nonempty ∧ ∀ q ∈ U, Rigidity.rowRank (restrict G V) 2 q = 3 * V.card - 6 ∧ SuperStable G V q
+def Rigidity.E3.StressNecessity : Prop :=
+∀ {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)),
+  5 ≤ V.card → GGR G V → ∃ p, Rigidity.AlgebraicGeneric p ∧ MaxStress G V p
+Rigidity.E3.cgt_of_necessity (h : StressNecessity) : Source.cgt210
+Rigidity.E3.GHT.Parameterized.linear_image {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)}
+  {p q : Rigidity.Config n 3} {M : StressMatrix n} (g : GHT.Parameterized G V p M) (hq : q ∈ GHT.kernelSpace M) :
+  Rigidity.measurements (restrict G V) 2 q ∈ GHT.tangent G V p M
+Rigidity.E3.GHT.Parameterized.regular {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3}
+  {M : StressMatrix n} {o : Fin n} {S A : GHT.Slots G V} (g : GHT.Parameterized G V p M)
+  (c : GHT.Chart (GHT.tangent G V p M) S) (sub : A ⊆ S) (h : q ∈ GHT.fiber A M o p) :
+  Function.Surjective ⇑(GHT.projected A M o q)
+Rigidity.E3.GHT.fiber_compact {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {o : Fin n} {M : StressMatrix n}
+  {A : GHT.Slots G V} {p : Rigidity.Config n 3} (hg : Conn G V 4) (ho : o ∈ V) (total : none ∈ A) :
+  IsCompact (GHT.fiber A M o p)
+Rigidity.E3.GHT.slice {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3} {M : StressMatrix n}
+  {o : Fin n} {A : GHT.Slots G V} (dim : Module.finrank ℝ ↥(GHT.pinnedSpace M V o) = Finset.card A + 4)
+  (sur : ∀ x ∈ GHT.fiber A M o p, Function.Surjective ⇑(GHT.projected A M o x)) : OrbitSlice (GHT.fiber A M o p)
+Rigidity.E3.orbit_crossing {n : ℕ} {V : Finset (Fin n)} {p : Rigidity.Config n 3} {X : Set (Rigidity.Config n 3)}
+  (compact : IsCompact X) (base : p ∈ X) (span : ∀ x ∈ X, FullSpan V x) (fixed : ∀ x ∈ X, ∀ i ∉ V, x i = 0)
+  (rot : ∀ x ∈ X, ∀ (Q : Matrix (Fin 3) (Fin 3) ℝ), Q.transpose * Q = 1 → (fun i => Q.mulVec (x i)) ∈ X)
+  (slice : OrbitSlice X) (f : Rigidity.Config n 3 → ℝ) (cf : Continuous f)
+  (invar : ∀ x ∈ X, ∀ y ∈ X, (∀ (i j : Fin n), x i ⬝ᵥ x j = y i ⬝ᵥ y j) → f x = f y)
+  (cross : ∀ U ∈ nhds p, ∃ a ∈ X ∩ U, ∃ b ∈ X ∩ U, f a < f p ∧ f p < f b) :
+  ∃ q ∈ X, f q = f p ∧ ¬∀ (i j : Fin n), p i ⬝ᵥ p j = q i ⬝ᵥ q j
+Rigidity.E3.GHT.Parameterized.maximal {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3}
+  {M : StressMatrix n} (g : GHT.Parameterized G V p M) (size : 5 ≤ V.card) (hg : GGR G V) : Matrix.rank M = V.card - 4
+Rigidity.E3.GHT.necessity : StressNecessity
+Rigidity.E3.cgt210 : Source.cgt210
+Rigidity.E3.ghtRank : Source.ghtRank
+Rigidity.E3.ght44 : Source.ght44
+Rigidity.E3.hendrickson3 : Source.hendrickson
+Rigidity.E3.survey48_unconditional : Source.survey48
+Rigidity.E3.main_of_sequence (jt : Source.jt12) (star : Source.jt44) (five : FiveForward) :
+  Statement.torsoCriterion ∧
+    Statement.elimination ∧
+      Statement.dichotomy ∧
+        Statement.affineFive ∧
+          Statement.special ∧ Statement.collapse ∧ Statement.fiveConnected ∧ Statement.coverCriterion
+Rigidity.E3.cyclic_cliques (jt : Source.jt44) : CyclicCliques
+Rigidity.E3.jt12_of_jt44 (jt : Source.jt44) : Source.jt12
+Rigidity.E3.main_of_star (star : Source.jt44) (five : FiveForward) :
+  Statement.torsoCriterion ∧
+    Statement.elimination ∧
+      Statement.dichotomy ∧
+        Statement.affineFive ∧
+          Statement.special ∧ Statement.collapse ∧ Statement.fiveConnected ∧ Statement.coverCriterion
+Rigidity.E3.Queries.bound {n : ℕ} (r : Rigidity.Graph n → ℕ) (k : ℕ) (G : Rigidity.Graph n) (V : Finset (Fin n)) :
+  Queries.Tree.calls r (Queries.solve k G V) ≤ k * (1 + (n * n + n))
+Rigidity.E3.Queries.correct {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} (peel : Statement.elimination) (k : ℕ)
+  (fuel : V.card < k) : Queries.Tree.run Queries.oracle (Queries.solve k G V) = true ↔ GGR G V
+Rigidity.E3.Queries.reduction {n : ℕ} (peel : Statement.elimination) (G : Rigidity.Graph n) :
+  ∃ t,
+    (Queries.Tree.run Queries.oracle t = true ↔ GGR G Finset.univ) ∧
+      ∀ (r : Rigidity.Graph n → ℕ), Queries.Tree.calls r t ≤ (n + 1) * (1 + (n * n + n))
+Rigidity.E3.small_global {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} (size : V.card ≤ 4) : GGR G V ↔ Clique G V
+Rigidity.E3.pick_circuit {n : ℕ} {V : Finset (Fin n)} {F : Pairs n} {e : Fin n × Fin n} (fs : F ⊆ pairs V) (he : e ∈ F)
+  (nc : euclideanRank V (Finset.erase F e) = euclideanRank V F) :
+  ∃ C ⊆ F,
+    e ∈ C ∧
+      (∀ f ∈ C, euclideanRank V (Finset.erase C f) = euclideanRank V C) ∧
+        ∃ v ∈ V,
+          4 ≤ (nbr (graphOf C) V v).card ∧
+            (nbr (graphOf C) V v).card ≤ 5 ∧ rank (graphOf C) V ≤ rank (graphOf C) (V.erase v) + 4
+Rigidity.E3.Signed.exists_basis {n : ℕ} (G : Rigidity.Graph n) (V : Finset (Fin n)) : ∃ B, Signed.Basis G V B
+Rigidity.E3.Signed.normal_exists {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3}
+  {B : Pairs n} (hp : Rigidity.AlgebraicGeneric p) (b : Signed.Basis G V B) : ∃ D, Signed.Normal G V B p D
+Rigidity.E3.Signed.cancellation_iff {n : ℕ} {G : Rigidity.Graph n} {V W : Finset (Fin n)} {p : Rigidity.Config n 3}
+  {ι : Type} [Fintype ι] (hp : Rigidity.AlgebraicGeneric p) (big : 5 ≤ V.card) (sub : W ⊆ V) (size : W.card = 4)
+  {D : ι → StressMatrix n} (span : Signed.Spans G V p D) :
+  (∀ (f : { x // x ∈ V \ W } → ι), (Signed.mixed (V \ W) D f).det = 0) ↔ ¬GGR G V
+Rigidity.E3.Signed.obstruction_iff {n : ℕ} {G : Rigidity.Graph n} {V W : Finset (Fin n)} {p : Rigidity.Config n 3}
+  {ι : Type} [Fintype ι] (criterion : Statement.coverCriterion) (hp : Rigidity.AlgebraicGeneric p) (big : 5 ≤ V.card)
+  (rr : RR G V) (sub : W ⊆ V) (size : W.card = 4) {D : ι → StressMatrix n} (span : Signed.Spans G V p D) :
+  (∀ (f : { x // x ∈ V \ W } → ι), (Signed.mixed (V \ W) D f).det = 0) ↔ K55 G V ∨ TightObstruction G V
+Rigidity.E3.Signed.Normal.spans {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3}
+  {B : Pairs n} (hp : Rigidity.AlgebraicGeneric p) (b : Signed.Basis G V B) {D : Signed.Extra G V B → StressMatrix n}
+  (h : Signed.Normal G V B p D) : Signed.Spans G V p D
+def Rigidity.E3.Signed.Cancel : {n : ℕ} → Rigidity.Graph n → Finset (Fin n) → Pairs n → Finset (Fin n) → Prop :=
+fun {n} G V B U =>
+  ∀ (f : { x // x ∈ U } → Signed.Extra G V B) (m : Rigidity.Four.Index n 3 →₀ ℕ),
+    MvPolynomial.coeff m (Signed.polynomial G V B U f) = 0
+Rigidity.E3.Signed.denominator_ne {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3}
+  {B : Pairs n} (hp : Rigidity.AlgebraicGeneric p) (b : Signed.Basis G V B) :
+  (Rigidity.Four.evaluate p) (Signed.gram G V B).det ≠ 0
+Rigidity.E3.Signed.polynomial_eval {n : ℕ} {G : Rigidity.Graph n} {V U : Finset (Fin n)} {p : Rigidity.Config n 3}
+  {B : Pairs n} {D : Signed.Extra G V B → StressMatrix n} (h : Signed.Normal G V B p D)
+  (f : { x // x ∈ U } → Signed.Extra G V B) :
+  (Rigidity.Four.evaluate p) (Signed.polynomial G V B U f) =
+    (Rigidity.Four.evaluate p) (Signed.gram G V B).det ^ U.card * (Signed.mixed U D f).det
+Rigidity.E3.Signed.cancellation {n : ℕ} {G : Rigidity.Graph n} {V W : Finset (Fin n)} {B : Pairs n} (big : 5 ≤ V.card)
+  (sub : W ⊆ V) (size : W.card = 4) (b : Signed.Basis G V B) : Signed.Cancel G V B (V \ W) ↔ ¬GGR G V
+Rigidity.E3.Signed.signed_obstruction {n : ℕ} {G : Rigidity.Graph n} {V W : Finset (Fin n)} {B : Pairs n}
+  (criterion : Statement.coverCriterion) (big : 5 ≤ V.card) (rr : RR G V) (sub : W ⊆ V) (size : W.card = 4)
+  (b : Signed.Basis G V B) : Signed.Cancel G V B (V \ W) ↔ K55 G V ∨ TightObstruction G V
+Rigidity.E3.cgt_iff_ghtRank : Source.cgt210 ↔ Source.ghtRank
+Rigidity.E3.Stress.zero_diagonal {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3}
+  {M : StressMatrix n} {v : Fin n} (h : Stress G V p M) (c : 1 ∈ Star.space G V v p) : M v v = 0
+Rigidity.E3.Bv.not_global {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {v : Fin n} (cgt : Source.cgt210)
+  (b : Bv G V v) (s : OneStep G V v) : ¬GGR G V
+Rigidity.E3.dichotomy_from_five (cgt : Source.cgt210) (jt : Source.jt44) (five : FiveForward) : Statement.dichotomy
+Rigidity.E3.elimination_from_five (jt : Source.jt44) (five : FiveForward) (collapse : Statement.collapse)
+  (mirror : Statement.mirrorExclusion) : Statement.elimination
+Rigidity.E3.Star.plane {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3} {v : Fin n}
+  (s : OneStep G V v) (w : Witness G V v p q) (out : 1 ∉ Star.space G V v p) : DifferencePlane (nbr G V v) p q
+Rigidity.E3.Star.two_rows {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3} {v : Fin n}
+  (s : OneStep G V v) (w : Witness G V v p q) (out : 1 ∉ Star.space G V v p) :
+  ∃ b y, ∀ (j : { x // x ∈ nbr G V v }), ∃ a t, Star.delta p q (nbr G V v) j = a • y + t • Star.delta p q (nbr G V v) b
+Rigidity.E3.Star.rectangle {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3} {v : Fin n}
+  (s : OneStep G V v) (w : Witness G V v p q) (out : 1 ∉ Star.space G V v p) :
+  ∃ L R I, Partition (nbr G V v) L R I ∧ changedPairs (nbr G V v) p q = cross L R
+Rigidity.E3.moving_branches (c : ConstantBranch) : MovingBranches
+Rigidity.E3.rigid_deletion {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3} {v : Fin n}
+  (hp : Rigidity.AlgebraicGeneric p) (he : Rigidity.Equivalent (restrict G V) 2 p q) (hv : v ∈ V) (size : 5 ≤ V.card)
+  (rig : Rigid G (V.erase v)) (big : 4 ≤ (nbr G V v).card) {i j : Fin n} (hi : i ∈ nbr G V v) (hj : j ∈ nbr G V v) :
+  Rigidity.E3.sq (p i) (p j) = Rigidity.E3.sq (q i) (q j)
+Rigidity.E3.rigid_peel {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {v : Fin n} (hc : Conn G V 4) (hv : v ∈ V)
+  (rig : Rigid G (V.erase v)) : GGR G V ↔ GGR (fill G {v}) (V.erase v)
+Rigidity.E3.witness_one {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3} {v : Fin n}
+  (s : Step G V v) (w : Witness G V v p q) : freedom G V v = 1
+Rigidity.E3.witness_missing {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3} {v : Fin n}
+  (s : Step G V v) (w : Witness G V v p q) : missing G (V.erase v) (nbr G V v) ⊆ changedPairs (nbr G V v) p q
+Rigidity.E3.distance_branches (m : MovingBranches) : DistanceBranches
+Rigidity.E3.GGR.connected {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} (hg : GGR G V) (size : 5 ≤ V.card) :
+  Conn G V 4
+Rigidity.E3.jt42 : Source.jt42
+Rigidity.E3.clique_rank {n : ℕ} {V X : Finset (Fin n)} (size : 5 ≤ V.card) (xs : X ⊆ V) (xn : 4 ≤ X.card) :
+  euclideanRank V (pairs X) = 3 * X.card - 6
+Rigidity.E3.GGR.rigid {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} (hg : GGR G V) (size : 5 ≤ V.card) : Rigid G V
+Rigidity.E3.freedomSum : Statement.freedomSum
+Rigidity.E3.five_choices {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)}
+  (h : ∑ v ∈ V, freedom G V v + 10 ≤ 2 * V.card) : 5 ≤ {v ∈ V | freedom G V v ≤ 1}.card
+Rigidity.E3.GGR.torso {n : ℕ} {G : Rigidity.Graph n} {V B : Finset (Fin n)} (hg : GGR G V) (sub : B ⊆ V) :
+  GGR (torso G V B) B
+Rigidity.E3.restore {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {v : Fin n} (hc : Conn G V 4) (hv : v ∈ V)
+  (hg : GGR (fill G {v}) (V.erase v)) (stable : ∀ (p q : Rigidity.Config n 3), ¬Witness G V v p q) : GGR G V
+Rigidity.E3.euclidean_matroid {n : ℕ} (V : Finset (Fin n)) : K5Matroid V (euclideanRank V)
+Rigidity.E3.local_cover_bound : LocalCoverBound
+Rigidity.E3.jt12_forward {n : ℕ} {V : Finset (Fin n)} {F : Pairs n} (fs : F ⊆ pairs V)
+  (ind : euclideanRank V F = Finset.card F) : SequenceTest V F
+Rigidity.E3.jt12_from_maximality (jt : Source.jt11) (cjt : Source.cjt45) (cl : Source.cjt63) : Source.jt12
+Rigidity.E3.jt11_of_sequence (h : SequenceSufficiency) : Source.jt11
+Rigidity.E3.euclidean_clique_formula {n : ℕ} {V : Finset (Fin n)} {F : Pairs n} (jt : Source.jt11) (cjt : Source.cjt45)
+  (cl : Source.cjt63) (fs : F ⊆ pairs V) :
+  ∃ L,
+    Shell V 2 L ∧
+      (∀ (X : Finset (Fin n)), X ∈ L ↔ MaxClique V (RankClosure V (euclideanRank V) F) X) ∧
+        ↑(euclideanRank V F) = ↑(RankClosure V (euclideanRank V) F \ covered L).card + value V L
+Rigidity.E3.affine_one_dim {n : ℕ} {G : Rigidity.Graph n} {S : Finset (Fin n)} {p : Rigidity.Config n 4}
+  (jt : Source.jt44) (hp : Rigidity.AlgebraicGeneric p) (size : S.card = 5)
+  (h : AffineNontrivial {q | Motion G p q} S p) : OneDimOn {q | Motion G p q} S p
+Rigidity.E3.pinned_zero {n : ℕ} {G : Rigidity.Graph n} {S : Finset (Fin n)} {p q : Rigidity.Config n 4}
+  (jt : Source.jt44) (hp : Rigidity.AlgebraicGeneric p) (size : S.card = 5) {a b : Fin n} (ha : a ∈ S) (hb : b ∈ S)
+  (ne : a ≠ b) (fix : ∀ i ∈ S \ {a, b}, ∀ j ∈ S \ {a, b}, i ≠ j → FixedPair {q | Motion G p q} p i j) {ρ : ℝ}
+  (nz : ρ ≠ 0) (ratio : ∀ (q : Rigidity.Config n 4), Motion G p q → Pinned (S \ {a, b}) q → q b = ρ • q a)
+  (m : Motion G p q) (pin : Pinned (S \ {a, b}) q) : q a = 0 ∧ q b = 0
+Rigidity.E3.k55 : Source.k55
+Rigidity.E3.Twist.near : ∀ᶠ (p : Twist.Pair) in nhds (Twist.F Twist.base).1, Twist.Fails p
+Rigidity.E3.k55_of_cgt (existence : Source.cgt210) : Source.k55
+Rigidity.E3.extend_derivation {ι κ : Type} [Finite κ] {x : ι → ℝ} (ind : AlgebraicIndependent ℚ x) (w : ι → ℚ)
+  (y : κ → ℝ) : ∃ K D, (∀ (i : ι), ∃ z, ↑z = x i ∧ ↑z′ = ↑(w i)) ∧ ∀ (j : κ), ∃ z, ↑z = y j
+Rigidity.E3.differential_image {n : ℕ} {G : Rigidity.Graph n} {p q : Rigidity.Config n 3}
+  (hp : Rigidity.AlgebraicGeneric p) (he : Rigidity.Equivalent G 2 p q) :
+  LinearMap.range (Rigidity.rowMap G 2 p) = LinearMap.range (Rigidity.rowMap G 2 q)
+Rigidity.E3.Stress.transfer {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3}
+  {M : StressMatrix n} (s : Stress G V p M) (hp : Rigidity.AlgebraicGeneric p)
+  (he : Rigidity.Equivalent (restrict G V) 2 p q) : Stress G V q M
+Rigidity.E3.MinimalShared.unique {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3}
+  (h : MinimalShared G V p) (hp : Rigidity.AlgebraicGeneric p) (size : 5 ≤ V.card)
+  (he : Rigidity.Equivalent (restrict G V) 2 p q) (i : Fin n) :
+  i ∈ V → ∀ j ∈ V, Rigidity.E3.sq (p i) (p j) = Rigidity.E3.sq (q i) (q j)
+Rigidity.E3.MaxStress.unique {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3}
+  (h : MaxStress G V p) (hp : Rigidity.AlgebraicGeneric p) (size : 5 ≤ V.card)
+  (he : Rigidity.Equivalent (restrict G V) 2 p q) (i : Fin n) :
+  i ∈ V → ∀ j ∈ V, Rigidity.E3.sq (p i) (p j) = Rigidity.E3.sq (q i) (q j)
+Rigidity.E3.MinimalShared.generic {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3}
+  (s : MinimalShared G V p) (hp : Rigidity.AlgebraicGeneric p) (hq : Rigidity.AlgebraicGeneric q) (size : 4 ≤ V.card) :
+  MinimalShared G V q
+Rigidity.E3.MaxStress.generic {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p q : Rigidity.Config n 3}
+  (maximal : MaxStress G V p) (hp : Rigidity.AlgebraicGeneric p) (hq : Rigidity.AlgebraicGeneric q)
+  (size : 4 ≤ V.card) : MaxStress G V q
+Rigidity.E3.max_stress_sufficient {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {p : Rigidity.Config n 3}
+  (hp : Rigidity.AlgebraicGeneric p) (size : 5 ≤ V.card) (m : MaxStress G V p) : GGR G V
+Rigidity.E3.shared_sufficient : SharedSufficiency
+Rigidity.E3.ghtRank_of_cgt (cgt : Source.cgt210) : Source.ghtRank
+Rigidity.E3.ght44_of_cgt (cgt : Source.cgt210) : Source.ght44
+Rigidity.E3.hendrickson_of_cgt (cgt : Source.cgt210) : Source.hendrickson
+Rigidity.E3.survey48 (hend : Source.hendrickson) : Source.survey48
+Rigidity.E3.survey48_from_stresses (cgt : Source.cgt210) : Source.survey48
+Rigidity.E3.necessary_cover_and_torsos {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} (size : 5 ≤ V.card)
+  (hg : GGR G V) : CoverTest G V ∧ TorsoCondition G V
+Rigidity.E3.torso_from_stresses (cgt : Source.cgt210) (five : FiveForward) (collapse : Statement.collapse)
+  (mirror : Statement.mirrorExclusion) : Statement.torsoCriterion
+Rigidity.E3.five_from_cover (criterion : Statement.coverCriterion) : Statement.fiveConnected
+Rigidity.E3.jt44 : Source.jt44
+Rigidity.E3.jt12 : Source.jt12
+Rigidity.E3.jt11 : Source.jt11
+Rigidity.E3.flats {n : ℕ} (V : Finset (Fin n)) : FlatFormula V (euclideanRank V)
+Rigidity.E3.special : Statement.special
+Rigidity.E3.collapse : Statement.collapse
+Rigidity.E3.mirrorExclusion : Statement.mirrorExclusion
+Rigidity.E3.cofactor_le {n : ℕ} {V : Finset (Fin n)} {F : Pairs n} (sub : F ⊆ pairs V) :
+  cofactorRank F ≤ euclideanRank V F
+Rigidity.E3.FiveProof.forward : FiveForward
+Rigidity.E3.affineFive : Statement.affineFive
+Rigidity.E3.dichotomy : Statement.dichotomy
+Rigidity.E3.elimination : Statement.elimination
+Rigidity.E3.torsoCriterion : Statement.torsoCriterion
+Rigidity.E3.fiveConnected : Statement.fiveConnected
+Rigidity.E3.coverCriterion : Statement.coverCriterion
+Rigidity.E3.global_iff_torsos {n : ℕ} (G : Rigidity.Graph n) :
+  (∀ (p : Rigidity.Config n 3), Rigidity.AlgebraicGeneric p → Rigidity.Global G 2 p) ↔
+    if n ≤ 4 then Clique G Finset.univ
+    else Conn G Finset.univ 4 ∧ ¬K55 G Finset.univ ∧ ∀ (B : Finset (Fin n)), 5 ≤ B.card → RR (torso G Finset.univ B) B
+Rigidity.E3.global_iff_cover {n : ℕ} (G : Rigidity.Graph n) :
+  (∀ (p : Rigidity.Config n 3), Rigidity.AlgebraicGeneric p → Rigidity.Global G 2 p) ↔
+    if n ≤ 4 then Clique G Finset.univ else ¬K55 G Finset.univ ∧ CoverTest G Finset.univ
+Rigidity.E3.signed_obstruction {n : ℕ} {G : Rigidity.Graph n} {V W : Finset (Fin n)} {B : Pairs n} (big : 5 ≤ V.card)
+  (rr : RR G V) (sub : W ⊆ V) (size : W.card = 4) (b : Signed.Basis G V B) :
+  Signed.Cancel G V B (V \ W) ↔ K55 G V ∨ TightObstruction G V
+Rigidity.E3.rank_queries {n : ℕ} (G : Rigidity.Graph n) :
+  (Queries.Tree.run Queries.oracle (Queries.solve (n + 1) G Finset.univ) = true ↔
+      ∀ (p : Rigidity.Config n 3), Rigidity.AlgebraicGeneric p → Rigidity.Global G 2 p) ∧
+    ∀ (r : Rigidity.Graph n → ℕ),
+      Queries.Tree.calls r (Queries.solve (n + 1) G Finset.univ) ≤ (n + 1) * (1 + (n * n + n))
+'Rigidity.E3.global_iff_torsos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.E3.global_iff_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.E3.signed_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.E3.rank_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Block.scalar_dim {n : ℕ} {V : Finset (Fin n)} {F : Pairs n} (t : ℕ) {p : Rigidity.Config n 3}
+  (hp : Rigidity.AlgebraicGeneric p) (fs : F ⊆ pairs V) : Block.dim (Block.scalar t p) F = t * euclideanRank V F
+Rigidity.E3.Block.Scaled.upper {n t : ℕ} {V : Finset (Fin n)} {F : Pairs n} {r : PairRank n} (m : Block.Scaled V r t)
+  (flat : FlatFormula V (euclideanRank V)) (fs : F ⊆ pairs V) : r F ≤ t * euclideanRank V F
+Rigidity.E3.Cofactor.cjt45_of_equal (jt : Source.jt44) (h : Cofactor.EqualRanks) : Source.cjt45
+Rigidity.E3.Cofactor.cjt63_of_equal (jt : Source.jt44) (h : Cofactor.EqualRanks) : Source.cjt63
+Rigidity.E3.Mirror.Aligned.stationary_derivative {n : ℕ} {G : Rigidity.Graph n} {V A L : Finset (Fin n)} {v a b : Fin n}
+  {y : Rigidity.Config n 4} {p q : Rigidity.Config n 3} (h : Mirror.Aligned G V v p q L A a) (s : OneStep G V v)
+  (hb : b ∈ L) (ne : a ≠ b) (hy : Rigidity.AlgebraicGeneric y) :
+  let g := Mirror.generator G (V.erase v) A a b;
+  let r := g y;
+  Mirror.Normalized G (V.erase v) A a b y r ∧
+    (∀ (x : Rigidity.Config n 4), Mirror.Normalized G (V.erase v) A a b y x → x = r) ∧
+      DifferentiableAt ℝ g y ∧
+        ∀ (B : Mat4),
+          Matrix.IsSymm B →
+            let d := (fderiv ℝ g y) fun i => Matrix.mulVec B (r i);
+            HasDerivAt (fun t => g (y + t • fun i => Matrix.mulVec B (r i))) d 0 ∧
+              d a ∈ Mirror.plane r a b ∧ d b ∈ Mirror.plane r a b ∧ ∀ i ∈ nbr G V v, d i ∈ Mirror.plane r a b
+Rigidity.E3.freedomCounts {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} (hc : Conn G V 4) (hr : RR G V) :
+  10 + ∑ j ∈ {x ∈ Finset.image (freedom G V) V | 3 ≤ x}, (j - 2) * freedomCount G V j ≤
+    2 * freedomCount G V 0 + freedomCount G V 1
+Rigidity.E3.Machine.sound {K L : Type} [DecidableEq K] [Fintype K] [Fintype L] (P : Machine.Program K L)
+  (f : List Bool → List Bool) (bound : Polynomial ℕ)
+  (h :
+    ∀ (xs : List Bool),
+      ∃ t ≤ Polynomial.eval xs.length bound,
+        Machine.Exec P.code t (some P.start) (Machine.single P.input xs) none (Machine.single P.output (f xs))) :
+  Nonempty (Turing.TM2ComputableInPolyTime bitEncoding bitEncoding f)
+def Rigidity.E3.Cofactor.LocalBound : Prop :=
+∀ {n : ℕ} {G : Rigidity.Graph n} {V : Finset (Fin n)} {v : Fin n},
+  v ∈ V →
+    (nbr G V v).card ≤ 5 →
+      cofactorRank (edges G V) < cofactorRank (edges G (V.erase v)) + (nbr G V v).card →
+        (∃ T ⊆ nbr G V v,
+            T.card = 4 ∧ cofactorRank (edges G (V.erase v) ∪ pairs T) = cofactorRank (edges G (V.erase v))) ∨
+          cofactorRank (edges G (V.erase v) ∪ pairs (nbr G V v)) + 3 <
+            cofactorRank (edges G (V.erase v)) + (nbr G V v).card
+Rigidity.E3.Cofactor.compare (jt : Source.jt44) (local_bound : Cofactor.LocalBound) : Cofactor.EqualRanks
+Rigidity.E3.Cofactor.clique_full {n : ℕ} {S : Finset (Fin n)} (big : 3 ≤ S.card) :
+  cofactorRank (pairs S) + 6 = 3 * S.card
+Rigidity.E3.Cofactor.saturate {n : ℕ} {V S : Finset (Fin n)} {F : Pairs n} {o : Fin n} (fs : F ⊆ pairs V) (ss : S ⊆ V)
+  (sz : S.card = 5) (ho : o ∈ S) (low : 2 + cofactorRank F ≤ cofactorRank (F ∪ pairs S))
+  (high : cofactorRank (F ∪ pairs S) ≤ cofactorRank F + 4)
+  (cent : ∀ i ∈ S, ∀ e ∈ pairs {o, i}, cofactorRank (insert e F) = cofactorRank F)
+  (live : ∀ e ∈ pairs (S.erase o), cofactorRank F < cofactorRank (insert e F))
+  (full : cofactorRank (pairs V) + 6 = 3 * V.card) :
+  ∃ G,
+    cofactorRank (edges G V) = Finset.card (edges G V) ∧
+      cofactorRank (F ∪ edges G V) = cofactorRank (edges G V) ∧
+        cofactorRank (edges G V ∪ pairs S) + cofactorRank F = cofactorRank (F ∪ pairs S) + cofactorRank (edges G V) ∧
+          ∃ v ∈ V \ S, (nbr G V v).card ≤ 5
+Rigidity.E3.rank_grid {n : ℕ} (G : Rigidity.Graph n) :
+  ∃ p, (∀ (i : Fin n) (k : Fin 3), p i k ≤ 6 * n) ∧ (Rigidity.rowRank G 2 fun i k => ↑(p i k)) = rank G Finset.univ
+Rigidity.E3.Block.five_drop {n t : ℕ} {A : Block.Data n t} {p : Rigidity.Config n 3} (h : Block.Compatible A)
+  (hp : Rigidity.AlgebraicGeneric p) (X : Finset (Fin n)) (sz : X.card = 5) :
+  ∀ᶠ (s : ℝ) in Filter.cofinite, Block.dim (Block.line (Block.scalar t p) A s) (pairs X) + t ≤ t * Finset.card (pairs X)
+Rigidity.E3.Block.maximum {n : ℕ} {V : Finset (Fin n)} {F : Pairs n} (t : ℕ) (fs : F ⊆ pairs V) :
+  IsGreatest {d | ∃ A, Block.Compatible A ∧ Block.dim A F = d} (t * euclideanRank V F)
+Rigidity.E3.Block.coefficients {n : ℕ} (F : Pairs n) (a b : Block.Ix n) (k : Fin 3) (i : Fin n) :
+  Block.pencil F a b k i = -1 ∨ Block.pencil F a b k i = 0 ∨ Block.pencil F a b k i = 1
+Rigidity.E3.Block.eval_dim {n t : ℕ} (A : Block.Data n t) (F : Pairs n) :
+  Module.finrank ℝ ↥(LinearMap.range (Block.evaluate (Block.pencil F) A)) = Block.dim A F
+'Rigidity.E3.Block.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Cofactor.local_bound : Cofactor.LocalBound
+Rigidity.E3.cofactor_eq {n : ℕ} {V : Finset (Fin n)} {F : Pairs n} (sub : F ⊆ pairs V) :
+  euclideanRank V F = cofactorRank F
+Rigidity.E3.cjt45 : Source.cjt45
+Rigidity.E3.cjt63 : Source.cjt63
+'Rigidity.E3.cjt45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.E3.cjt63' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Rigidity.E3.Block.pencil : {n : ℕ} → Pairs n → Block.Pencil n :=
+fun {n} F x x_1 x_2 x_3 =>
+  match x, x_1, x_2, x_3 with
+  | Sum.inl e, Sum.inr (j, l), k, i => if e ∈ F ∧ k = l then Block.sign e j * Block.sign e i else 0
+  | x, x_4, x_5, x_6 => 0
+def Rigidity.E3.Block.tensorRank : {n : ℕ} → {d : Fin 3 → ℕ} → Block.Pencil n → Block.TensorData n d → ℕ :=
+fun {n} {d} B M => (Block.expand B (Block.liftTensor M)).rank
+Rigidity.E3.Block.rational_rank {ι κ : Type} [Fintype ι] [Fintype κ] (A : Matrix ι κ ℚ) :
+  (A.map ⇑(algebraMap ℚ ℝ)).rank = A.rank
+Rigidity.E3.Block.embed_commute {d : Fin 3 → ℕ} {k l : Fin 3} (h : k ≠ l) (M : Matrix (Fin (d k)) (Fin (d k)) ℚ)
+  (N : Matrix (Fin (d l)) (Fin (d l)) ℚ) : Commute (Block.embed k M) (Block.embed l N)
+Rigidity.E3.Block.tensor_witness {n : ℕ} (G : Rigidity.Graph n) :
+  ∃ p,
+    (∀ (i : Fin n) (k : Fin 3), p i k ≤ 6 * n) ∧
+      ∀ (d : Fin 3 → ℕ),
+        Block.tensorRank (Block.pencil (edges G Finset.univ)) (Block.pointTensor d p) =
+          Block.volume d * rank G Finset.univ
+Rigidity.E3.Block.tensor_maximum {n : ℕ} (G : Rigidity.Graph n) (d : Fin 3 → ℕ) :
+  IsGreatest (Set.range fun M => Block.tensorRank (Block.pencil (edges G Finset.univ)) M)
+    (Block.volume d * rank G Finset.univ)
+'Rigidity.E3.Block.tensor_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Machine.sound_output {K L : Type} [DecidableEq K] [Fintype K] [Fintype L] (P : Machine.Program K L)
+  (f : List Bool → List Bool) (bound : Polynomial ℕ)
+  (h : ∀ (xs : List Bool), P.eval xs (Polynomial.eval xs.length bound) = some (f xs)) :
+  Nonempty (Turing.TM2ComputableInPolyTime bitEncoding bitEncoding f)
+Rigidity.E3.PC.graph_rank {n : ℕ} (G : Rigidity.Graph n) : (PC.graphSystem G).pcRank = rank G Finset.univ
+Rigidity.E3.PC.cyclic_dvd {K ι κ : Type} [Field K] {d : ℕ} [NeZero d] [Fintype ι] [Fintype κ] {ζ : K} [NeZero ζ]
+  (hz : IsPrimitiveRoot ζ d) (f : ι → κ → Fin d → PC.E K) : d ∣ (PC.cyclicMatrix (PC.τ ζ) RatFunc.X f).rank
+Rigidity.E3.PC.roundBlock_step {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {d : ℕ} [NeZero d] (B : Matrix ι κ ℚ)
+  (A : α → Matrix ι κ ℚ) (M : α → Matrix (Fin d) (Fin d) ℚ) (l : List (α × Fin d × Fin d))
+  (all : ∀ (i : α × Fin d × Fin d), i ∈ l) (r : ℕ) (h : d * r < (PC.blow B A M).rank) :
+  d * (r + 1) ≤ (PC.blow B A (PC.roundBlock B A M l)).rank
+Rigidity.E3.PC.roundTensor_step {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {d : Fin 3 → ℕ} {r : ℕ}
+  (S : PC.System ι κ α) (pos : ∀ (k : Fin 3), 0 < d k) (cop : Pairwise fun i j => (d i).Coprime (d j))
+  (M : PC.Point α d) (h : r * Block.volume d < (S.eval M).rank) :
+  (r + 1) * Block.volume d ≤ (S.eval (PC.roundTensor S M)).rank
+Rigidity.E3.PC.dimension_gap {s a b c : ℕ} (ha : PC.gapBound s < a) (hb : 0 < b) (hc : 0 < c) (ba : b ≤ a)
+  (ca : c ≤ a) : ∃ a', 0 < a' ∧ a' < a ∧ (s + 1) * (a - a') < a ∧ a'.Coprime b ∧ a'.Coprime c
+Rigidity.E3.PC.compress_keep {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {d d' : Fin 3 → ℕ} (S : PC.System ι κ α)
+  (h : d' ≤ d) (M : PC.Point α d) (k : Fin 3) (pos : ∀ (j : Fin 3), 0 < d j) (same : ∀ (j : Fin 3), j ≠ k → d' j = d j)
+  (small : (Fintype.card ι + Fintype.card κ + 1) * (d k - d' k) < d k) {r : ℕ} (hr : 0 < r)
+  (rk : r * Block.volume d ≤ (S.eval M).rank) : (r - 1) * Block.volume d' < (S.eval (PC.compress h M)).rank
+Rigidity.E3.Poly.Computes.machine {m : ℕ} {f : Poly.Args m → Poly.Word} (h : Poly.Computes f) :
+  ∃ k l P b,
+    ∀ (x : Fin m → List Bool),
+      ∃ t ≤ Polynomial.eval (∑ i, (x i).length) b,
+        Machine.Exec P.code t (some P.start) (Sum.elim x fun x => []) none (Machine.single P.output (f x))
+Rigidity.E3.Poly.Computes.iterate {m : ℕ} {init w : Poly.Args m → Poly.Word} {step : Poly.Args (m + 1) → Poly.Word}
+  (hi : Poly.Computes init) (hw : Poly.Computes w) (hs : Poly.Computes step) (bound : Polynomial ℕ)
+  (small :
+    ∀ (x : Poly.Args m),
+      ∀ i ≤ List.length (w x),
+        List.length ((fun v => step (Fin.cons v x))^[i] (init x)) ≤ Polynomial.eval (Poly.size x) bound) :
+  Poly.Computes fun x => (fun v => step (Fin.cons v x))^[List.length (w x)] (init x)
+Rigidity.E3.Poly.Computes.unary {f : Poly.Args 1 → Poly.Word} (h : Poly.Computes f) :
+  Nonempty (Turing.TM2ComputableInPolyTime bitEncoding bitEncoding fun x => f fun x_1 => x)
+'Rigidity.E3.PC.roundTensor_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.PC.boost_spec {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {d : Fin 3 → ℕ} {r : ℕ}
+  (S : PC.System ι κ α) {M : PC.Point α d} (h : r * Block.volume d < (S.eval M).rank) :
+  PC.Good S (r + 1) (PC.boost S M r) ∧ PC.Small (Fintype.card ι + Fintype.card κ) (PC.boost S M r)
+Rigidity.E3.PC.pcRank_attained {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] (S : PC.System ι κ α) :
+  ∃ x,
+    PC.Good S S.pcRank x ∧
+      PC.Small (Fintype.card ι + Fintype.card κ) x ∧ (S.eval x.data).rank = S.pcRank * Block.volume x.sizes
+'Rigidity.E3.PC.pcRank_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.PC.simultaneous_rank {α β : Type} {d : Fin 3 → ℕ} [Finite β] [Fintype α] {I J : β → Type}
+  [(i : β) → Fintype (I i)] [(i : β) → Fintype (J i)] (S : (i : β) → PC.System (I i) (J i) α) (r : β → ℕ)
+  (sat : ∀ (i : β), ∃ M, r i ≤ ((S i).eval M).rank) : ∃ N, ∀ (i : β), r i ≤ ((S i).eval N).rank
+Rigidity.E3.PC.pcRank_polynomial_witness {ι κ α : Type} [Fintype α] (S : PC.System ι κ α) [Fintype ι] [Fintype κ] :
+  let s := Fintype.card ι + Fintype.card κ;
+  ∃ x,
+    PC.Good S S.pcRank x ∧
+      PC.Small s x ∧
+        (S.eval x.data).rank = S.pcRank * Block.volume x.sizes ∧
+          Fintype.card (PC.Entry α x.sizes) ≤ 3 * Fintype.card α * PC.gapBound s ^ 2 ∧
+            PC.BoundedEntries x.data (Fintype.card κ * PC.gapBound s ^ 3)
+'Rigidity.E3.PC.pcRank_polynomial_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.Computes.flatMapRange {m : ℕ} {w : Poly.Args m → Poly.Word} {f : Poly.Args (m + 1) → Poly.Word}
+  (hw : Poly.Computes w) (hf : Poly.Computes f) :
+  Poly.Computes fun x => List.flatMap (fun i => f (Fin.cons (List.replicate i true) x)) (List.range (List.length (w x)))
+Rigidity.E3.Poly.convert_graph_length {n : ℕ} (G : Rigidity.Graph n) :
+  List.length (Poly.convert (encodeGraph G)) = n + 1 + (n * n + 3 * n) * (n * n + 3 * n) * 3 * n * 2
+Rigidity.E3.Poly.convert_polytime : Nonempty (Turing.TM2ComputableInPolyTime bitEncoding bitEncoding Poly.convert)
+Rigidity.E3.Poly.convert_rank {n : ℕ} (G : Rigidity.Graph n) :
+  ∃ B, Poly.Ternary B ∧ Poly.convert (encodeGraph G) = Poly.encodePencil B ∧ (PC.ofPencil B).pcRank = rank G Finset.univ
+Rigidity.E3.Poly.dbt32_of_pencil (f : Poly.Word → Poly.Word) (time : Poly.Computes fun x => f (x 0))
+  (spec :
+    ∀ {n : ℕ} (B : Block.Pencil n), Poly.Ternary B → f (Poly.encodePencil B) = Poly.unary (PC.ofPencil B).pcRank) :
+  Source.dbt32
+'Rigidity.E3.Poly.dbt32_of_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.PC.pcRank_common {α β : Type} [Fintype α] [Finite β] {I J : β → Type} [(b : β) → Fintype (I b)]
+  [(b : β) → Fintype (J b)] (S : (b : β) → PC.System (I b) (J b) α) :
+  ∃ x, (∀ (k : Fin 3), 0 < x.sizes k) ∧ ∀ (b : β), ((S b).eval x.data).rank = (S b).pcRank * Block.volume x.sizes
+Rigidity.E3.PC.System.rowRank_submod {ι κ α : Type} (S : PC.System ι κ α) [Fintype α] [Fintype κ] [DecidableEq ι]
+  (U V : Finset ι) : S.rowRank (U ∪ V) + S.rowRank (U ∩ V) ≤ S.rowRank U + S.rowRank V
+Rigidity.E3.PC.System.greedyRows_spec {ι κ α : Type} [DecidableEq ι] [Fintype α] [Fintype κ] (S : PC.System ι κ α)
+  (l : List ι) :
+  S.greedyRows l ⊆ l.toFinset ∧
+    S.rowRank (S.greedyRows l) = S.rowRank l.toFinset ∧ (S.greedyRows l).card = S.rowRank l.toFinset
+Rigidity.E3.PC.System.pcRank_inflate {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {d : Fin 3 → ℕ}
+  (S : PC.System ι κ α) (M : PC.Point α d) : (S.inflate M).pcRank = S.pcRank * Block.volume d
+Rigidity.E3.PC.pivot_exists {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (A : Matrix ι κ ℚ) :
+  Nonempty (PC.Pivot A)
+Rigidity.E3.PC.schur_grid_iff {ι κ μ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [Fintype μ] (L : Matrix ι ι ℚ)
+  (A : Matrix ι κ ℚ) (B : Matrix μ ι ℚ) (D : Matrix μ κ ℚ) :
+  (∃ m ≤ Fintype.card ι + Fintype.card κ,
+      Fintype.card ι < (Matrix.fromBlocks (1 - ↑m • L) (↑m • A) (↑m • B) (↑m • D)).rank) ↔
+    D ≠ 0 ∨ ∃ j < Fintype.card ι, B * L ^ j * A ≠ 0
+Rigidity.E3.PC.System.normal_gain_iff {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {μ : Type} [Fintype μ]
+  [DecidableEq ι] (T : PC.System (ι ⊕ μ) (ι ⊕ κ) α) (h : T.base = Matrix.fromBlocks 1 0 0 0) :
+  Fintype.card ι < T.pcRank ↔ ∃ x, T.detects x.data
+Rigidity.E3.PC.System.probe_iff {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {d : Fin 3 → ℕ} {r : ℕ}
+  (S : PC.System ι κ α) (M : PC.Point α d) (pos : ∀ (k : Fin 3), 0 < d k) (eq : (S.eval M).rank = r * Block.volume d) :
+  r < S.pcRank ↔ ∃ x, (S.probe M).detects x.data
+Rigidity.E3.PC.System.advance_spec {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {d : Fin 3 → ℕ} {r : ℕ}
+  (S : PC.System ι κ α) (M : PC.Point α d) (eq : (S.eval M).rank = r * Block.volume d)
+  {x : PC.Input (PC.ExpandedVar α d)} (hit : (S.probe M).detects x.data) :
+  PC.Good S (r + 1) (S.advance r M x) ∧ PC.Small (Fintype.card ι + Fintype.card κ) (S.advance r M x)
+'Rigidity.E3.PC.System.probe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.E3.PC.System.advance_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.PC.pivotSearch {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (A : Matrix ι κ ℚ)
+  (rows : List ι) (cols : List κ) (hr : ∀ (i : ι), i ∈ rows) (hc : ∀ (j : κ), j ∈ cols) : PC.Pivot A
+Rigidity.E3.PC.PivotSearch.rank_tests {ι κ : Type} [DecidableEq ι] [DecidableEq κ] [Fintype ι] [Fintype κ]
+  (A : Matrix ι κ ℚ) (rows : List ι) (cols : List κ) (hr : ∀ (i : ι), i ∈ rows) (hc : ∀ (j : κ), j ∈ cols) :
+  List.length (PC.PivotSearch.search A rows cols).1.2 + List.length (PC.PivotSearch.search A rows cols).2.2 =
+    Fintype.card ι + Fintype.card κ
+Rigidity.E3.PC.System.realize_rank {ι κ μ α : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] {d : Fin 3 → ℕ}
+  (N : PC.System ι ι α) (V : PC.System ι κ α) (U : PC.System μ ι α) (D : PC.System μ κ α) [Fintype α] (M : PC.Point α d)
+  {t : ℕ} (nil : N.eval M ^ t = 0) :
+  ((N.realize V U D).eval M).rank =
+    Fintype.card ι * Block.volume d + (D.eval M + (U.eval M * ∑ j ∈ Finset.range t, N.eval M ^ j) * V.eval M).rank
+Rigidity.E3.PC.System.tryNext_spec {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] (S : PC.System ι κ α)
+  {J : Finset (Fin 3)} (test : PC.Tester) (supp : S.Supported J) (ok : test.Solves J) {s : PC.State α}
+  (valid : S.Valid s) :
+  S.Valid (S.tryNext (fun {β} [Fintype β] {a b c} => test) s) ∧
+    (S.tryNext (fun {β} [Fintype β] {a b c} => test) s).1 = min (s.1 + 1) S.pcRank
+Rigidity.E3.PC.System.runRank_spec {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] (S : PC.System ι κ α)
+  {J : Finset (Fin 3)} (test : PC.Tester) (supp : S.Supported J) (ok : test.Solves J) :
+  (S.runRank fun {β} [Fintype β] {a b c} => test).1 = S.pcRank ∧
+    PC.Good S S.pcRank (S.runRank fun {β} [Fintype β] {a b c} => test).2 ∧
+      PC.Small (Fintype.card ι + Fintype.card κ) (S.runRank fun {β} [Fintype β] {a b c} => test).2 ∧
+        (S.eval (S.runRank fun {β} [Fintype β] {a b c} => test).2.data).rank =
+          S.pcRank * Block.volume (S.runRank fun {β} [Fintype β] {a b c} => test).2.sizes
+'Rigidity.E3.PC.System.runRank_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.ComputesBin.mul {m : ℕ} {f g : Poly.Args m → ℕ} (hf : Poly.ComputesBin f) (hg : Poly.ComputesBin g) :
+  Poly.ComputesBin fun x => f x * g x
+Rigidity.E3.Poly.ComputesBin.ifLt {m : ℕ} {f g : Poly.Args m → ℕ} {u v : Poly.Args m → Poly.Word}
+  (hf : Poly.ComputesBin f) (hg : Poly.ComputesBin g) (hu : Poly.Computes u) (hv : Poly.Computes v) :
+  Poly.Computes fun x => if f x < g x then u x else v x
+'Rigidity.E3.Poly.ComputesBin.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.PC.System.word_of_power {ι α : Type} [Fintype ι] [Fintype α] {d : Fin 3 → ℕ} [DecidableEq ι]
+  (S : PC.System ι ι α) (k : Fin 3) (M : PC.Point α d) {a b : ι} {u v : Block.TensorIndex d} {t : ℕ}
+  (h : (S.eval M ^ t) (a, u) (b, v) ≠ 0) : ∃ w, w.length ≤ t ∧ ∃ x, S.word k M t w (a, u) (b, x) ≠ 0
+Rigidity.E3.PC.word_shift_nonzero {ι α : Type} [Fintype α] {d : Fin 3 → ℕ} [Fintype ι] [DecidableEq ι]
+  (S : PC.System ι ι α) (k : Fin 3) (M : PC.Point α d) (t : ℕ) (w : List α) (a b : ι) (u v : Block.TensorIndex d)
+  (nz : S.word k M t w (a, u) (b, v) ≠ 0) : ∃ u' v', (S.eval (PC.wordShift k M w) ^ t) (a, u') (b, v') ≠ 0
+Rigidity.E3.PC.System.history_rank {ι α : Type} [Fintype ι] [Fintype α] {d : Fin 3 → ℕ} [DecidableEq ι]
+  (S : PC.System ι ι α) (k : Fin 3) (t : ℕ) (a : ι) (W : Finset (List α)) (M : PC.Point α d) :
+  ((S.historyPencil k t a W).eval M).rank =
+    Fintype.card (PC.Nodes ι t W) * Block.volume d + Module.finrank ℚ ↥(S.wordSpace k M t a W)
+Rigidity.E3.PC.System.frontier_small {ι α : Type} [Fintype ι] [Fintype α] [DecidableEq ι] (S : PC.System ι ι α)
+  (k : Fin 3) (t : ℕ) (a : ι) (p : PC.Tester) {J : Finset (Fin 3)} (ok : p.Solves (J.erase k)) (supp : S.Supported J)
+  (n : ℕ) (hn : n ≤ t) :
+  (PC.frontier (S.wordScore k t a fun {β} [Fintype β] {a b c} => p) n).card ≤ max 1 ((t + 1) * Fintype.card ι)
+Rigidity.E3.PC.System.frontier_hit {ι α : Type} [Fintype ι] [Fintype α] {d : Fin 3 → ℕ} [DecidableEq ι]
+  (S : PC.System ι ι α) (k : Fin 3) (M : PC.Point α d) (t : ℕ) (a : ι) (score : Finset (List α) → ℕ)
+  (acc : S.Accurate k M t a score) {b : ι} {u v : Block.TensorIndex d} (nz : (S.eval M ^ t) (a, u) (b, v) ≠ 0) :
+  ∃ w ∈ PC.frontier score t, ∃ y z, S.word k M t w (a, y) (b, z) ≠ 0
+Rigidity.E3.PC.PowerTest.liftClass_solves {J : Finset (Fin 3)} (p : PC.PowerTest) (k : Fin 3)
+  (ok : p.Solves (J.erase k)) :
+  PC.PowerTest.Solves (fun {ι α} [Fintype ι] [DecidableEq ι] [Fintype α] => p.liftClass k) J
+Rigidity.E3.PC.threeTests_solves : (@PC.threeTests).Solves Finset.univ
+Rigidity.E3.PC.System.algorithm_spec {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] (A : PC.System ι κ α) :
+  A.algorithm.1 = A.pcRank ∧
+    PC.Good A A.pcRank A.algorithm.2 ∧
+      PC.Small (Fintype.card ι + Fintype.card κ) A.algorithm.2 ∧
+        (A.eval A.algorithm.2.data).rank = A.pcRank * Block.volume A.algorithm.2.sizes
+Rigidity.E3.PC.graph_algorithm {n : ℕ} (G : Rigidity.Graph n) : (PC.graphSystem G).algorithm.1 = rank G Finset.univ
+'Rigidity.E3.PC.graph_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.ComputesBin.gcd {m : ℕ} {f g : Poly.Args m → ℕ} (hf : Poly.ComputesBin f) (hg : Poly.ComputesBin g) :
+  Poly.ComputesBin fun x => (f x).gcd (g x)
+Rigidity.E3.Poly.ComputesRat.div {m : ℕ} {f g : Poly.Args m → ℚ} (hf : Poly.ComputesRat f) (hg : Poly.ComputesRat g) :
+  Poly.ComputesRat fun x => f x / g x
+Rigidity.E3.Poly.ComputesRat.sumRange {m : ℕ} {w : Poly.Args m → Poly.Word} {f : Poly.Args (m + 1) → ℚ}
+  (hf : Poly.ComputesRat f) (hw : Poly.Computes w) :
+  Poly.ComputesRat fun x => ∑ i ∈ Finset.range (List.length (w x)), f (Fin.cons (Poly.unary i) x)
+'Rigidity.E3.Poly.ComputesRat.sumRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.mulWords_polytime : Poly.Computes fun x => Poly.mulWords (x 0) (x 1)
+Rigidity.E3.Poly.pivot_spec (w : Poly.Word) (h : ∃ i < Poly.rows w, ∃ j < Poly.cols w, Poly.entry w i j ≠ 0) :
+  Poly.pivotRow w < Poly.rows w ∧ Poly.pivotCol w < Poly.cols w ∧ Poly.entry w (Poly.pivotRow w) (Poly.pivotCol w) ≠ 0
+Rigidity.E3.PC.Elimination.rank_update {ι κ : Type} [Fintype ι] [Fintype κ] (A : Matrix ι κ ℚ) (i : ι) (j : κ)
+  (h : A i j ≠ 0) : (PC.Elimination.update A i j).rank + 1 = A.rank
+Rigidity.E3.PC.Elimination.Invariant.height_le {ι κ : Type} {k n h : ℕ} {A B : Matrix ι κ ℚ} [Fintype ι] [Fintype κ]
+  (inv : PC.Elimination.Invariant A B k) (bound : ∀ (i : ι) (j : κ), Poly.ratHeight (A i j) ≤ h) (size : A.rank ≤ n)
+  (a : ι) (b : κ) : Poly.ratHeight (B a b) ≤ 2 * Poly.minorBound n h
+Rigidity.E3.Poly.elimRank_correct {r c : ℕ} (A : Matrix (Fin r) (Fin c) ℚ) :
+  Poly.elimRank (Poly.encodeFinMatrix A) = Poly.unary A.rank
+Rigidity.E3.Poly.elim_polytime : Nonempty (Turing.TM2ComputableInPolyTime bitEncoding bitEncoding Poly.elimRank)
+Rigidity.E3.Poly.rational_rank :
+  ∃ f,
+    Nonempty (Turing.TM2ComputableInPolyTime bitEncoding bitEncoding f) ∧
+      ∀ {r c : ℕ} (A : Matrix (Fin r) (Fin c) ℚ), f (Poly.encodeFinMatrix A) = Poly.unary A.rank
+'Rigidity.E3.Poly.rational_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.PC.rationalSelect_spec {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] {d : ℕ} (B : Matrix ι κ ℚ)
+  (A : α → Matrix ι κ ℚ) (M : α → Matrix (Fin d) (Fin d) ℚ) [NeZero d] :
+  ∃ r, (PC.blow B A M).rank ≤ d * r ∧ d * r ≤ (PC.blow B A (PC.rationalSelect B A M)).rank
+'Rigidity.E3.PC.rationalSelect_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Rigidity.E3.localRankAlgorithm : {n : ℕ} → Rigidity.Graph n → ℕ :=
+fun {n} G => (PC.graphSystem G).algorithm.1
+def Rigidity.E3.globalAlgorithm : {n : ℕ} → Rigidity.Graph n → Bool :=
+fun {n} G => Queries.Tree.run localRankAlgorithm (Queries.solve (n + 1) G Finset.univ)
+Rigidity.E3.global_algorithm {n : ℕ} (G : Rigidity.Graph n) :
+  (globalAlgorithm G = true ↔ ∀ (p : Rigidity.Config n 3), Rigidity.AlgebraicGeneric p → Rigidity.Global G 2 p) ∧
+    Queries.Tree.calls localRankAlgorithm (Queries.solve (n + 1) G Finset.univ) ≤ (n + 1) * (1 + (n * n + n))
+'Rigidity.E3.global_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.ComputesNat.search3 {m : ℕ} {n d : Poly.Args m → ℕ} (hn : Poly.ComputesNat n) (hd : Poly.ComputesNat d)
+  (score : Poly.Args m → (Bool → ℕ) → ℕ → ℕ)
+  (h :
+    Poly.ComputesNat fun z =>
+      score (Fin.tail (Fin.tail (Fin.tail z)))
+        (fun b => if b = true then List.length (z (Fin.succ 0)) else List.length (z 0))
+        (List.length (z (Fin.succ 0).succ))) :
+  (∀ (b : Bool), Poly.ComputesNat fun x => (PC.search3 (score x) (n x) (d x)).1 b) ∧
+    Poly.ComputesNat fun x => (PC.search3 (score x) (n x) (d x)).2
+Rigidity.E3.Poly.paramEntry_eq {α : Type} {d : ℕ} (N : Poly.Table) (L : α → Matrix (Fin d) (Fin d) ℚ) (x : Bool → ℕ)
+  (z : ℚ) (l : α) (agree : ∀ (a b : Fin d), N ↑a ↑b = L l a b) (i j : Fin d) :
+  Poly.paramEntry N d (x true) (x false) z ↑i ↑j = PC.paramCandidate L x z l i j
+Rigidity.E3.Poly.tableScore_eq {r c a d : ℕ} {B : Poly.Table} {A N : Poly.Tables} (B₀ : Matrix (Fin r) (Fin c) ℚ)
+  (A₀ : Fin a → Matrix (Fin r) (Fin c) ℚ) (M₀ : Fin a → Matrix (Fin d) (Fin d) ℚ)
+  (b : ∀ (i : Fin r) (j : Fin c), B ↑i ↑j = B₀ i j) (hA : ∀ (l : Fin a) (i : Fin r) (j : Fin c), A ↑l ↑i ↑j = A₀ l i j)
+  (hN : ∀ (l : Fin a) (i j : Fin d), N ↑l ↑i ↑j = M₀ l i j) : Poly.tableScore r c a d B A N = (PC.blow B₀ A₀ M₀).rank
+Rigidity.E3.Poly.selectTables_eq {r c a d : ℕ} {B : Poly.Table} {A M : Poly.Tables} (B₀ : Matrix (Fin r) (Fin c) ℚ)
+  (A₀ : Fin a → Matrix (Fin r) (Fin c) ℚ) (M₀ : Fin a → Matrix (Fin d) (Fin d) ℚ)
+  (b : ∀ (i : Fin r) (j : Fin c), B ↑i ↑j = B₀ i j) (hA : ∀ (l : Fin a) (i : Fin r) (j : Fin c), A ↑l ↑i ↑j = A₀ l i j)
+  (hM : ∀ (l : Fin a) (i j : Fin d), M ↑l ↑i ↑j = M₀ l i j) (l : Fin a) (i j : Fin d) :
+  Poly.selectTables r c a d B A M ↑l ↑i ↑j = PC.rationalSelect B₀ A₀ M₀ l i j
+Rigidity.E3.Poly.computes_selectTables {m : ℕ} {B : Poly.Args m → Poly.Table} {A M : Poly.Args m → Poly.Tables}
+  {r' c' d a : Poly.Args m → ℕ} (hr : Poly.ComputesNat r') (hw : Poly.ComputesNat c') (ha : Poly.ComputesNat a)
+  (hd : Poly.ComputesNat d) (hb : Poly.ComputesTable B) (hc : Poly.ComputesTables A) (hm : Poly.ComputesTables M) :
+  Poly.ComputesTables fun x => Poly.selectTables (r' x) (c' x) (a x) (d x) (B x) (A x) (M x)
+'Rigidity.E3.Poly.computes_selectTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.roundTables_bound {r c a d : ℕ} {B : Poly.Table} {A M : Poly.Tables} (l i j : ℕ) :
+  ∃ z ≤ c * d, Poly.roundTables r c a d B A M l i j = ↑z
+Rigidity.E3.Poly.roundTables_spec {r c a d : ℕ} {B : Poly.Table} {A M : Poly.Tables} (hd : 0 < d) :
+  ∃ t, Poly.tableScore r c a d B A M ≤ d * t ∧ d * t ≤ Poly.tableScore r c a d B A (Poly.roundTables r c a d B A M)
+Rigidity.E3.Poly.computes_roundTables {m : ℕ} {B : Poly.Args m → Poly.Table} {A M : Poly.Args m → Poly.Tables}
+  {r' c' a d : Poly.Args m → ℕ} (hr : Poly.ComputesNat r') (hc : Poly.ComputesNat c') (ha : Poly.ComputesNat a)
+  (hd : Poly.ComputesNat d) (hb : Poly.ComputesTable B) (hA : Poly.ComputesTables A) (hM : Poly.ComputesTables M) :
+  Poly.ComputesTables fun x => Poly.roundTables (r' x) (c' x) (a x) (d x) (B x) (A x) (M x)
+'Rigidity.E3.Poly.roundTables_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.E3.Poly.computes_roundTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.tensorScore_eq {r c a : ℕ} {d : Poly.TensorDims} {B : Poly.Table} {A M : Poly.Triple}
+  (S : PC.System (Fin r) (Fin c) (Fin a)) (M₀ : PC.Point (Fin a) d)
+  (b : ∀ (i : Fin r) (j : Fin c), B ↑i ↑j = S.base i j)
+  (hA : ∀ (k : Fin 3) (l : Fin a) (i : Fin r) (j : Fin c), A k ↑l ↑i ↑j = S.coeff k l i j)
+  (hM : ∀ (k : Fin 3) (l : Fin a) (i j : Fin (d k)), M k ↑l ↑i ↑j = M₀ k l i j) :
+  Poly.tensorScore r c a d B A M = (S.eval M₀).rank
+Rigidity.E3.Poly.computes_tensorScore {m : ℕ} {D : Poly.Args m → Poly.TensorDims} {r c a : Poly.Args m → ℕ}
+  {B : Poly.Args m → Poly.Table} {A M : Poly.Args m → Poly.Triple} (hr : Poly.ComputesNat r) (hc : Poly.ComputesNat c)
+  (ha : Poly.ComputesNat a) (hd : Poly.ComputesDims D) (hb : Poly.ComputesTable B) (hA : Poly.ComputesTriple A)
+  (hM : Poly.ComputesTriple M) : Poly.ComputesNat fun x => Poly.tensorScore (r x) (c x) (a x) (D x) (B x) (A x) (M x)
+'Rigidity.E3.Poly.computes_tensorScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.ComputesDims.shape {m : ℕ} {D : Poly.Args m → Poly.TensorDims} {r : Poly.Args m → ℕ}
+  (hD : Poly.ComputesDims D) (hr : Poly.ComputesNat r) : Poly.ComputesDims fun x => PC.shape (D x) (r x)
+Rigidity.E3.Poly.ComputesDims.stepSizes {m : ℕ} {D : Poly.Args m → Poly.TensorDims} {s : Poly.Args m → ℕ}
+  (hD : Poly.ComputesDims D) (hs : Poly.ComputesNat s) : Poly.ComputesDims fun x => Poly.stepSizes (s x) (D x)
+Rigidity.E3.Poly.stepDown_sizes {ι κ α : Type} [Fintype ι] [Fintype κ] [Fintype α] (S : PC.System ι κ α)
+  (x : PC.Input α) : (PC.stepDown S x).sizes = Poly.stepSizes (Fintype.card ι + Fintype.card κ) x.sizes
+'Rigidity.E3.Poly.ComputesDims.stepSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.torso_torso {n : ℕ} {G : Rigidity.Graph n} {V B C : Finset (Fin n)} (h : C ⊆ B) (s : B ⊆ V) :
+  torso (torso G V B) B C = torso G V C
+'Rigidity.E3.torso_torso' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.splitScore (r c a : ℕ) (d : Poly.TensorDims) (k : Fin 3) (B : Poly.Table) (A M : Poly.Triple)
+  (N : Poly.Tables) :
+  Poly.tensorScore r c a d B A (Function.update M k N) =
+    Poly.tableScore (r * Poly.restSize d k) (c * Poly.restSize d k) a (d k) (Poly.splitTableBase d k a B A M)
+      (Poly.splitTableCoeff d k A) N
+Rigidity.E3.Poly.padTriple_score (r c a : ℕ) (d : Poly.TensorDims) (B : Poly.Table) (A M : Poly.Triple) (n : ℕ)
+  (h : n * Poly.tensorSize d < Poly.tensorScore r c a d B A M) :
+  n * Poly.tensorSize (PC.shape d n) < Poly.tensorScore r c a (PC.shape d n) B A (Poly.padTriple d (PC.shape d n) M)
+Rigidity.E3.Poly.roundTriple_spec {r c a : ℕ} {d : Poly.TensorDims} {B : Poly.Table} {A M : Poly.Triple}
+  (pos : ∀ (k : Fin 3), 0 < d k) (cop : Pairwise fun i j => (d i).Coprime (d j)) :
+  Poly.tensorScore r c a d B A M ≤ Poly.tensorScore r c a d B A (Poly.roundTriple r c a d B A M) ∧
+    Poly.tensorSize d ∣ Poly.tensorScore r c a d B A (Poly.roundTriple r c a d B A M)
+Rigidity.E3.Poly.roundTriple_gain {r c a : ℕ} {d : Poly.TensorDims} {B : Poly.Table} {A M : Poly.Triple}
+  (pos : ∀ (k : Fin 3), 0 < d k) (cop : Pairwise fun i j => (d i).Coprime (d j)) {s : ℕ}
+  (h : s * Poly.tensorSize d < Poly.tensorScore r c a d B A M) :
+  (s + 1) * Poly.tensorSize d ≤ Poly.tensorScore r c a d B A (Poly.roundTriple r c a d B A M)
+Rigidity.E3.Poly.roundTriple_bound (r c a : ℕ) (d : Poly.TensorDims) (B : Poly.Table) (A M : Poly.Triple) :
+  Poly.SmallTriple (c * Poly.tensorSize d) (Poly.roundTriple r c a d B A M)
+Rigidity.E3.Poly.computes_roundTriple {m : ℕ} {r' c' a : Poly.Args m → ℕ} {D : Poly.Args m → Poly.TensorDims}
+  {B : Poly.Args m → Poly.Table} {A M : Poly.Args m → Poly.Triple} (hr : Poly.ComputesNat r') (hc : Poly.ComputesNat c')
+  (ha : Poly.ComputesNat a) (hd : Poly.ComputesDims D) (hb : Poly.ComputesTable B) (hA : Poly.ComputesTriple A)
+  (hM : Poly.ComputesTriple M) :
+  Poly.ComputesTriple fun x => Poly.roundTriple (r' x) (c' x) (a x) (D x) (B x) (A x) (M x)
+'Rigidity.E3.Poly.roundTriple_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.E3.Poly.computes_roundTriple' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.pivotMinor_ne (r c : ℕ) (B : Poly.Table) :
+  ((Poly.toMatrix r c B).submatrix ⇑(Poly.pivotRowOrder r c B) ⇑(Poly.pivotColOrder r c B)).toBlocks₁₁.det ≠ 0
+Rigidity.E3.Poly.computes_pivotTable {m : ℕ} {r c : Poly.Args m → ℕ} {B : Poly.Args m → Poly.Table}
+  (hr : Poly.ComputesNat r) (hc : Poly.ComputesNat c) (hb : Poly.ComputesTable B) :
+  Poly.ComputesTable fun x => Poly.pivotTable (r x) (c x) (B x)
+Rigidity.E3.Poly.inverseWords_correct {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ) (h : A.det ≠ 0) :
+  Poly.inverseWords (Poly.encodeFinMatrix A) = Poly.encodeFinMatrix A⁻¹
+Rigidity.E3.Poly.inverseWords_polytime :
+  Nonempty (Turing.TM2ComputableInPolyTime bitEncoding bitEncoding Poly.inverseWords)
+'Rigidity.E3.Poly.inverseWords_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.E3.Poly.inverseWords_polytime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.boostState_spec {r c a s : ℕ} {d : Poly.TensorDims} {B : Poly.Table} {A M : Poly.Triple}
+  (h : s * Poly.tensorSize d < Poly.tensorScore r c a d B A M) :
+  Poly.ValidState r c a B A (Poly.boostState r c a d B A M s)
+Rigidity.E3.Poly.computes_boostState {m : ℕ} {r' c' a n : Poly.Args m → ℕ} {D : Poly.Args m → Poly.TensorDims}
+  {B : Poly.Args m → Poly.Table} {A M : Poly.Args m → Poly.Triple} (hr : Poly.ComputesNat r') (hc : Poly.ComputesNat c')
+  (ha : Poly.ComputesNat a) (hd : Poly.ComputesDims D) (hb : Poly.ComputesTable B) (hA : Poly.ComputesTriple A)
+  (hM : Poly.ComputesTriple M) (hn : Poly.ComputesNat n) :
+  Poly.ComputesState fun x => Poly.boostState (r' x) (c' x) (a x) (D x) (B x) (A x) (M x) (n x)
+Rigidity.E3.Poly.rankStates_correct {r c a : ℕ} {B : Poly.Table} {A : Poly.Triple} {find : Poly.State → Poly.State}
+  (ok : Poly.FindsGain r c a B A find) : (Poly.rankStates r c a B A find c).level = (Poly.tableSystem r c a B A).pcRank
+Rigidity.E3.Poly.computes_rankStates {m : ℕ} {r' c' a : Poly.Args m → ℕ} {B : Poly.Args m → Poly.Table}
+  {A : Poly.Args m → Poly.Triple} {find : Poly.Args m → Poly.State → Poly.State} (hr : Poly.ComputesNat r')
+  (hc : Poly.ComputesNat c') (ha : Poly.ComputesNat a) (hb : Poly.ComputesTable B) (hA : Poly.ComputesTriple A)
+  (hfind :
+    ∀ {X : Poly.Args (m + 2) → Poly.State},
+      Poly.ComputesState X → Poly.ComputesState fun z => find (Fin.tail (Fin.tail z)) (X z)) :
+  Poly.ComputesState fun x => Poly.rankStates (r' x) (c' x) (a x) (B x) (A x) (find x) (c' x)
+Rigidity.E3.Poly.normalizeScore (r c a : ℕ) (B : Poly.Table) (A : Poly.Triple) (d : Poly.TensorDims) (M : Poly.Triple) :
+  Poly.tensorScore r c a d (Poly.normalizeCoeff r c B B) (Poly.normalizeTriple r c B A) M =
+    Poly.tensorScore r c a d B A M
+Rigidity.E3.Poly.computes_normalizeTriple {m : ℕ} {r c : Poly.Args m → ℕ} {B : Poly.Args m → Poly.Table}
+  {A : Poly.Args m → Poly.Triple} (hr : Poly.ComputesNat r) (hc : Poly.ComputesNat c) (hb : Poly.ComputesTable B)
+  (ha : Poly.ComputesTriple A) : Poly.ComputesTriple fun x => Poly.normalizeTriple (r x) (c x) (B x) (A x)
+Rigidity.E3.Poly.tensorScore_inflate (r c a : ℕ) (d e : Poly.TensorDims) (B : Poly.Table) (A M N : Poly.Triple) :
+  Poly.tensorScore (r * Poly.tensorSize d) (c * Poly.tensorSize d) (Poly.varSize a d) e (Poly.tensorTable d a B A M)
+      (Poly.inflateCoeff d a A) N =
+    Poly.tensorScore r c a (d * e) B A (Poly.joinTriple d e a M N)
+Rigidity.E3.Poly.computes_joinTriple {m : ℕ} {D E : Poly.Args m → Poly.TensorDims} {M N : Poly.Args m → Poly.Triple}
+  {a : Poly.Args m → ℕ} (hd : Poly.ComputesDims D) (he : Poly.ComputesDims E) (ha : Poly.ComputesNat a)
+  (hM : Poly.ComputesTriple M) (hN : Poly.ComputesTriple N) :
+  Poly.ComputesTriple fun x => Poly.joinTriple (D x) (E x) (a x) (M x) (N x)
+Rigidity.E3.Poly.computes_matrixPower {m : ℕ} {n t : Poly.Args m → ℕ} {B : Poly.Args m → Poly.Table}
+  (hn : Poly.ComputesNat n) (ht : Poly.ComputesNat t) (hb : Poly.ComputesTable B) :
+  Poly.ComputesTable fun x => Poly.matrixPower (n x) (t x) (B x)
+Rigidity.E3.Poly.toMatrix_matrixPower (n t : ℕ) (B : Poly.Table) :
+  Poly.toMatrix n n (Poly.matrixPower n t B) = Poly.toMatrix n n B ^ t
+Rigidity.E3.Poly.queryHit_iff_tableHit (r c a : ℕ) (B : Poly.Table) (A : Poly.Triple)
+  (z : (Poly.normalizedSystem r c a B A).PowerQuery) (x : Poly.State) :
+  (Poly.normalizedSystem r c a B A).queryHit z { sizes := x.dims, data := Poly.tablePoint a x.dims x.data } ↔
+    Poly.TableHit (Poly.squareSize r c B) a 0 (Poly.squareTriple r c B A) (↑z.1 + 1) (↑z.2.1) (r + ↑z.2.2) x
+Rigidity.E3.Poly.dbt32_of_tableRank (time : Poly.TableRankTime) : Source.dbt32
+def Rigidity.E3.Poly.PowerRoutine.Runs : Poly.PowerRoutine → Prop :=
+fun p =>
+  ∀ {m : ℕ} {q a : Poly.Args m → ℕ} {B : Poly.Args m → Poly.Table} {A : Poly.Args m → Poly.Triple}
+    {j u v : Poly.Args m → ℕ},
+    Poly.ComputesNat q →
+      Poly.ComputesNat a →
+        Poly.ComputesTable B →
+          Poly.ComputesTriple A →
+            Poly.ComputesNat j →
+              Poly.ComputesNat u →
+                Poly.ComputesNat v → Poly.ComputesState fun x => p (q x) (a x) (B x) (A x) (j x) (u x) (v x)
+def Rigidity.E3.Poly.PowerRoutine.Solves : Poly.PowerRoutine → Finset (Fin 3) → Prop :=
+fun p J =>
+  ∀ (q a : ℕ) (B : Poly.Table) (A : Poly.Triple) (j u v : ℕ),
+    (Poly.tableSystem q q a B A).Supported J →
+      Poly.PossibleHit q a B A j u v → Poly.TableHit q a B A j u v (p q a B A j u v)
+Rigidity.E3.Poly.PowerRoutine.Solves.above {p : Poly.PowerRoutine} {J : Finset (Fin 3)} (hp : p.Solves J) :
+  p.probe.Above J
+Rigidity.E3.Poly.PowerRoutine.Runs.probe {p : Poly.PowerRoutine} (hp : p.Runs) : p.probe.Runs
+Rigidity.E3.Poly.dbt32_of_power {p : Poly.PowerRoutine} (time : p.Runs) (ok : p.Solves Finset.univ) : Source.dbt32
+'Rigidity.E3.Poly.dbt32_of_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.Poly.PowerRoutine.empty_runs : Poly.PowerRoutine.empty.Runs
+Rigidity.E3.Poly.PowerRoutine.empty_solves : Poly.PowerRoutine.empty.Solves ∅
+Rigidity.E3.Poly.hitScore_pos (q a : ℕ) (B : Poly.Table) (A : Poly.Triple) (t : ℕ) (u v : Fin q) (x : Poly.State) :
+  0 < Poly.hitScore q a B A t (↑u) (↑v) x ↔ Poly.TableHit q a B A t (↑u) (↑v) x
+Rigidity.E3.Poly.computes_hitScore {m : ℕ} {q a t i j : Poly.Args m → ℕ} {B : Poly.Args m → Poly.Table}
+  {A : Poly.Args m → Poly.Triple} {X : Poly.Args m → Poly.State} (hq : Poly.ComputesNat q) (ha : Poly.ComputesNat a)
+  (hb : Poly.ComputesTable B) (hA : Poly.ComputesTriple A) (ht : Poly.ComputesNat t) (hi : Poly.ComputesNat i)
+  (hj : Poly.ComputesNat j) (hx : Poly.ComputesState X) :
+  Poly.ComputesNat fun z => Poly.hitScore (q z) (a z) (B z) (A z) (t z) (i z) (j z) (X z)
+'Rigidity.E3.Poly.PowerRoutine.empty_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigidity.E3.Poly.computes_hitScore' depends on axioms: [propext, Classical.choice, Quot.sound]
