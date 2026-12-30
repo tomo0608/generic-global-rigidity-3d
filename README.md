@@ -34,6 +34,8 @@ or the higher-dimensional arguments in Section 12. Conjecture 20 is open.
 
 ## AI assistance
 
-The author posed the research questions and directed the investigation.
-OpenAI GPT-6.3 Astra through Codex developed proofs and wrote the Lean
-formalization and example checks. The author takes responsibility for the code.
+The author posed the research questions and directed the investigation. The author questioned proposed arguments, identified gaps in the exposition, and requested further work on counterexamples and higher-dimensional extensions. The author assessed which results to include and repeatedly called for revisions to the proofs, notation, figures, and organization of the paper.
+
+OpenAI's GPT-6.3 Astra, used through Codex, developed the proofs, constructed examples and counterexamples, helped formulate Conjecture 20, and wrote the Lean formalizations and Python verification scripts. It assisted with the literature search and drafted and revised both language versions in response to the author's comments. Separate Codex agents and Anthropic's Claude reviewed the mathematics and exposition.
+
+The author checked that the definitions in the main theorems agree with their Lean counterparts and examined the overall structure of the proofs. The author has not independently verified every proof step.
