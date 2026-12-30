@@ -32,7 +32,8 @@ This is a guide to the main results, not a one-to-one translation of every lemma
 | Theorem 17 | Sum of freedoms | `freedomSum` | [freedomSum](Rigidity/Euclidean3/Elimination/Freedom.lean) |
 | Theorem 18 | Five-connected graphs | `fiveConnected` | [five_of_flats](Rigidity/Euclidean3/Covers/CoverLift.lean) |
 | Theorem 19 | Cover criterion | `global_iff_cover` | [cover_of_flats](Rigidity/Euclidean3/Covers/CoverLift.lean) |
-| Section 10 | Correctness and rank query count | `rank_queries`, `global_algorithm` | [global_algorithm](Rigidity/Euclidean3.lean) |
+| Section 10.1 | Optimized decision tree and its quadratic bound | `quadratic_queries`, `quadratic_algorithm` | [tree, correctness and cost](Rigidity/Euclidean3/Complexity/Quadratic.lean), [retest criterion](Rigidity/Euclidean3/Complexity/EliminationQueries.lean), [unconditional theorems](Rigidity/Euclidean3.lean) |
+| Section 10 | Original tree with full retesting | `rank_queries`, `global_algorithm` | [global_algorithm](Rigidity/Euclidean3.lean) |
 | Section 11 | Signed cancellation | `signed_obstruction` | [Signed.signed_obstruction](Rigidity/Euclidean3/Cancellation/SignedPolynomial.lean) |
 
 ## How cited results enter the proofs
@@ -79,7 +80,17 @@ and the three allowed axioms `propext`, `Classical.choice`, and `Quot.sound`.
 An axiom check alone cannot detect an extra hypothesis in a theorem statement.
 Read the two full types in the entry file alongside the paper.
 
+`Queries.Fast.solve` tests completeness directly for at most four vertices.
+Otherwise it checks the input rank and each actual edge deletion once.
+The loop queries all n vertex labels (unused labels are ignored) and
+eliminates the least eligible vertex. `Queries.retest` reduces subsequent
+redundancy tests to the six pairs of a four-element neighborhood and to
+no pairs for larger neighborhoods. `quadratic_queries` proves correctness
+with the rank oracle and bounds calls on every oracle path by
+1 + n(n−1)/2 + n(n+6). `quadratic_algorithm` substitutes the verified
+local rank algorithm.
+
 The formalization uses Lean and mathlib. The bit cost of an individual rank
 query relies on van Dobben de Bruyn and Tyomkyn, Theorem 3.2. Neither main
-equivalence uses this bound. Section 12 is outside the formalization.
+equivalence uses this bound. The higher-dimensional extension in Section 9 and Section 12 are outside the formalization.
 Conjecture 20 remains open.

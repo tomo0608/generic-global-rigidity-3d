@@ -363,3 +363,8 @@ open Rigidity.E3
 #check Poly.computes_hitScore
 #print axioms Poly.PowerRoutine.empty_solves
 #print axioms Poly.computes_hitScore
+
+#check quadratic_queries
+#print axioms quadratic_queries
+#check quadratic_algorithm
+#print axioms quadratic_algorithm

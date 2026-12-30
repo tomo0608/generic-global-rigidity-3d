@@ -7,6 +7,11 @@ the paper. The [proof map](PROOF_MAP.md) links theorem numbers to declarations.
 The [entry file](Rigidity/Euclidean3.lean) proves the torso criterion
 (Theorem 1) and the cover criterion (Theorem 19).
 
+The [optimized decision tree](Rigidity/Euclidean3/Complexity/Quadratic.lean)
+uses at most 1 + n(n−1)/2 + n(n+6) rigidity rank queries. The entry file
+proves its correctness with both the rank oracle (`quadratic_queries`)
+and the verified rank routine (`quadratic_algorithm`).
+
 ## Verify
 
 Install Git, Python 3.9 or later and elan. From this directory run
@@ -24,7 +29,7 @@ Use `LEAN_NUM_THREADS=2 python3 verify.py` to limit parallelism on a memory-cons
 
 The separate example checks are listed in [Rigidity.lean](Rigidity.lean).
 The formal proofs do not include the bit cost of an individual rank query
-or the higher-dimensional arguments in Section 12. Conjecture 20 is open.
+or the higher-dimensional arguments in Sections 9 and 12. Conjecture 20 is open.
 
 ## AI assistance
 

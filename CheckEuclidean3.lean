@@ -79,6 +79,19 @@ example {n} (G : Graph n) :
     ∀ r, (Queries.solve (n+1) G univ).calls r ≤ (n+1) * (1 + (n*n+n)) :=
   rank_queries G
 
+example {n} (G : Graph n) :
+    ((Queries.Fast.solve G).run Queries.oracle = true ↔
+      ∀ p : Config n 3, AlgebraicGeneric p → Global G 2 p) ∧
+    ∀ r, (Queries.Fast.solve G).calls r ≤ 1 + n*(n-1)/2 + n*(n+6) :=
+  quadratic_queries G
+
+example {n} (G : Graph n) :
+    ((Queries.Fast.solve G).run (fun H => (PC.graphSystem H).algorithm.1) = true ↔
+      ∀ p : Config n 3, AlgebraicGeneric p → Global G 2 p) ∧
+    (Queries.Fast.solve G).calls (fun H => (PC.graphSystem H).algorithm.1) ≤
+      1 + n*(n-1)/2 + n*(n+6) :=
+  quadratic_algorithm G
+
 example : Source.cjt45 := cjt45
 example : Source.cjt63 := cjt63
 example {n} (G : Graph n) (V : Finset (Fin n)) : rank G V = cofactorRank (edges G V) := by

@@ -1,3 +1,4 @@
+import Rigidity.Euclidean3.Complexity.Quadratic
 import Rigidity.Euclidean3.Complexity.Pencils.PolyHitScore
 import Rigidity.Euclidean3.Complexity.Pencils.PolyPowerReduction
 import Rigidity.Euclidean3.Complexity.Matrices.PolyWordMatrix
@@ -211,5 +212,21 @@ theorem global_algorithm {n} (G : Graph n) :
     funext fun H => PC.graph_algorithm H
   exact ⟨by rw [globalAlgorithm,eq]; exact (rank_queries G).1,
     (rank_queries G).2 localRankAlgorithm⟩
+
+/-- The optimized decision tree, including its cost on every oracle path. -/
+theorem quadratic_queries {n} (G : Graph n) :
+    ((Queries.Fast.solve G).run Queries.oracle = true ↔
+      ∀ p : Config n 3, AlgebraicGeneric p → Global G 2 p) ∧
+    ∀ r, (Queries.Fast.solve G).calls r ≤ 1 + n*(n-1)/2 + n*(n+6) :=
+  ⟨(Queries.Fast.correct elimination G).trans (ggr_univ G), Queries.Fast.bound G⟩
+
+theorem quadratic_algorithm {n} (G : Graph n) :
+    ((Queries.Fast.solve G).run localRankAlgorithm = true ↔
+      ∀ p : Config n 3, AlgebraicGeneric p → Global G 2 p) ∧
+    (Queries.Fast.solve G).calls localRankAlgorithm ≤ 1 + n*(n-1)/2 + n*(n+6) := by
+  have eq : (localRankAlgorithm : Graph n → ℕ) = Queries.oracle :=
+    funext fun H => PC.graph_algorithm H
+  rw [eq]
+  exact ⟨(quadratic_queries G).1,(quadratic_queries G).2 _⟩
 
 end Rigidity.E3

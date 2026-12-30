@@ -1,4 +1,4 @@
-Checked 498 Euclidean modules including private declarations
+Checked 500 Euclidean modules including private declarations
 Axioms: [Classical.choice, Quot.sound, propext]
 def Rigidity.E3.Source.jt11 : Prop :=
 ∀ {n : ℕ} (V : Finset (Fin n)), GreatestK5 V (euclideanRank V)
@@ -901,3 +901,13 @@ Rigidity.E3.Poly.computes_hitScore {m : ℕ} {q a t i j : Poly.Args m → ℕ} {
   Poly.ComputesNat fun z => Poly.hitScore (q z) (a z) (B z) (A z) (t z) (i z) (j z) (X z)
 'Rigidity.E3.Poly.PowerRoutine.empty_solves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Rigidity.E3.Poly.computes_hitScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.quadratic_queries {n : ℕ} (G : Rigidity.Graph n) :
+  (Queries.Fast.Plan.run Queries.oracle (Queries.Fast.solve G) = true ↔
+      ∀ (p : Rigidity.Config n 3), Rigidity.AlgebraicGeneric p → Rigidity.Global G 2 p) ∧
+    ∀ (r : Rigidity.Graph n → ℕ), Queries.Fast.Plan.calls r (Queries.Fast.solve G) ≤ 1 + n * (n - 1) / 2 + n * (n + 6)
+'Rigidity.E3.quadratic_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rigidity.E3.quadratic_algorithm {n : ℕ} (G : Rigidity.Graph n) :
+  (Queries.Fast.Plan.run localRankAlgorithm (Queries.Fast.solve G) = true ↔
+      ∀ (p : Rigidity.Config n 3), Rigidity.AlgebraicGeneric p → Rigidity.Global G 2 p) ∧
+    Queries.Fast.Plan.calls localRankAlgorithm (Queries.Fast.solve G) ≤ 1 + n * (n - 1) / 2 + n * (n + 6)
+'Rigidity.E3.quadratic_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]

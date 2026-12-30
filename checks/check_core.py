@@ -50,6 +50,12 @@ def check(V, E, v, hidden):
         assert F|core == core.union(*pairs)
         assert sum(map(len,pairs))+len(core)-len(F|core) == 6
         assert 20+5*9-6 == full-1
+        # The cover gives the upper bound for F union core. For each
+        # other candidate, a full-rank minor rules out a common neighbor.
+        assert r(F | core) == full-1
+        for i in U - (W | A):
+            assert any(r(F | {tuple(sorted((i,j)))}) == full for j in W)
+        print('common neighbors in closure:', sorted(A))
         assert all(len(B&set().union(*blocks[:i]))<=4 for i,B in enumerate(blocks))
         assert all(len(B&C)<=2 for B,C in combinations(blocks+[W|A],2))
         assert not any(len(set.intersection(*(neighbors(E,i) for i in S)))>=5
