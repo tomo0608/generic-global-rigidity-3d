@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSeal
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSeal
+
+@[expose] public section
 
 /-! After three deletions, adding the two cliques leaves at least two
 independent motions modulo rotations. -/

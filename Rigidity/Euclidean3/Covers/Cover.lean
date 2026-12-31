@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.Criteria
+module
+
+public import Rigidity.Euclidean3.Elimination.Criteria
+
+@[expose] public section
 
 /-! Section 11. Every unordered pair is stored once, smaller label first.
 The hinge penalty includes pairs that are absent from the input graph. -/

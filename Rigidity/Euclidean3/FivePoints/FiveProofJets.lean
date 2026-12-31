@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Geometry.Polar
-import Rigidity.Euclidean3.Geometry.Jets
+module
+
+public import Rigidity.Euclidean3.Geometry.Polar
+public import Rigidity.Euclidean3.Geometry.Jets
+
+@[expose] public section
 
 /-! Real linear combinations of the coordinate derivations. A finite list
 of auxiliary real values can be differentiated in the same direction. -/

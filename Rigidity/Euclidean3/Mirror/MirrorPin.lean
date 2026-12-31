@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorAlign
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorAlign
+
+@[expose] public section
 
 /-! A pinned flex of the deletion is determined on the active vertices
 by a single rate. The argument applies to the aligned competitor as well. -/
@@ -114,7 +118,7 @@ lemma lsub : L ⊆ nbr G V v := by rw [h.split]; exact subset_union_left
 lemma asub : A ⊆ nbr G V v := by rw [h.split]; exact subset_union_right
 lemma vout : v ∉ A := fun hv => (mem_erase.mp (nbr_subset (h.asub hv))).1 rfl
 lemma basis_size : 4 ≤ (insert v A).card := by
-  rw [card_insert_of_not_mem h.vout]
+  rw [card_insert_of_notMem h.vout]
   exact Nat.succ_le_succ h.large
 lemma qbasis (x) (e : ∀ i ∈ insert v A, z (q i) ⬝ᵥ x = 0) : x = 0 := by
   apply z_span h.witness.1 h.basis_size

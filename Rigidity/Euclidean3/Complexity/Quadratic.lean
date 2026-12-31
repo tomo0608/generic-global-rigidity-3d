@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Complexity.EliminationQueries
+module
+
+public import Rigidity.Euclidean3.Complexity.EliminationQueries
+
+@[expose] public section
 
 /-! Section 10.1. A tree with variable batch sizes. Only the construction
 of the next batch sees the replies. Its cost counts every requested rank,

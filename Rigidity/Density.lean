@@ -1,7 +1,11 @@
-import Rigidity.Forests
-import Mathlib.Topology.Baire.CompleteMetrizable
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Tactic.FunProp
+module
+
+public import Rigidity.Forests
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Tactic.FunProp
+
+@[expose] public section
 
 open Set Filter Topology Function
 open scoped Classical

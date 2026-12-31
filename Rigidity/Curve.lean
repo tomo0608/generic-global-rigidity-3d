@@ -1,5 +1,10 @@
-import Rigidity.Rank
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+module
+
+public import Rigidity.Rank
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+
+@[expose] public section
+
 open Function Filter Topology Set
 noncomputable section
 namespace Rigidity
@@ -38,8 +43,8 @@ theorem fiber_curve [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     exact h
   have ca : ContDiffAt ℝ 1 A x :=
     ((R.contDiff.contDiffAt.comp x hf).add contDiffAt_id).sub (R.comp D).contDiff.contDiffAt
-  have ha := ca.hasStrictFDerivAt' da le_rfl
-  let b := ca.localInverse da le_rfl
+  have ha := ca.hasStrictFDerivAt' da one_ne_zero
+  let b := ca.localInverse da one_ne_zero
   let l := fun t : ℝ => A x + t • u
   have dl : HasDerivAt l u 0 := by
     simpa [l] using (((hasDerivAt_id' (0:ℝ)).smul_const u).const_add (A x))
@@ -60,11 +65,11 @@ theorem fiber_curve [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     simp only [A,l,map_add,map_sub,dr,map_smul,hu,smul_zero,add_zero,add_sub_cancel_right] at z
     exact z
   have h : ∀ᶠ t in 𝓝 (0:ℝ), HasDerivAt (g ∘ c) 0 t := by
-    have cb : ContDiffAt ℝ 1 b (A x) := ca.to_localInverse da le_rfl
+    have cb : ContDiffAt ℝ 1 b (A x) := ca.to_localInverse da one_ne_zero
     filter_upwards [tc.eventually reg,tl.eventually (cb.eventually (by simp)),eventually_eventually_nhds.mpr eq]
       with t hr hb he
     obtain ⟨P,Q,hp,hq,hker⟩ := hr
-    have dt : DifferentiableAt ℝ c t := (hb.differentiableAt le_rfl).comp t
+    have dt : DifferentiableAt ℝ c t := (hb.differentiableAt one_ne_zero).comp t
       (show DifferentiableAt ℝ l t by unfold l; fun_prop)
     have z := (hp.comp_hasDerivAt t dt.hasDerivAt).unique
       ((hasDerivAt_const t (f x)).congr_of_eventuallyEq he)

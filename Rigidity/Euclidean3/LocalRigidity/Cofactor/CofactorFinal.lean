@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.Cyclic
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
+module
+
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.Cyclic
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
+
+@[expose] public section
 
 /-! Transfer of maximality and the flat formula from the Euclidean
 rank to the planar cofactor representation on its actual ground set. -/

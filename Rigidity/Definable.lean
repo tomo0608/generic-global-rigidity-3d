@@ -1,5 +1,9 @@
-import Rigidity.FourInteger
-import Rigidity.Local
+module
+
+public import Rigidity.FourInteger
+public import Rigidity.Local
+
+@[expose] public section
 
 noncomputable section
 open Function Set Matrix Finset

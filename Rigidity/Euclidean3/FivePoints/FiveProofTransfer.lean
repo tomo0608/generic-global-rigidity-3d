@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofVariation
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofVariation
+
+@[expose] public section
 
 /-! Transfer the affine five-point condition to the neighbourhood
 of every external vertex of degree five. -/
@@ -92,11 +96,11 @@ lemma decompose (m : Motion (restrict G V) p q) (nt : ¬ TrivialOn S p q)
     exact s.fit _ i (mem_erase.mpr ⟨iw,hi⟩)
   refine ⟨K,t,sk,fit,?_⟩
   let T := (nbr G V v).filter fun i => t i ≠ 0
-  have no : v ∉ T := fun h => not_mem_erase _ _ (nbr_subset (mem_filter.mp h).1)
+  have no : v ∉ T := fun h => notMem_erase _ _ (nbr_subset (mem_filter.mp h).1)
   by_contra! large
   change 2 < T.card at large
   apply nz
-  apply orthogonal_four s.hp (show 4 ≤ (insert v T).card by rw [card_insert_of_not_mem no]; omega)
+  apply orthogonal_four s.hp (show 4 ≤ (insert v T).card by rw [card_insert_of_notMem no]; omega)
   intro i hi
   rcases mem_insert.mp hi with rfl | a
   · exact (s.zero_tests m).1
@@ -123,7 +127,7 @@ lemma affine (jt : Source.jt44) (m : Motion (restrict G V) p q) (nt : ¬ Trivial
     refine le_antisymm small ?_
     by_contra! few
     have big : 4 ≤ (B \ T).card := by
-      rw [card_sdiff (show T ⊆ B from filter_subset _ _)]
+      rw [card_sdiff_of_subset (show T ⊆ B from filter_subset _ _)]
       have h : B.card = 5 := s.degreeFive
       omega
     obtain ⟨D,ds,dc⟩ := exists_subset_card_eq big
@@ -149,7 +153,7 @@ lemma affine (jt : Source.jt44) (m : Motion (restrict G V) p q) (nt : ¬ Trivial
     (insert_subset ha (singleton_subset_iff.mpr hc)) (by simp [ne,sz])
   let D := B \ {a,c}
   have dc : D.card = 3 := by
-    rw [show D = B \ {a,c} from rfl,eq,card_sdiff (show T ⊆ B from filter_subset _ _),sz]
+    rw [show D = B \ {a,c} from rfl,eq,card_sdiff_of_subset (show T ⊆ B from filter_subset _ _),sz]
     exact congrArg (fun z : ℕ => z - 2) s.degreeFive
   have db : D ⊆ B := sdiff_subset
   have fixed (i) (hi : i ∈ D) : t i = 0 := by
@@ -162,7 +166,7 @@ lemma affine (jt : Source.jt44) (m : Motion (restrict G V) p q) (nt : ¬ Trivial
     intro i hi
     have z := g i (bv hi)
     rw [Pi.sub_apply,Pi.smul_apply,f i hi,smul_add,smul_comm u (t i)] at z
-    rw [add_mulVec,smul_mulVec_assoc,add_assoc]
+    rw [add_mulVec,smul_mulVec,add_assoc]
     exact sub_eq_iff_eq_add.mp z
   exfalso
   apply (jt (restrict G V) p s.hp B s.degreeFive).2
@@ -205,7 +209,7 @@ theorem Minimal.transfer (jt : Source.jt44) (hp : AlgebraicGeneric p)
   refine ⟨K + t • A,fun i hi => ?_⟩
   have e := h i (mem_filter.mp hi).1
   rw [Pi.sub_apply,Pi.smul_apply,g i hi] at e
-  rw [add_mulVec,smul_mulVec_assoc,← e,sub_add_cancel]
+  rw [add_mulVec,smul_mulVec,← e,sub_add_cancel]
 
 theorem Minimal.open_neighbourhood (jt : Source.jt44) (hp : AlgebraicGeneric p)
     (c : Minimal G V S p) (hv : v ∈ V) (five : Five G V S v)

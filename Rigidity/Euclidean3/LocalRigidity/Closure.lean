@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.Quadric
+module
+
+public import Rigidity.Euclidean3.Stress.Quadric
+
+@[expose] public section
 
 /-! Conversion between rank closure, fixed pairs and their restriction
 to active labels. -/

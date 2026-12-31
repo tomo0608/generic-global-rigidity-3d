@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTangents
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTangents
+
+@[expose] public section
 
 /-! For each of the two motions the variations of the two extension
 tests span the plane. This lets us lift any motion modulo K to a
@@ -33,7 +37,7 @@ lemma no_factor (m : q ∈ d.K) (live : Live G V p q u v)
     simp only [quadratic,mulVec_add,add_dotProduct,dotProduct_add] at h a b
     linarith
   let P := fun i => p i ⬝ᵥ A = 0
-  have count := filter_card_add_filter_neg_card_eq_card (s := Y₁) P
+  have count := card_filter_add_card_filter_not (s := Y₁) P
   rw [d.s.four] at count
   by_cases h : 1 < ((Y₁).filter P).card
   · obtain ⟨i,hi,j,hj,ne⟩ := one_lt_card.mp h
@@ -87,7 +91,7 @@ lemma transverse (m : q ∈ d.K) (live : Live G V p q u v)
     rw [map_sub,map_smul,transpose_sub,transpose_smul] at sk
     have eq : d.L r + (d.L r)ᵀ = t • (d.L q + (d.L q)ᵀ) := by
       rw [smul_add,sub_eq_iff_eq_add.mp sk]; abel
-    rw [polar,eq,smul_mulVec_assoc]; rfl
+    rw [polar,eq,smul_mulVec]; rfl
   have db := f.da
   have dQ : R.mat (d.L q + (d.L q)ᵀ) (d.L r + (d.L r)ᵀ) :=
     fun i j => R.add (f.dy i j) (f.dy j i)

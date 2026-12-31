@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTrap
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTrap
+
+@[expose] public section
 
 /-! If adding the edge between the two active points is exceptional,
 replace the third pinned point by one of the deleted labels. -/
@@ -16,7 +20,7 @@ variable {W : Finset (Fin n)}
 lemma along_line (hp : AlgebraicGeneric p) (dc : D.card = 3) (ad : a ∉ D)
     {x z : Point 4} (nz : z ≠ 0) (f : ∀ i ∈ D, p i ⬝ᵥ z = 0) (g : ∀ i ∈ D, p i ⬝ᵥ x = 0) :
     ∃ t : ℝ, x = t • z := by
-  have sz : 4 ≤ (insert a D).card := by rw [card_insert_of_not_mem ad,dc]
+  have sz : 4 ≤ (insert a D).card := by rw [card_insert_of_notMem ad,dc]
   have l : p a ⬝ᵥ z ≠ 0 := fun h => nz (orthogonal_four hp sz _
     (fun i hi => (mem_insert.mp hi).elim (fun e => e.symm ▸ h) (fun k => f _ k)))
   refine ⟨p a ⬝ᵥ x / (p a ⬝ᵥ z),sub_eq_zero.mp (orthogonal_four hp sz _ ?_)⟩
@@ -49,7 +53,7 @@ lemma impossible (c : Minimal G V S p) (out : v ∉ W) (less : W.card + 1 < V.ca
   let U := insert v W
   have vu : v ∈ U := mem_insert_self _ _
   have eu : U.erase v = W := erase_insert out
-  have un : U.card < V.card := by rw [show U = _ from rfl,card_insert_of_not_mem out]; exact less
+  have un : U.card < V.card := by rw [show U = _ from rfl,card_insert_of_notMem out]; exact less
   have ds : D' ⊆ U := insert_subset_insert _ (Subset.trans es s.ds)
   let J := redirect H U X v
   have no : v ∉ X := fun h => out (xs h)
@@ -89,7 +93,7 @@ lemma impossible (c : Minimal G V S p) (out : v ∉ W) (less : W.card + 1 < V.ca
     rw [ab r (inc r mr),mul_zero] at bn
     have hx : p b ⬝ᵥ x = ρ * (p a ⬝ᵥ x) := sub_eq_zero.mp bn
     have nz' : p a ⬝ᵥ z ≠ 0 := fun e => nz (orthogonal_four s.hp
-      (show 4 ≤ (insert a D).card by rw [card_insert_of_not_mem s.ad,s.dc]) _
+      (show 4 ≤ (insert a D).card by rw [card_insert_of_notMem s.ad,s.dc]) _
       (fun k hk => (mem_insert.mp hk).elim (fun l => l.symm ▸ e) (fun h => f _ h)))
     let u := p a ⬝ᵥ x / (p a ⬝ᵥ z)
     have k : x - u • z = 0 := by
@@ -103,7 +107,7 @@ lemma impossible (c : Minimal G V S p) (out : v ∉ W) (less : W.card + 1 < V.ca
       rw [h k l,f _ (es l),mul_zero,sub_zero]
     have vd : v ∉ D := fun h => out (s.ds h)
     apply sub_eq_zero.mp
-    apply orthogonal_four s.hp (show 4 ≤ (insert v D).card by rw [card_insert_of_not_mem vd,s.dc]) _
+    apply orthogonal_four s.hp (show 4 ≤ (insert v D).card by rw [card_insert_of_notMem vd,s.dc]) _
     intro l hl
     rcases mem_insert.mp hl with rfl|g
     · exact hv

@@ -1,4 +1,8 @@
-import Rigidity.FourPair
+module
+
+public import Rigidity.FourPair
+
+@[expose] public section
 
 noncomputable section
 open Function Finset
@@ -161,7 +165,7 @@ theorem complete_rigid [NeZero n] {p : ℝ} (hp : 1 < p) (hne : p ≠ 2) (hn : n
   · exact (generic_infRigid_nonint hp hs hx).mpr (complete_packs hn)
   · apply complete_integer _ hn ha
     by_contra! lt
-    interval_cases m <;> norm_num at hp hne
+    interval_cases m <;> (first | (norm_num at hp; done) | norm_num at hne)
 
 theorem complete_local [NeZero n] {p : ℝ} (hp : 1 < p) (hne : p ≠ 2) (hn : n = 2*d)
     {x : Config n d} (hx : PGeneric p x) : Local ⊤ p x :=

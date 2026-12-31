@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicDelete
+module
+
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicDelete
+
+@[expose] public section
 
 /-! Within a flat, complete the neighbours of a low degree circuit
 vertex. Edges of the resulting clique have an immediate witness.

@@ -1,4 +1,8 @@
-import Rigidity.Density
+module
+
+public import Rigidity.Density
+
+@[expose] public section
 
 noncomputable section
 open Function Filter Topology Set

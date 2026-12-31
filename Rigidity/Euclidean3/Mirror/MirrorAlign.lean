@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorPlane
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorPlane
+
+@[expose] public section
 
 /-! Alignment on the large fixed side. The rows of changed distances
 on the moving side are proportional. Evaluating at the fixed triangle
@@ -130,7 +134,7 @@ lemma align_side (s : OneStep G V v) (w : Witness G V v p q)
     (by unfold f; rwa [Star.symm]) ba (i := x) (by unfold f; rw [Star.symm]; exact lm x hi)
   refine ⟨r,sub_eq_zero.mp ?_⟩
   have vn : v ∉ A := fun h => (mem_erase.mp (nbr_subset (sub h))).1 rfl
-  apply z_span w.1 (show 4 ≤ (insert v A).card by rw [card_insert_of_not_mem vn]; exact Nat.succ_le_succ large)
+  apply z_span w.1 (show 4 ≤ (insert v A).card by rw [card_insert_of_notMem vn]; exact Nat.succ_le_succ large)
   intro j hj
   have rel (k) : -2 * (z (p j) ⬝ᵥ gap p q' k) = sq (q j) (q k) - sq (p j) (p k) := by
     rw [gap_eval,← same j hj,eq,same j hj]
@@ -157,7 +161,7 @@ theorem aligned (s : OneStep G V v) (w : Witness G V v p q)
     exact mem_sdiff.mpr ⟨j.property,fun hb => (dis j).elim ((mem_side a j).mp hi)
       ((mem_side b j).mp hb)⟩
   have small : 3 ≤ (W \ Star.side p q W b).card := by
-    rw [card_sdiff (show Star.side p q W a ⊆ W from filter_subset _ _)] at sz
+    rw [card_sdiff_of_subset (show Star.side p q W a ⊆ W from filter_subset _ _)] at sz
     have bound := card_le_card sub
     have size : 5 ≤ W.card := big s w out
     omega

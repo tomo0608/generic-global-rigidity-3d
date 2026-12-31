@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadOpen
-import Rigidity.Euclidean3.FivePoints.FiveProofAnchor
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadOpen
+public import Rigidity.Euclidean3.FivePoints.FiveProofAnchor
+
+@[expose] public section
 
 /-! A single scalar condition on the marked labels. Both the omitted
 label and the test vector can be chosen in S. -/

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.LocalBound
+module
+
+public import Rigidity.Euclidean3.Geometry.LocalBound
+
+@[expose] public section
 
 /-! The ordinary Euclidean rank axioms from the kernel of the differential. -/
 noncomputable section

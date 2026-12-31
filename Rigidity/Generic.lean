@@ -1,6 +1,11 @@
-import Rigidity.Geometry
-import Mathlib.RingTheory.AlgebraicIndependent.Defs
-import Mathlib.Topology.Order.DenselyOrdered
+module
+
+public import Rigidity.Geometry
+public import Mathlib.RingTheory.AlgebraicIndependent.Defs
+public import Mathlib.Topology.Order.DenselyOrdered
+
+@[expose] public section
+
 noncomputable section
 open Set Filter Topology
 namespace Rigidity
@@ -61,7 +66,7 @@ theorem PGeneric.injective (h : PGeneric p x) : Function.Injective (flat x) := b
     intro l
     by_cases hli : l = i
     · subst l
-      simpa [f] using (continuous_id : Continuous (id : ℝ → ℝ))
+      simp [f, continuous_id']
     · simp [f, Function.update_of_ne hli, continuous_const]
   have pre : ∀ᶠ t in 𝓝 (v i), f t i = f t j := by
     have lim : Tendsto f (𝓝 (v i)) (𝓝 v) := by

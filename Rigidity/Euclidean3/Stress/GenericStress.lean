@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.Shared
+module
+
+public import Rigidity.Euclidean3.Covers.Shared
+
+@[expose] public section
 
 /-! Transport across two generic real placements. Evaluation identifies the
 rational function fields. A linear functional on the reals over either field
@@ -68,7 +72,7 @@ theorem Stress.transport_eq (s : Stress G V p M) (e : Coords p ≃+* Coords q)
   intro k
   funext i
   have h (j) : transport e L (M i j * p j k) = transport e L (M i j) * q j k := by
-    simpa only [coords] using transport_mul e L (M i j) (coord p j k)
+    simpa only [coords] using! transport_mul e L (M i j) (coord p j k)
   have z := congrArg (transport e L) (congrFun (s.coordinate k) i)
   simpa only [mulVec,dotProduct,map_sum,h,Pi.zero_apply,map_zero,Matrix.map_apply] using z
 

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofSixKernel
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofSixKernel
+
+@[expose] public section
 
 /-! Directional derivatives in the deleted neighbour's position. The
 single test defining W uses the other (fixed) deleted label. -/
@@ -48,10 +52,10 @@ lemma move {ι κ : Type} [Finite ι] [Finite κ] (Q : ι → Config n 4)
   have dq' (j) : R.vec (Q i j) (dq j) := fun k => ht (.inr (i,.inl (j,k)))
   have f (j) (ne : j ≠ v) : R.vec (Q i j) (r j) := by simpa [r,ne] using dq' j
   have k := d.k.derivative d.out dp f (show R.mat (M (Q i)) (dA 0) from da 0)
-  have x' := d.hx.derivative (fun hv => not_mem_erase _ _ (nbr_subset hv)) dp f
+  have x' := d.hx.derivative (fun hv => notMem_erase _ _ (nbr_subset hv)) dp f
     (show R.mat (d.X (Q i)) (dA 1) from da 1)
   have eq : d.L r = dA 2 := fits_eq d.k.hp d.s.four.ge (d.s.fit r)
-    (derivative_fits (d.s.fit _) (not_mem_erase _ _) dp dq' (da 2))
+    (derivative_fits (d.s.fit _) (notMem_erase _ _) dp dq' (da 2))
   have dl : R.mat (d.L (Q i)) (d.L r) := by rw [eq]; exact da 2
   have cut := Rule.eqZero (Rule.dot (dp u d.s.ne.symm) k.2) (m i).2
   rw [zero_dotProduct,add_zero] at cut

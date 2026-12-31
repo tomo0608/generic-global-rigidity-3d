@@ -1,5 +1,9 @@
-import Rigidity.Converse
-import Rigidity.FourPeel
+module
+
+public import Rigidity.Converse
+public import Rigidity.FourPeel
+
+@[expose] public section
 
 open Filter
 open scoped Classical
@@ -13,7 +17,7 @@ theorem generic_local_iff_inf [Nonempty (Fin n)] (hp : 1 < p) (hne : p ≠ 2)
   · obtain ⟨m,rfl⟩ := Four.integer_form hp h
     apply integer_local_iff m _ (Four.algebraic_of_pGeneric hx)
     by_contra! lt
-    interval_cases m <;> norm_num at hp hne
+    interval_cases m <;> (first | (norm_num at hp; done) | norm_num at hne)
   · have hs : ∀ z : ℤ, p ≠ z := fun z e => h ⟨z,e⟩
     exact (generic_local_nonint hp hs hx).trans (generic_infRigid_nonint hp hs hx).symm
 

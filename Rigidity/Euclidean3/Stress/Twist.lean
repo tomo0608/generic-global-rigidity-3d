@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Stress.Stress
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+module
+
+public import Rigidity.Euclidean3.Stress.Stress
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+
+@[expose] public section
 
 /-! Two equivalent realizations of a complete bipartite graph. Write the
 first as (x, A y + v) and the second as (A x, y), with A symmetric.
@@ -25,7 +29,7 @@ def F (z : Input) : Output :=
 
 lemma ev {m : ℕ} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : Input → Fin m → E} (hf : ContDiff ℝ 1 f) (i : Fin m) :
-    ContDiff ℝ 1 (fun z => f z i) := (contDiff_apply ℝ E i).comp hf
+    ContDiff ℝ 1 (fun z => f z i) := (contDiff_pi.mp hf) i
 
 lemma dot {f g : Input → Vec} (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ 1 g) :
     ContDiff ℝ 1 (fun z => f z ⬝ᵥ g z) :=
@@ -33,7 +37,7 @@ lemma dot {f g : Input → Vec} (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ 1 g) 
 
 lemma twist {f : Input → Vec} (hf : ContDiff ℝ 1 f) :
     ContDiff ℝ 1 (fun z => A z.2.1 (f z)) := by
-  refine (contDiff_const.smul hf).add (contDiff_pi.mpr fun i => ?_)
+  refine ((contDiff_const (c := (2 : ℝ))).smul hf).add (contDiff_pi.mpr fun i => ?_)
   exact dot (contDiff_pi.mpr fun j => ev contDiff_id.snd.fst (idx i j)) hf
 
 lemma smooth : ContDiff ℝ 1 F := by

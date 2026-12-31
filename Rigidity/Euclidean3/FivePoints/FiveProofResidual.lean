@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofRigid
-import Rigidity.Euclidean3.LocalRigidity.JT42
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofRigid
+public import Rigidity.Euclidean3.LocalRigidity.JT42
+
+@[expose] public section
 
 /-! The two scalar extension tests at a vertex with five neighbours. -/
 noncomputable section
@@ -35,7 +39,7 @@ def residual (p : Config n 4) (w : Fin n) (L : Config n 4 →ₗ[ℝ] Mat4) :
   toFun q := q w - L q *ᵥ p w
   map_add' q r := by simp only [Pi.add_apply,map_add,add_mulVec]; abel
   map_smul' t q := by
-    simp only [Pi.smul_apply,map_smul,RingHom.id_apply,smul_sub,smul_mulVec_assoc]
+    simp only [Pi.smul_apply,map_smul,RingHom.id_apply,smul_sub,smul_mulVec]
 
 omit s in
 def first (p : Config n 4) (v w : Fin n) (L : Config n 4 →ₗ[ℝ] Mat4) :
@@ -49,7 +53,7 @@ def second (p : Config n 4) (v : Fin n) (L : Config n 4 →ₗ[ℝ] Mat4) :
     Config n 4 →ₗ[ℝ] ℝ where
   toFun q := quadratic (L q) (p v)
   map_add' q r := by rw [map_add,quadratic,add_mulVec,dotProduct_add]; rfl
-  map_smul' t q := by rw [map_smul,quadratic,smul_mulVec_assoc,dotProduct_smul]; rfl
+  map_smul' t q := by rw [map_smul,quadratic,smul_mulVec,dotProduct_smul]; rfl
 
 lemma extend_both (m : Motion (restrict G (V.erase v)) p q)
     (a : first p v w L q = 0) (b : second p v L q = 0) :
@@ -83,7 +87,7 @@ lemma affine_sub (af : AffineOn S p q) (ag : AffineOn S p r) (t : ℝ) :
   obtain ⟨A,f⟩ := af
   obtain ⟨B,g⟩ := ag
   refine ⟨A - t • B,fun i hi => ?_⟩
-  rw [Pi.sub_apply,Pi.smul_apply,f i hi,g i hi,sub_mulVec,smul_mulVec_assoc]
+  rw [Pi.sub_apply,Pi.smul_apply,f i hi,g i hi,sub_mulVec,smul_mulVec]
 
 omit s in
 lemma affine_back {t : ℝ} (af : AffineOn S p (q - t • r)) (ag : AffineOn S p r) :
@@ -93,7 +97,7 @@ lemma affine_back {t : ℝ} (af : AffineOn S p (q - t • r)) (ag : AffineOn S p
   refine ⟨A + t • B,fun i hi => ?_⟩
   have h := f i hi
   rw [Pi.sub_apply,Pi.smul_apply,g i hi] at h
-  rw [add_mulVec,smul_mulVec_assoc,← h,sub_add_cancel]
+  rw [add_mulVec,smul_mulVec,← h,sub_add_cancel]
 
 lemma nonaffine_zero {H : Graph n}
     (incl : ∀ q, Motion (restrict G V) p q → Motion (restrict H (V.erase v)) p q)

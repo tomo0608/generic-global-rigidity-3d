@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofTransfer
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofTransfer
+
+@[expose] public section
 
 /-! At an external five-star the first obstruction vanishes on all
 motions, and the quadratic obstruction has a nonzero first variation. -/
@@ -34,7 +38,7 @@ lemma polar_scale (m : Motion (restrict G V) p q) (nt : ¬ TrivialOn S p q)
   rw [map_sub,map_smul] at eq
   have a : L r = K + t • L q := sub_eq_iff_eq_add.mp eq
   refine ⟨t,?_⟩
-  simp only [polar,a,transpose_add,transpose_smul,sk,add_mulVec,smul_mulVec_assoc,
+  simp only [polar,a,transpose_add,transpose_smul,sk,add_mulVec,smul_mulVec,
     neg_mulVec,smul_add]
   abel
 
@@ -92,7 +96,7 @@ lemma transfer_equiv (jt : Source.jt44) (mr : Motion (restrict G (V.erase v)) p 
     have b := s.extend_both (motion_sub h.motion mr t)
       (by rw [map_sub,map_smul,k,z,smul_zero,sub_zero])
       (by rw [map_sub,map_smul,smul_eq_mul,div_mul_cancel₀ _ nz,sub_self])
-    have no : v ∉ nbr G V v := fun e => not_mem_erase _ _ (nbr_subset e)
+    have no : v ∉ nbr G V v := fun e => notMem_erase _ _ (nbr_subset e)
     refine affine_back (r := d) (t := t) (affine_restore no ⟨_,s.fitted jt b⟩) ⟨L d,?_⟩
     intro i hi
     by_cases e : i = w

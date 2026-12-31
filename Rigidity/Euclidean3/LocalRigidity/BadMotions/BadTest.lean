@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadBasis
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadBasis
+
+@[expose] public section
 
 /-! A common linear condition for both types of badness. For type B, the
 matrix removes the rotation on the triangle, leaving a single scalar test.
@@ -68,7 +72,7 @@ lemma Minimal.spread (hp : AlgebraicGeneric p) (c : Minimal G V S p)
   intro i hi
   have e := f _ (bs hi)
   rw [Pi.sub_apply,Pi.smul_apply,g _ hi] at e
-  rw [add_mulVec,smul_mulVec_assoc,← e,sub_add_cancel]
+  rw [add_mulVec,smul_mulVec,← e,sub_add_cancel]
 
 
 lemma Minimal.active (hp : AlgebraicGeneric p) (c : Minimal G V S p)
@@ -111,11 +115,11 @@ lemma pass_sub (af : Pass F S p q) (ag : Pass F S p r) (t : ℝ) :
   obtain ⟨K,f,h⟩ := af
   obtain ⟨M,g,k⟩ := ag
   refine ⟨K - t • M,fun i hi => ?_,fun ne => ?_⟩
-  · rw [Pi.sub_apply,Pi.smul_apply,f i hi,g i hi,sub_mulVec,smul_mulVec_assoc]
+  · rw [Pi.sub_apply,Pi.smul_apply,f i hi,g i hi,sub_mulVec,smul_mulVec]
   obtain ⟨a,b⟩ := h ne
   obtain ⟨c,d⟩ := k ne
   exact ⟨by rw [transpose_sub,transpose_smul,a,c,smul_neg,neg_sub_neg,neg_sub],
-    by rw [Pi.sub_apply,Pi.smul_apply,sub_mulVec,smul_mulVec_assoc,dotProduct_sub,
+    by rw [Pi.sub_apply,Pi.smul_apply,sub_mulVec,smul_mulVec,dotProduct_sub,
       dotProduct_smul,dotProduct_sub,dotProduct_smul,b,d]⟩
 
 lemma pass_back {t : ℝ} (af : Pass F S p (q - t • r)) (ag : Pass F S p r) : Pass F S p q := by

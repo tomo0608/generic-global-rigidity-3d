@@ -1,5 +1,10 @@
-import Rigidity.Arc
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+module
+
+public import Rigidity.Arc
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+
+@[expose] public section
+
 open scoped Classical
 open Function Filter Topology Set
 noncomputable section
@@ -27,8 +32,8 @@ theorem fiber_constant [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     exact h
   have ca : ContDiffAt ℝ 1 A x :=
     ((R.contDiff.contDiffAt.comp x hf).add contDiffAt_id).sub (R.comp D).contDiff.contDiffAt
-  have ha := ca.hasStrictFDerivAt' da le_rfl
-  let b := ca.localInverse da le_rfl
+  have ha := ca.hasStrictFDerivAt' da one_ne_zero
+  let b := ca.localInverse da one_ne_zero
   let K := LinearMap.ker D.toLinearMap
   let l := fun u : K => A x + (u : E)
   have cl : ContDiff ℝ 1 l := contDiff_const.add K.subtypeL.contDiff
@@ -45,12 +50,12 @@ theorem fiber_constant [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     simp only [A,l,map_add,map_sub,dr,hu,add_zero,add_sub_cancel_right] at z
     exact z
   have h : ∀ᶠ t in 𝓝 (0:K), HasFDerivAt (g ∘ c) (0 : K →L[ℝ] H) t := by
-    have cb : ContDiffAt ℝ 1 b (A x) := ca.to_localInverse da le_rfl
+    have cb : ContDiffAt ℝ 1 b (A x) := ca.to_localInverse da one_ne_zero
     filter_upwards [tc.eventually reg,tl.eventually (cb.eventually (by simp)),eventually_eventually_nhds.mpr eq]
       with t hr hb he
     obtain ⟨P,Q,hp,hq,hker⟩ := hr
-    have dt : DifferentiableAt ℝ c t := (hb.differentiableAt le_rfl).comp t
-      (cl.differentiable le_rfl t)
+    have dt : DifferentiableAt ℝ c t := (hb.differentiableAt one_ne_zero).comp t
+      (cl.differentiable one_ne_zero t)
     have z := (hp.comp t dt.hasFDerivAt).unique
       ((hasFDerivAt_const (f x) t (𝕜 := ℝ)).congr_of_eventuallyEq he)
     have ze : Q.comp (fderiv ℝ c t) = 0 := by

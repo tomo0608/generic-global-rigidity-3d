@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofMixed
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofMixed
+
+@[expose] public section
 
 /-! Simultaneous vanishing at two external labels forces a trivial
 motion. A quadric vanishing on a hyperplane and four generic points
@@ -18,7 +22,7 @@ lemma skew_plane (hp : AlgebraicGeneric p) {T Y : Finset (Fin n)} (tn : T.card =
     (z : ∀ a ∈ Y, quadratic M (p a) = 0) : Mᵀ = -M := by
   obtain ⟨j,hj⟩ := card_pos.mp (show 0 < Y.card by omega)
   have away (a) (h : a ∈ Y) : a ∉ T := disjoint_left.mp dis.symm h
-  have size (a) (h : a ∈ Y) : (insert a T).card = 4 := by rw [card_insert_of_not_mem (away a h),tn]
+  have size (a) (h : a ∈ Y) : (insert a T).card = 4 := by rw [card_insert_of_notMem (away a h),tn]
   let q : Config n 4 := fun a => if a = j then Pi.single 0 1 else 0
   obtain ⟨L,f⟩ := interpolation hp (size j hj)
   let d := L q 0

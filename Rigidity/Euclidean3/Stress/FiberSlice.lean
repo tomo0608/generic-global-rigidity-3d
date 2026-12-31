@@ -1,6 +1,11 @@
-import Rigidity.Euclidean3.Stress.FiberDerivative
-import Rigidity.Euclidean3.Stress.PinnedDimension
-import Rigidity.Euclidean3.Stress.Orbit
+module
+
+public import Rigidity.Euclidean3.Stress.FiberDerivative
+public import Rigidity.Euclidean3.Stress.PinnedDimension
+public import Rigidity.Euclidean3.Stress.Orbit
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix Filter Topology
 open scoped Classical

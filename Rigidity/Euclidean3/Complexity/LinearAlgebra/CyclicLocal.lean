@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicFactor
+module
+
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicFactor
+
+@[expose] public section
 
 /-! A circuit vertex of degree four or five has a complete neighbourhood
 in the closure. Two active residual coefficients give the pinned ratio
@@ -22,7 +26,7 @@ lemma Moving.two (s : Moving G V v p) (jt : Source.jt44)
   have sz : D.card = 3 := by
     have sub : ({a,b} : Finset (Fin n)) ⊆ nbr G V v :=
       insert_subset ha (singleton_subset_iff.mpr hb)
-    rw [show D = _ from rfl,card_sdiff sub,s.five]
+    rw [show D = _ from rfl,card_sdiff_of_subset sub,s.five]
     simp [ne]
   obtain ⟨q,m,nt,_⟩ := s.nontrivial
   obtain ⟨K,sk,f⟩ := dec q m

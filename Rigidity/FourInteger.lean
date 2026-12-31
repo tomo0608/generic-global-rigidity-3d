@@ -1,5 +1,10 @@
-import Rigidity.Generic
-import Rigidity.FourPacking
+module
+
+public import Rigidity.Generic
+public import Rigidity.FourPacking
+
+@[expose] public section
+
 noncomputable section
 open Function Matrix Finset MvPolynomial
 open scoped Classical

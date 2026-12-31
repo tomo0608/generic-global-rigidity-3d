@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorPencil
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorPencil
+
+@[expose] public section
 
 /-! Stationarity for the Euclidean metric. The second derivation
 keeps the first realization fixed. Applying it to the two moving

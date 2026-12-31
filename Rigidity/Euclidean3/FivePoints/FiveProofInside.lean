@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofOutside
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofOutside
+
+@[expose] public section
 
 /-! Internal vertices of small degree. Differentiating in directions
 tangent to the quadric replaces polynomial specialization. -/
@@ -48,7 +52,7 @@ lemma Minimal.ext_test (jt : Source.jt44) (hp : AlgebraicGeneric p) (c : Minimal
   let s := Function.update dq v 0
   have ms : Motion (restrict G (V.erase v)) p s := derivative_delete (restrict_motion m v) dp d
   have fs : Fits (S.erase v) p s dA := derivative_fits
-    (fun k hk => f k (mem_erase.mp hk).2) (not_mem_erase v S) dp d da
+    (fun k hk => f k (mem_erase.mp hk).2) (notMem_erase v S) dp d da
   have nz : quadratic dA (p v) ≠ 0 := by
     intro z
     have t := diff_quad da dv zm
@@ -60,7 +64,7 @@ lemma Minimal.ext_test (jt : Source.jt44) (hp : AlgebraicGeneric p) (c : Minimal
   let t := quadratic (L r) (p v) / quadratic (L s) (p v)
   have ff : Fits (S.erase v) p (r - t • s) (M - t • dA) := by
     intro k hk
-    rw [Pi.sub_apply,Pi.smul_apply,g k hk,fs k hk,sub_mulVec,smul_mulVec_assoc]
+    rw [Pi.sub_apply,Pi.smul_apply,g k hk,fs k hk,sub_mulVec,smul_mulVec]
   have test : quadratic (L (r - t • s)) (p v) = 0 := by
     rw [map_sub,map_smul,quad_sub,div_mul_cancel₀ _ nz',sub_self]
   have z' := c.diag hp hv (extend (motion_sub ms mr t) bs (l _) test) ff
@@ -81,7 +85,7 @@ lemma Minimal.at_least_four (jt : Source.jt44) (hp : AlgebraicGeneric p)
   obtain ⟨R,dq,dA,dv,dp,d,da⟩ := ruleAt hp v (p i) q A
   have ms := derivative_delete (restrict_motion m v) dp d
   have fs : Fits (S.erase v) p (Function.update dq v 0) dA := derivative_fits
-    (fun k hk => f k (mem_erase.mp hk).2) (not_mem_erase v S) dp d da
+    (fun k hk => f k (mem_erase.mp hk).2) (notMem_erase v S) dp d da
   have big := card_le_card c.sub
   rw [c.size] at big
   have sub : insert v (nbr G V v) ⊆ V := insert_subset (c.sub hv) (filter_subset _ _)

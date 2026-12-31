@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.SpecialReverse
+module
+
+public import Rigidity.Euclidean3.Covers.SpecialReverse
+
+@[expose] public section
 
 /-! Nine point conditions and one prescribed polar condition on
 homogeneous quadrics. The specialization uses the four basis vectors
@@ -90,7 +94,6 @@ theorem nine_skew (hp : AlgebraicGeneric p) (sz : Y.card = 9)
       | succ k => exact (hg k).2.2
   apply symTerms_zero
   apply mulVec_injective_of_isUnit (nine_unit hp f inj sample sample_unit)
-  dsimp only
   rw [mulVec_zero]
   funext k
   rw [nine_apply]

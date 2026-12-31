@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofSixRank
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofSixRank
+
+@[expose] public section
 
 /-! Injectivity of the quadric on the two-dimensional quotient. -/
 noncomputable section

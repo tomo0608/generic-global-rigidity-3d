@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadLow
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadLow
+
+@[expose] public section
 
 /-! Twice differentiate the simultaneous extension tests. All
 derivatives are taken in the original generic configuration. -/
@@ -46,7 +50,7 @@ lemma simultaneous {ι : Type} [Finite ι] (Q : ι → Config n 4)
   intro j hj
   have s := c.stars j hj
   have eq : L j r = dA (some j) := fits_eq hp s.four.ge (s.fit r)
-    (derivative_fits (s.fit _) (not_mem_erase _ _) dp g (dL j))
+    (derivative_fits (s.fit _) (notMem_erase _ _) dp g (dL j))
   rw [eq]
   exact dL j
 
@@ -71,8 +75,7 @@ lemma pencil_derivative (hi : i ∈ U) (f : Change F G V S U p w L R q r)
   have h := R.add (Rule.dot dx (f.value j ne)) (Rule.dot (dp j ne) (Rule.mv (f.matrix i hi) dx))
   rw [zero_dotProduct,add_zero,dotProduct_add] at h
   change R.relate _ (x ⬝ᵥ r j + p j ⬝ᵥ L i r *ᵥ x + (y ⬝ᵥ q j + p j ⬝ᵥ L i q *ᵥ y))
-  convert h using 1
-  ring
+  convert h using 1 <;> first | rfl | ring
 
 omit c in
 lemma diff_equation (hi : i ∈ U) (f : Change F G V S U p w L R q t)

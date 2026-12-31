@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.CoverLiftStep
+module
+
+public import Rigidity.Euclidean3.Covers.CoverLiftStep
+
+@[expose] public section
 
 /-! A nonrigid graph, or a nonrigid single-edge deletion, produces a
 liftable obstruction by the sharp formula for flats. -/

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRedirect
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRedirect
+
+@[expose] public section
 
 /-! Transfer of the marked affine condition after redirecting a star. -/
 noncomputable section

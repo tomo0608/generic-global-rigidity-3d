@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.FlatCount
+module
+
+public import Rigidity.Euclidean3.Covers.FlatCount
+
+@[expose] public section
 
 /-! A nonempty flat covered by five-cliques has a simplicial vertex.
 Restrict to a smallest nonempty region with at most three outside neighbours.
@@ -12,10 +16,11 @@ variable {n : ℕ} {G : Graph n} {V B : Finset (Fin n)}
 
 def core (G : Graph n) (B : Finset (Fin n)) : Graph n where
   Adj i j := G.Adj i j ∧ ∃ X ⊆ B, X.card = 5 ∧ Clique G X ∧ i ∈ X ∧ j ∈ X
-  symm _ _ := by
-    rintro ⟨a,X,s,t,c,i,j⟩
+  symm := by
+    constructor
+    rintro _ _ ⟨a,X,s,t,c,i,j⟩
     exact ⟨a.symm,X,s,t,c,j,i⟩
-  loopless _ h := h.1.ne rfl
+  loopless := ⟨fun _ h => h.1.ne rfl⟩
 
 lemma core_rich (G : Graph n) (B : Finset (Fin n)) : Rich (core G B) B := by
   rintro i _ j _ ⟨_,X,s,t,c,a,b⟩
@@ -32,7 +37,7 @@ lemma low_region (ri : Rich G V) (ne : (edges G V).Nonempty) :
     obtain ⟨iv,jv⟩ := mem_product.mp (mem_filter.mp p).1
     exact ⟨i,mem_filter.mpr ⟨iv,j,mem_filter.mpr ⟨jv,a⟩⟩⟩
   have closed : Boundary G.Adj V U = ∅ := by
-    apply eq_empty_of_forall_not_mem
+    apply eq_empty_of_forall_notMem
     intro i h
     obtain ⟨k,j,hj,adj⟩ := mem_filter.mp h
     obtain ⟨iv,out⟩ := mem_sdiff.mp k

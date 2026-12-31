@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorHubs
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorHubs
+
+@[expose] public section
 
 /-! With a fixed centre, correctable rates are determined by any
 two adjacent edges of the remaining four vertices. -/

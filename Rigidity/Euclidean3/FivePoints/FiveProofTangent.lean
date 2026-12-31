@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofInside
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofInside
+
+@[expose] public section
 
 /-! Tangent differentiation at an internal vertex. The first derivative
 gives a bilinear identity on all motions. Subtracting its polarization
@@ -36,7 +40,7 @@ lemma tangent (hp : AlgebraicGeneric p) (c : Minimal G V S p) (hv : v ∈ S)
   obtain ⟨R,dq,dA,dv,dp,d,da⟩ := ruleAt hp v x q A
   have ms := derivative_delete (restrict_motion m v) dp d
   have fs : Fits (S.erase v) p (Function.update dq v 0) dA := derivative_fits
-    (fun k hk => f k (mem_erase.mp hk).2) (not_mem_erase v S) dp d da
+    (fun k hk => f k (mem_erase.mp hk).2) (notMem_erase v S) dp d da
   have zq : quadratic A (p v) = 0 := by rw [quadratic,← f v hv]; exact m.1 v
   have u := diff_quad da dv zq
   rw [z,add_zero] at u

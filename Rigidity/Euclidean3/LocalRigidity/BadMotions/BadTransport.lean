@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadResolve
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadResolve
+
+@[expose] public section
 
 /-! Transport along the motions of the first deletion. An identity
 with a variable scalar has an extra derivative term. We force that

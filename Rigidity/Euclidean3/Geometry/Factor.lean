@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.FiveForms
+module
+
+public import Rigidity.Euclidean3.Geometry.FiveForms
+
+@[expose] public section
 
 /-! A common linear factor for the five-point residuals. -/
 noncomputable section

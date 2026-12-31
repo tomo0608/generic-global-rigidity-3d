@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Stress.PositiveOpen
-import Rigidity.Euclidean3.Elimination.StarSpace
+module
+
+public import Rigidity.Euclidean3.Stress.PositiveOpen
+public import Rigidity.Euclidean3.Elimination.StarSpace
+
+@[expose] public section
 
 /-! On the full-span locus, attaining the clique rank rules out
 a conic at infinity. The rank persists near a generic realization. -/

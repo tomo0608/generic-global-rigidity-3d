@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorShear
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorShear
+
+@[expose] public section
 
 /-! Pull back an infinitesimal variation from a sheared placement.
 Both normalization and the point scales are absorbed using the
@@ -27,7 +31,7 @@ lemma jet_of_motion (s : OneStep G V v) (hy : AlgebraicGeneric y)
   have un : u a ≠ 0 := fun z => f.ba (by rw [eu,z,smul_zero,dotProduct_zero])
   obtain ⟨k,hk⟩ := one_motion s hp (q := p) (fun _ _ _ => rfl) (f.subset.trans f.sub)
     (fun _ => z_span hp (s.1.2.1.degree s.1.1))
-    (fun _ => z_span hp (by rw [card_insert_of_not_mem vn]; exact Nat.succ_le_succ f.large))
+    (fun _ => z_span hp (by rw [card_insert_of_notMem vn]; exact Nat.succ_le_succ f.large))
     mu pu (f.sub f.left) un _ mt pt
   have eq (i) (hi : i ∈ V.erase v) : x i = k • r i := by
     rw [et,eu,hk _ hi,smul_comm]

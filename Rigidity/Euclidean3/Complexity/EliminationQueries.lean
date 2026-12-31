@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Complexity.RankQueries
+module
+
+public import Rigidity.Euclidean3.Complexity.RankQueries
+
+@[expose] public section
 
 noncomputable section
 open Finset
@@ -21,7 +25,7 @@ lemma liftRank {H L : Graph n} (hv : v ∈ V) (big : 6 ≤ V.card)
   have sz : U.card = V.card - 1 := card_erase_of_mem hv
   have xs := insert_subset hv (Subset.trans ws us)
   have vn : v ∉ W := fun h => (mem_erase.mp (ws h)).1 rfl
-  have cn : (insert v W).card = W.card + 1 := card_insert_of_not_mem vn
+  have cn : (insert v W).card = W.card + 1 := card_insert_of_notMem vn
   have wn : 4 ≤ W.card := deg
   have vs : 5 ≤ V.card := by omega
   have es : edges L U ⊆ pairs V := Subset.trans (filter_subset _ _) (pairs_mono us)

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadAffine
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadAffine
+
+@[expose] public section
 
 /-! JT Lemma 5.9 for the pinned type. Vary a marked vertex and lift
 the derivative from its deletion. Pinning two points and one cross term

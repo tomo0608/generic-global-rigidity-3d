@@ -1,4 +1,10 @@
-import Rigidity.GenericRank
+module
+
+public import Rigidity.FiniteExtrema
+public import Rigidity.GenericRank
+
+@[expose] public section
+
 open Function Matrix SimpleGraph Finset
 open scoped Classical
 noncomputable section
@@ -6,23 +12,29 @@ namespace Rigidity
 variable {n d : ℕ} {G : Graph n} {p : ℝ} {x : Config n d}
 
 
+theorem rate_add (G : Graph n) (p : ℝ) (x : Config n d) :
+    ∀ a b, rate (weights G p x) (a + b) = rate (weights G p x) a + rate (weights G p x) b := by
+  intro a b
+  funext e
+  exact (Finset.sum_congr rfl fun k _ =>
+    (congrArg (fun z => weights G p x (e,k) * z)
+      (add_sub_add_comm (a (src e) k) (b (src e) k) (a (dst e) k) (b (dst e) k))).trans
+      (mul_add _ _ _)).trans Finset.sum_add_distrib
+
+theorem rate_smul (G : Graph n) (p : ℝ) (x : Config n d) :
+    ∀ (c : ℝ) a, rate (weights G p x) (c • a) = c • rate (weights G p x) a := by
+  intro c a
+  funext e
+  exact (Finset.sum_congr rfl fun k _ =>
+    (congrArg (fun z => weights G p x (e,k) * z)
+      (mul_sub c (a (src e) k) (a (dst e) k)).symm).trans
+      (mul_left_comm _ _ _)).trans (Finset.mul_sum _ _ _).symm
+
 def rowMap (G : Graph n) (p : ℝ) (x : Config n d) :
     Config n d →ₗ[ℝ] (Edge G → ℝ) where
   toFun := rate (weights G p x)
-  map_add' := by
-    intro a b
-    ext e
-    simp only [rate,diff,Pi.add_apply,← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intros
-    ring
-  map_smul' := by
-    intro c a
-    ext e
-    simp only [rate,diff,Pi.smul_apply,smul_eq_mul,RingHom.id_apply,Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intros
-    ring
+  map_add' := rate_add G p x
+  map_smul' := rate_smul G p x
 
 def rowRank (G : Graph n) (p : ℝ) (x : Config n d) :=
   Module.finrank ℝ (LinearMap.range (rowMap G p x))
@@ -33,7 +45,7 @@ def Spans (H G : Graph n) (p : ℝ) (x : Config n d) :=
 theorem basis_rows (G : Graph n) (p : ℝ) (x : Config n d) :
     ∃ H : Graph n, H ≤ G ∧ Spans H G p x ∧ IndependentAt H p x := by
   let S := {H : Graph n | H ≤ G ∧ Spans H G p x}
-  obtain ⟨H,⟨le,hr⟩,hmin⟩ := Set.Finite.exists_minimal_wrt id S
+  obtain ⟨H,⟨le,hr⟩,hmin⟩ := Rigidity.minimal_in S
     (Set.toFinite _) ⟨G,le_rfl,fun _ h => h⟩
   refine ⟨H,le,hr,?_⟩
   have single (e : Edge H) : ∃ w : Config n d, ∀ f : Edge H,

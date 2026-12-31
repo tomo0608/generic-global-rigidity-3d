@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadAdjacent
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadAdjacent
+
+@[expose] public section
 
 /-! JT Lemma 5.4 with one auxiliary affine condition. The commutator
 preserves the auxiliary condition because both motions interpolate. -/

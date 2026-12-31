@@ -1,6 +1,10 @@
-import Rigidity.Euclidean3.Geometry.DualSum
-import Rigidity.Euclidean3.LocalRigidity.Rigidity
-import Rigidity.Euclidean3.LocalRigidity.Maximality
+module
+
+public import Rigidity.Euclidean3.Geometry.DualSum
+public import Rigidity.Euclidean3.LocalRigidity.Rigidity
+public import Rigidity.Euclidean3.LocalRigidity.Maximality
+
+@[expose] public section
 
 /-! Dual rank on the edges. Edges outside the ground set count freely. -/
 noncomputable section

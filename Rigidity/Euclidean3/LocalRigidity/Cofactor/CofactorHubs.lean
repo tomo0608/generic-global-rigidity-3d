@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorWidth
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorCross
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorWidth
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorCross
+
+@[expose] public section
 
 /-! Two independent rates must meet. This forces a fixed centre and
 correctability of every velocity in the exceptional five-spoke case. -/

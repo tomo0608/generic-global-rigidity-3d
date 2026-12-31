@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Stress.OrbitChart
-import Rigidity.Euclidean3.Stress.OrbitGauge
+module
+
+public import Rigidity.Euclidean3.Stress.OrbitChart
+public import Rigidity.Euclidean3.Stress.OrbitGauge
+
+@[expose] public section
 
 /-! No isolated crossing on the compact one-dimensional Gram image. -/
 noncomputable section

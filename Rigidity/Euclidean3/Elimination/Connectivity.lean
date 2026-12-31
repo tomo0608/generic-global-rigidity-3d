@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Anchors
+module
+
+public import Rigidity.Euclidean3.Geometry.Anchors
+
+@[expose] public section
 
 /-! Hendrickson connectivity in R³ by reflection across an augmented
 separator. The argument allows extra inactive labels. -/
@@ -81,7 +85,7 @@ theorem GGR.connected (hg : GGR G V) (size : 5 ≤ V.card) : Conn G V 4 := by
   change sq (p y) (p x) = sq (q y) (q x) at eq
   simp only [q,ax,ay,↓reduceIte,mirror_hit] at eq
   apply bne
-  apply anchors hp (show 4 ≤ (insert y T).card by rw [card_insert_of_not_mem yt,sz])
+  apply anchors hp (show 4 ≤ (insert y T).card by rw [card_insert_of_notMem yt,sz])
   intro i hi
   rw [sq_symm,sq_symm b]
   rcases mem_insert.mp hi with rfl | mem

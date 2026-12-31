@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.FlatOrder
+module
+
+public import Rigidity.Euclidean3.Covers.FlatOrder
+
+@[expose] public section
 
 /-! A cyclic part of a flat contains an interior vertex at which the
 rank drops by at most four. We use the localized split order and sum the

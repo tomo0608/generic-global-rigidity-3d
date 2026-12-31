@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
+
+@[expose] public section
 
 /-! The pattern on five marked vertices. A vertex with two independent
 incident functionals sees both ends of any active edge opposite to it.

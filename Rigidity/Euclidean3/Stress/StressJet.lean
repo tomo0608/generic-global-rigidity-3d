@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.StressParameters
+module
+
+public import Rigidity.Euclidean3.Stress.StressParameters
+
+@[expose] public section
 
 /-! A joint generic stress and placement admit every compatible
 infinitesimal variation, even with additional real parameters present. -/

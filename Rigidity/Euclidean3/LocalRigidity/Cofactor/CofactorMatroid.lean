@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorFrame
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorTrivial
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorFrame
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorTrivial
+
+@[expose] public section
 
 /-! The actual polynomial cofactor rank is a K₅-matroid on every
 active vertex set. -/

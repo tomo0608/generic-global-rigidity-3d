@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.CircuitCore
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.CircuitCore
+
+@[expose] public section
 
 /-! Small orders, including the empty graph. Assign radial velocities at
 a missing pair so that a displacement fixes every required distance. -/
@@ -11,7 +15,7 @@ theorem small_global (size : V.card ≤ 4) : GGR G V ↔ Clique G V := by
   refine ⟨?_,fun h => h.ggr⟩
   intro hg i hi j hj ne
   by_contra missed
-  obtain ⟨p,hp,z,hz⟩ := small_radial (not_mem_erase i V)
+  obtain ⟨p,hp,z,hz⟩ := small_radial (notMem_erase i V)
     (by rw [card_erase_of_mem hi]; omega) (fun k => if k = j then 2 else 1)
   have nz : z ⬝ᵥ z ≠ 0 := by
     intro zero

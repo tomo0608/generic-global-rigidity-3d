@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadPencilRank
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadPencilRank
+
+@[expose] public section
 
 /-! Rigidity of the simultaneous skew kernel. -/
 noncomputable section
@@ -20,7 +24,7 @@ lemma Minimal.full_trivial {n : ℕ} {G : Graph n} {p : Config n 4} (hp : Algebr
     intro i hi
     have e := f _ (c.sub hi)
     rw [Pi.sub_apply,Pi.smul_apply,g i hi] at e
-    rw [smul_mulVec_assoc,sub_mulVec,← e,sub_sub_cancel,inv_smul_smul₀ nz]
+    rw [smul_mulVec,sub_mulVec,← e,sub_sub_cancel,inv_smul_smul₀ nz]
   rw [z,zero_smul,sub_zero] at f
   exact ⟨K,sk,f⟩
 

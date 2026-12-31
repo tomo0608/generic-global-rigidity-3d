@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorLine
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorLine
+
+@[expose] public section
 
 /-! Collapse a new centre along a marked line. If it is impossible
 to correct a terminal at the limit, the corresponding four columns
@@ -14,7 +18,7 @@ lemma good_label (hp : AlgebraicGeneric p) (big : 4 ≤ N.card) (i : Fin n) : Go
   have size : 3 ≤ (N.erase i).card := by
     by_cases hi : i ∈ N
     · rw [card_erase_of_mem hi]; omega
-    rw [erase_eq_of_not_mem hi]; omega
+    rw [erase_eq_of_notMem hi]; omega
   obtain ⟨Y,ys,yn⟩ := exists_subset_card_eq size
   let e := (equivFinOfCardEq yn).symm
   let f : Fin 3 → Fin n := fun a => (e a).val
@@ -61,7 +65,7 @@ lemma Good.no_near (h : Good p N y) (bad : ¬ Can p N y u) :
     cases k using Fin.cases with
     | zero =>
       simp only [A,of_apply,Fin.cons_zero,dotProduct]
-      exact (continuous_finset_sum _ fun i _ => (row_cont _ _).mul continuous_const).neg
+      exact (continuous_finsetSum _ fun i _ => (row_cont _ _).mul continuous_const).neg
     | succ k =>
       simp only [A,of_apply,Fin.cons_succ]
       exact row_cont _ _

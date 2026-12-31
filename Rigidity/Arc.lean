@@ -1,5 +1,10 @@
-import Rigidity.FreeAction
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
+module
+
+public import Rigidity.FreeAction
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+
+@[expose] public section
+
 open Filter Topology SimpleGraph Set
 noncomputable section
 namespace Rigidity
@@ -54,7 +59,7 @@ theorem arc_obstruction (hp : 1 < p) (hg : Global G p x) (e : Edge G) (o : Fin n
   intro conn
   have cont : Continuous (fun y : Config n 2 => measurements G p y e) := by
     unfold measurements measureP
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro k _
     apply Continuous.rpow_const _ (fun _ => .inr (by linarith))
     fun_prop

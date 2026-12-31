@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.GenericStress
+module
+
+public import Rigidity.Euclidean3.Stress.GenericStress
+
+@[expose] public section
 
 /-! Common maximum stress rank on the generic locus. A coordinate-field
 linear projection can be chosen arbitrarily close to the identity on any
@@ -20,8 +24,8 @@ lemma projection_nonzero (K : IntermediateField ℚ ℝ) (g : (ℝ → ℝ) → 
   have c : Continuous Φ := by
     apply continuous_pi
     intro x
-    simp only [Φ,Basis.constr_apply,Finsupp.sum]
-    apply continuous_finset_sum
+    simp only [Φ,Module.Basis.constr_apply,Finsupp.sum]
+    apply continuous_finsetSum
     intro i _
     simp only [Algebra.smul_def]
     exact continuous_const.mul (continuous_apply i)
@@ -39,7 +43,7 @@ lemma projection_nonzero (K : IntermediateField ℚ ℝ) (g : (ℝ → ℝ) → 
   refine ⟨B.constr K f,?_⟩
   have eq : (fun x => (B.constr K f x).val) = Φ (Pi.map (fun _ (x : K) => x.val) f) := by
     funext x
-    simp only [Φ,Basis.constr_apply,Finsupp.sum,Pi.map]
+    simp only [Φ,Module.Basis.constr_apply,Finsupp.sum,Pi.map]
     change (algebraMap K ℝ) _ = _
     rw [map_sum]
     apply sum_congr rfl
@@ -85,8 +89,8 @@ theorem rank_transport (M : StressMatrix n) (e : Coords p ≃+* Coords q) :
   let N := M.map (transport e L)
   have li : LinearIndependent ℝ (N.col ∘ a) := Matrix.mulVec_injective_iff.mp hL
   refine ⟨L,?_⟩
-  rw [Matrix.rank_eq_finrank_span_cols,← sp,finrank_span_eq_card ind,← finrank_span_eq_card li,
-    Matrix.rank_eq_finrank_span_cols]
+  rw [← Matrix.finrank_span_range_col,← sp,finrank_span_eq_card ind,← finrank_span_eq_card li,
+    ← Matrix.finrank_span_range_col]
   exact Submodule.finrank_mono (Submodule.span_mono (Set.range_comp_subset_range a N.col))
 
 
@@ -100,7 +104,7 @@ theorem Stress.rank_bound (s : Stress G V p M) (hp : AlgebraicGeneric p) (size :
   simp only [AffParams,Point,Module.finrank_prod,Module.finrank_pi,Module.finrank_self,
     Fintype.card_fin,Fintype.card_coe,card_compl] at lo
   have h := M.mulVecLin.finrank_range_add_finrank_ker
-  rw [← Matrix.rank,Module.finrank_pi,Fintype.card_fin] at h
+  rw [Matrix.finrank_range_mulVecLin,Module.finrank_pi,Fintype.card_fin] at h
   omega
 
 theorem MaxStress.generic (maximal : MaxStress G V p) (hp : AlgebraicGeneric p)

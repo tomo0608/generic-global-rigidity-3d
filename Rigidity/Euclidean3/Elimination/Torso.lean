@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Basic
+module
+
+public import Rigidity.Euclidean3.Geometry.Basic
+
+@[expose] public section
 
 noncomputable section
 open Finset
@@ -128,7 +132,7 @@ theorem Conn.degree {d : ℕ} (hc : Conn G V d) (hv : v ∈ V) : d ≤ (nbr G V 
   have left := card_sdiff_add_card_eq_card sub
   have hvt : v ∈ V \ nbr G V v := mem_sdiff.mpr ⟨hv, fun h => (mem_filter.mp h).2.ne rfl⟩
   have order := hc.1
-  obtain ⟨w, hw, ne⟩ := exists_ne_of_one_lt_card
+  obtain ⟨w, hw, ne⟩ := exists_mem_ne
     (s := V \ nbr G V v) (by omega) v
   have no (u) (hu : u ∈ V \ nbr G V v) (h : G.Adj v u) : False :=
     (mem_sdiff.mp hu).2 (mem_filter.mpr ⟨(mem_sdiff.mp hu).1,h⟩)

@@ -1,5 +1,10 @@
-import Rigidity.Euclidean3.Stress.RegularFiber
-import Rigidity.Euclidean3.Geometry.Rotations
+module
+
+public import Rigidity.Euclidean3.Stress.RegularFiber
+public import Rigidity.Euclidean3.Geometry.Rotations
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix Filter Topology
 open scoped Classical

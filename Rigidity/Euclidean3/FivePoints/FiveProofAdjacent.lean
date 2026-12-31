@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofTransverse
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofTransverse
+
+@[expose] public section
 
 /-! Two adjacent external five-stars. Extending after deleting both
 centres requires one quadratic test per centre and a mixed test.
@@ -16,7 +20,7 @@ def mixed (p : Config n 4) (i j : Fin n) (L M : Config n 4 →ₗ[ℝ] Mat4) :
   toFun q := p i ⬝ᵥ L q *ᵥ p j + p j ⬝ᵥ M q *ᵥ p i
   map_add' q r := by simp only [map_add,add_mulVec,dotProduct_add]; ring
   map_smul' t q := by
-    simp only [map_smul,smul_mulVec_assoc,dotProduct_smul,RingHom.id_apply,smul_add]
+    simp only [map_smul,smul_mulVec,dotProduct_smul,RingHom.id_apply,smul_add]
 
 namespace Star
 variable (s : Star G V S p v w L) (u : Star G V S p w v M)

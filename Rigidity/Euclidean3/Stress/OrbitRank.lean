@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Stress.PinnedKernel
-import Rigidity.Euclidean3.Stress.OrbitBasic
+module
+
+public import Rigidity.Euclidean3.Stress.PinnedKernel
+public import Rigidity.Euclidean3.Stress.OrbitBasic
+
+@[expose] public section
 
 /-! Dimensions of the pinned stress kernel. A deficient placement
 admits a whole scalar kernel of normal velocities. If the placement
@@ -80,7 +84,7 @@ theorem pinned_dim_lower (s : Stress G V p M) (_ho : o ∈ V) (lt : M.rank < V.c
   simp only [K,Module.finrank_prod,Module.finrank_pi,Module.finrank_self,Fintype.card_coe,
     card_compl,Fintype.card_fin] at le
   have dim := M.mulVecLin.finrank_range_add_finrank_ker
-  rw [← Matrix.rank,Module.finrank_pi,Fintype.card_fin] at dim
+  rw [Matrix.finrank_range_mulVecLin,Module.finrank_pi,Fintype.card_fin] at dim
   have sz := card_le_univ V
   rw [Fintype.card_fin] at sz
   rw [pinned_dim]

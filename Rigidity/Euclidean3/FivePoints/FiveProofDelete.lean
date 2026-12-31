@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofCount
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofCount
+
+@[expose] public section
 
 /-! Deleting one vertex and differentiating its extension equations. -/
 noncomputable section

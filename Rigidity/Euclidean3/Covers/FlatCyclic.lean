@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.FlatSimplicial
+module
+
+public import Rigidity.Euclidean3.Covers.FlatSimplicial
+
+@[expose] public section
 
 /-! The only use of the sequence characterization. For an edge that is
 not a coloop, take a basis avoiding it. A violating sequence for the basis
@@ -51,7 +55,7 @@ lemma cyclic_edge (seq : SequenceSufficiency) (fs : F ⊆ pairs V)
   have fail : ¬ SequenceTest V (insert e B) := by
     intro test
     have k := seq V _ (insert_subset (fs he) bv) test
-    rw [card_insert_of_not_mem out] at k
+    rw [card_insert_of_notMem out] at k
     have inc := rank_inc (insert_subset he bf) fs
     omega
   unfold SequenceTest at fail

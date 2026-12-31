@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofBasis
-import Rigidity.Euclidean3.Elimination.Freedom
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofBasis
+public import Rigidity.Euclidean3.Elimination.Freedom
+
+@[expose] public section
 
 /-! The degree-sum argument. Each external degree-five vertex receives
 one unit from each neighbour in S or of degree at least seven. -/
@@ -82,7 +86,7 @@ theorem degree_obstruction (sub : S ⊆ V) (sz : S.card = 5)
         have ne : (nbr G V j).card ≠ 5 := fun h => y ⟨bad.1,h⟩
         have lt := bad.2
         exact mem_filter.mpr ⟨mem,bad.1,by omega⟩
-      have z := filter_card_add_filter_neg_card_eq_card (s := nbr G V i) (Pays G V S)
+      have z := card_filter_add_card_filter_not (s := nbr G V i) (Pays G V S)
       rw [income]; omega
     omega
   have sum := sum_le_sum localBound

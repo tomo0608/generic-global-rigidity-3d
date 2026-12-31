@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.CircuitCore
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.CircuitCore
+
+@[expose] public section
 
 /-! In a three-dimensional rigidity circuit every active vertex has at
 least four neighbours, and some active vertex has four or five. -/

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorAxioms
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorAxioms
+
+@[expose] public section
 
 /-! Six trivial cofactor motions. Their restrictions to any three
 generic labels are independent and they vanish on every pair. -/

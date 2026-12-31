@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofRigid
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofRigid
+
+@[expose] public section
 
 /-! Triangle pinning and the ratio test in JT Lemma 5.4.
 The commutator proof uses derivations in place of rational specialization. -/

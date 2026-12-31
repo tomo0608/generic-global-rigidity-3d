@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTriangle
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTriangle
+
+@[expose] public section
 
 /-! JT Lemma 5.2. Choose an independent spanning set through all closed
 pairs of the marked five-set. This replaces the secondary minimization of
@@ -28,7 +32,7 @@ structure Minimal (G : Graph n) (V S : Finset (Fin n)) (p : Config n 4)
 
 lemma triple (sz : S.card = 5) (ha : a ∈ S) (hb : b ∈ S) (ne : a ≠ b) :
     (S \ {a,b}).card = 3 := by
-  rw [card_sdiff (insert_subset ha (singleton_subset_iff.mpr hb))]
+  rw [card_sdiff_of_subset (insert_subset ha (singleton_subset_iff.mpr hb))]
   simp [sz,ne]
 
 lemma Counter.nontrivial (hp : AlgebraicGeneric p) (c : Counter G V S p) :
@@ -77,7 +81,7 @@ lemma through (fs : F ⊆ pairs V) (cs : C ⊆ F) (ci : euclideanRank V C = C.ca
     refine mem_filter.mpr ⟨fs hx,?_⟩
     by_contra diff
     have out : x ∉ B := fun k => diff (congrArg r (insert_eq_of_mem k))
-    have size := card_insert_of_not_mem out
+    have size := card_insert_of_notMem out
     have lo : r B ≤ r (insert x B) := rank_inc (subset_insert _ _) (insert_subset (fs hx) bs)
     have hi : r (insert x B) ≤ (insert x B).card := rank_bound (insert_subset (fs hx) bs)
     have k := maximal (insert x B) (mem_filter.mpr

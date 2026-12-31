@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Polar
+module
+
+public import Rigidity.Euclidean3.Geometry.Polar
+
+@[expose] public section
 
 /-! An old graph containing the cross pairs can gain at most four
 ranks from a star. Redundancy thus forces each uncovered singleton of

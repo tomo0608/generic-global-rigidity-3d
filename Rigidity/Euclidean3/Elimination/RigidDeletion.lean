@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Geometry.Jets
-import Rigidity.Euclidean3.Elimination.Branches
+module
+
+public import Rigidity.Euclidean3.Geometry.Jets
+public import Rigidity.Euclidean3.Elimination.Branches
+
+@[expose] public section
 
 /-! A rigid deletion fixes all distances on the neighbourhood, even if
 the deletion itself is not globally rigid. Differentiate an affine row

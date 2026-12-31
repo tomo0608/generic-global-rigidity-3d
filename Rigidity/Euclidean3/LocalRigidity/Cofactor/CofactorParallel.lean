@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMark
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMark
+
+@[expose] public section
 
 /-! If no pair can be used to replace a five-spoke star, two
 opposite pairs of leaf edges are parallel in the old rate space. -/

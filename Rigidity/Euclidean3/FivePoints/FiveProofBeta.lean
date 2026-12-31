@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofDrops
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofDrops
+
+@[expose] public section
 
 /-! The proportionality lemma for a neighbour of degree six. -/
 noncomputable section

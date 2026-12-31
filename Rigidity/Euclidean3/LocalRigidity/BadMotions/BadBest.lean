@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRedirectPair
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRedirectPair
+
+@[expose] public section
 
 /-! JT Claim 6.5 and Lemma 6.6. In the extremal graph an external
 degree-five vertex with a neighbour outside S has a deletion motion

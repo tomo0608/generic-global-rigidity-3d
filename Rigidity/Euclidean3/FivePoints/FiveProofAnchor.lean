@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofSeven
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofSeven
+
+@[expose] public section
 
 /-! A single scalar test for affinity on the original five labels, after
 deleting an external vertex. Its position supplies the auxiliary star. -/

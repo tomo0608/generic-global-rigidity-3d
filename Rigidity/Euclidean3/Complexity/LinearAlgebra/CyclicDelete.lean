@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicLocal
-import Rigidity.Euclidean3.LocalRigidity.CircuitPick
+module
+
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicLocal
+public import Rigidity.Euclidean3.LocalRigidity.CircuitPick
+
+@[expose] public section
 
 /-! Project a circuit through a completed neighbourhood. Adjoining
 the filled star to the old edges costs exactly three ranks, with or
@@ -19,9 +23,9 @@ lemma fill_rank (hv : v ∈ V) (ns : N ⊆ V.erase v) (big : 4 ≤ N.card)
   let E := D ∪ pairs X
   have ws : W ⊆ V := erase_subset _ _
   have wn : W.card = V.card - 1 := card_erase_of_mem hv
-  have out : v ∉ W := not_mem_erase _ _
+  have out : v ∉ W := notMem_erase _ _
   have xs : X ⊆ V := insert_subset hv (Subset.trans ns ws)
-  have xn : X.card = N.card + 1 := card_insert_of_not_mem (fun h => out (ns h))
+  have xn : X.card = N.card + 1 := card_insert_of_notMem (fun h => out (ns h))
   have lo := big.trans (card_le_card ns)
   change 4 ≤ W.card at lo
   have size : 5 ≤ V.card := by omega

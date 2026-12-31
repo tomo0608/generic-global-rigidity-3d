@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorReplace
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorReplace
+
+@[expose] public section
 
 /-! Replacing a star preserves a hypothetical marked configuration
 in a smaller graph. -/
@@ -40,8 +44,8 @@ lemma no_lift (hp : AlgebraicGeneric p) (cl : Clean p (V.erase v))
     (fs : F ⊆ pairs (V.erase v)) (ss : S ⊆ V.erase v) (ns : N ⊆ V.erase v)
     (small : N.card ≤ 5) (c : Centre p S o (flex p F))
     (bad : Marker p S (flex p F ⊓ pin p N v) o) : False := by
-  have nv : v ∉ N := fun h => (not_mem_erase v V) (ns h)
-  have sv : v ∉ S := fun h => (not_mem_erase v V) (ss h)
+  have nv : v ∉ N := fun h => (notMem_erase v V) (ns h)
+  have sv : v ∉ S := fun h => (notMem_erase v V) (ss h)
   let K := flex p F ⊓ flex p (pairs S)
   let M := flex p F ⊓ mark p S
   have km : K ≤ M := inf_le_inf_left _ frozen_mark

@@ -1,5 +1,10 @@
-import Rigidity.FourCone
-import Rigidity.Synthesis
+module
+
+public import Rigidity.FourCone
+public import Rigidity.Synthesis
+
+@[expose] public section
+
 open Function Matrix Finset SimpleGraph
 open scoped Classical
 noncomputable section
@@ -99,7 +104,7 @@ theorem small_all [NeZero d] [NeZero n] (hp : 1 < p) (hne : p ≠ 2)
       generic_local_nonint hp hs hx⟩
   · have hm : 2 ≤ m := by
       by_contra! lt
-      interval_cases m <;> norm_num at hp hne
+      interval_cases m <;> (first | (norm_num at hp; done) | norm_num at hne)
     have ind (H : Graph n) : IndependentAt H ((m:ℝ)+1) x := small_independent hm hn ha
     have iff : InfRigid G ((m:ℝ)+1) x ↔ Packs G d :=
       ⟨InfRigid.packs,rigid_of_independence fun H _ => ind H⟩

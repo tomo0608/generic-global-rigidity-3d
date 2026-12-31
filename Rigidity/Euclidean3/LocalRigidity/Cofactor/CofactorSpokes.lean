@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorParallel
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorRadial
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorParallel
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorRadial
+
+@[expose] public section
 
 /-! Dimension accounting for a star and its old neighbourhood. -/
 noncomputable section
@@ -60,8 +64,8 @@ lemma inc_bound (hp : AlgebraicGeneric p) (no : v ∉ N) (M : Submodule ℝ (Con
     have e := rank_null hp (pairs N)
     have f := rank_null hp (pairs (insert v N))
     have g := clique_full big
-    have k := clique_upper (show 3 ≤ (insert v N).card by rw [card_insert_of_not_mem no]; omega)
-    rw [card_insert_of_not_mem no] at k
+    have k := clique_upper (show 3 ≤ (insert v N).card by rw [card_insert_of_notMem no]; omega)
+    rw [card_insert_of_notMem no] at k
     unfold inc at h a ⊢
     unfold pin at limit
     omega
@@ -128,9 +132,9 @@ lemma graph_cost {G : Graph n} (hp : AlgebraicGeneric p) (hv : v ∈ V) :
 
 lemma weak_plain {d : ℕ} (hp : AlgebraicGeneric p) (fs : F ⊆ pairs (V.erase v))
     (no : v ∉ N) (h : inc p N v (flex p F) ≤ d) : Weak p N v (flex p F) d := by
-  have m : flex p F ⊓ mark p ∅ = flex p F := inf_eq_left.mpr fun _ _ _ e => (not_mem_empty _ e).elim
+  have m : flex p F ⊓ mark p ∅ = flex p F := inf_eq_left.mpr fun _ _ _ e => (notMem_empty _ e).elim
   rw [← m] at h ⊢
-  exact weak_of_bound hp fs (not_mem_empty _) no h
+  exact weak_of_bound hp fs (notMem_empty _) no h
 
 lemma weak_low (hp : AlgebraicGeneric p) (w : Weak p N v M 3) (big : 4 ≤ N.card) :
     width p N M = 0 :=

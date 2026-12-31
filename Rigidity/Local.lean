@@ -1,8 +1,12 @@
-import Rigidity.Necessity
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Rigidity.Necessity
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 open Function Filter Topology Set Finset
 open scoped Classical
@@ -63,14 +67,12 @@ def derivAll (G : Graph n) (p : ℝ) (x : Config n d) : Config n d →L[ℝ] (Ed
 theorem strictMeasurements (hp : 1 < p) (hn : ∀ i : Slot G d, diff x i ≠ 0) :
     HasStrictFDerivAt (measurements G p) (derivAll G p x) x := by
   exact hasStrictFDerivAt_pi.mpr fun e =>
-    HasStrictFDerivAt.sum (u := Finset.univ) (A := fun k y => |diff y (e,k)|^p)
+    HasStrictFDerivAt.fun_sum (u := Finset.univ) (A := fun k y => |diff y (e,k)|^p)
       (fun k _ => strictRow hp (e,k) (hn _))
 
 theorem deriv_apply (u : Config n d) (e : Edge G) :
     derivAll G p x u e = p * rate (weights G p x) u e := by
-  simp only [derivAll, ContinuousLinearMap.pi_apply, ContinuousLinearMap.sum_apply,
-    derivRow, ContinuousLinearMap.smul_apply, smul_eq_mul, rate, Finset.mul_sum, mul_assoc]
-  rfl
+  simp [derivAll, derivRow, rate, Finset.mul_sum, mul_assoc, edgeCLM, diff]
 
 theorem InfRigid.localRigidity (hr : InfRigid G p x) (hp : 1 < p)
     (hn : ∀ i : Slot G d, diff x i ≠ 0) (o : Fin n) : Local G p x := by

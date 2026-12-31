@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Geometry.Transfer
-import Rigidity.Euclidean3.Stress.Kernel
+module
+
+public import Rigidity.Euclidean3.Geometry.Transfer
+public import Rigidity.Euclidean3.Stress.Kernel
+
+@[expose] public section
 
 /-! Shared-kernel sufficiency without a separate conic-at-infinity theorem.
 Each row of the difference of the two squared-distance matrices belongs

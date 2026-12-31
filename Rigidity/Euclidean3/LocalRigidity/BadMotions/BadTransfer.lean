@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadFan
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadFan
+
+@[expose] public section
 
 /-! JT Lemma 6.4, first equality, and Lemma 6.6(i). The marked linear
 test is equivalent to affinity on the five neighbours. -/
@@ -33,7 +37,7 @@ lemma affine (m : Motion (restrict G V) p q) (nt : ¬ TrivialOn S p q) :
     refine le_antisymm small ?_
     by_contra! few
     have big : 4 ≤ (B \ T).card := by
-      rw [card_sdiff (show T ⊆ B from filter_subset _ _)]
+      rw [card_sdiff_of_subset (show T ⊆ B from filter_subset _ _)]
       have h : B.card = 5 := s.degreeFive
       omega
     obtain ⟨D,ds,dc⟩ := exists_subset_card_eq big
@@ -59,7 +63,7 @@ lemma affine (m : Motion (restrict G V) p q) (nt : ¬ TrivialOn S p q) :
     (insert_subset ha (singleton_subset_iff.mpr hc)) (by simp [ne,sz])
   let D := B \ {a,c}
   have dc : D.card = 3 := by
-    rw [show D = B \ {a,c} from rfl,eq,card_sdiff (show T ⊆ B from filter_subset _ _),sz]
+    rw [show D = B \ {a,c} from rfl,eq,card_sdiff_of_subset (show T ⊆ B from filter_subset _ _),sz]
     exact congrArg (fun z : ℕ => z - 2) s.degreeFive
   have db : D ⊆ B := sdiff_subset
   have fixed (i) (hi : i ∈ D) : t i = 0 := by
@@ -105,7 +109,7 @@ lemma fitted (m : Motion (restrict G V) p q) :
     intro i hi
     have e := h i (mem_filter.mp hi).1
     rw [Pi.sub_apply,Pi.smul_apply,g i hi] at e
-    rw [show A = K + t • M from rfl,add_mulVec,smul_mulVec_assoc,← e,sub_add_cancel]
+    rw [show A = K + t • M from rfl,add_mulVec,smul_mulVec,← e,sub_add_cancel]
   rw [fits_eq s.hp s.four.ge (s.fit q) (show Fits _ p q A from
     fun i hi => f i (mem_erase.mp hi).2)]
   exact f
@@ -126,7 +130,7 @@ lemma polar_scale (m : Motion (restrict G V) p q) (nt : ¬ TrivialOn S p q)
   rw [map_sub,map_smul] at eq
   have a : L r = K + t • L q := sub_eq_iff_eq_add.mp eq
   refine ⟨t,?_⟩
-  simp only [polar,a,transpose_add,transpose_smul,sk,add_mulVec,smul_mulVec_assoc,
+  simp only [polar,a,transpose_add,transpose_smul,sk,add_mulVec,smul_mulVec,
     neg_mulVec,smul_add]
   abel
 
@@ -184,7 +188,7 @@ lemma transfer_equiv (mr : Motion (restrict G (V.erase v)) p r) :
     have b := s.extend_both (motion_sub h.motion mr t)
       (by rw [map_sub,map_smul,k,z,smul_zero,sub_zero])
       (by rw [map_sub,map_smul,smul_eq_mul,div_mul_cancel₀ _ nz,sub_self])
-    have no : v ∉ nbr G V v := fun e => not_mem_erase _ _ (nbr_subset e)
+    have no : v ∉ nbr G V v := fun e => notMem_erase _ _ (nbr_subset e)
     refine affine_back (r := d) (t := t) (affine_restore no ⟨_,s.fitted b⟩) ⟨L d,?_⟩
     intro i hi
     by_cases e : i = w

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofSkew
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofSkew
+
+@[expose] public section
 
 /-! Low pencil rank would leave too many quadrics vanishing on the two
 four-sets and the two unremoved neighbours. -/
@@ -86,7 +90,7 @@ lemma zeros_count (jt : Source.jt44) (hi : i ∈ U) (hj : j ∈ U) :
   refine ⟨union_subset (union_subset (Subset.trans (erase_subset _ _) (filter_subset _ _))
     (Subset.trans (erase_subset _ _) (filter_subset _ _))) (Subset.trans (filter_subset _ _) sdiff_subset),?_⟩
   unfold C
-  rw [card_union_of_disjoint d,neighbours,card_sdiff c.sub,c.degree,c.size]
+  rw [card_union_of_disjoint d,neighbours,card_sdiff_of_subset c.sub,c.degree,c.size]
   have a := card_union_add_card_inter A B
   have b : A.card = 4 := (c.stars i hi).four
   have g : B.card = 4 := (c.stars j hj).four
@@ -175,7 +179,7 @@ theorem kernel_ready (jt : Source.jt44) (hi : i ∈ U) :
     rwa [sum_add_distrib,← card_filter,e,sum_const,xn,smul_eq_mul] at l
   obtain ⟨B,bs,v,k⟩ := finite_cut K F X
   have sz : 4 ≤ (insert w X).card := by
-    rw [card_insert_of_not_mem (fun h => not_mem_erase _ _ (xs h)),xn]
+    rw [card_insert_of_notMem (fun h => notMem_erase _ _ (xs h)),xn]
   have van (r) (h : r ∈ B) (a) (ha : a ∈ insert w X) : F a r = 0 := by
     rcases mem_insert.mp ha with rfl | l
     · exact (bs h).2

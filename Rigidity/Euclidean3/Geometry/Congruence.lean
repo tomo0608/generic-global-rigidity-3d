@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.Torso
+module
+
+public import Rigidity.Euclidean3.Elimination.Torso
+
+@[expose] public section
 
 /-! Align two labelled finite point sets by successively reflecting across
 perpendicular bisectors. No affine independence is needed for alignment. -/

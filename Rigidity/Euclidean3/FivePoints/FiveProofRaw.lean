@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofBeta
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofBeta
+
+@[expose] public section
 
 /-! Use the original two extension equations as coordinates on W/K.
 The gradients of these equations are independent as maps on K. -/

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofSix
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofSix
+
+@[expose] public section
 
 /-! The rank of the two extension equations and the bound on the
 subspace with several vanishing beta vectors. -/

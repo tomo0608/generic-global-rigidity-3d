@@ -1,4 +1,9 @@
-import Rigidity.FourFiber
+module
+
+public import Rigidity.FourFiber
+
+@[expose] public section
+
 noncomputable section
 open Function Finset Matrix
 open scoped Classical
@@ -151,7 +156,7 @@ theorem clique_iff (m : ℕ) (s : Pattern n d) (x : Config n d) :
     intro k _
     simp only [signedPower,toSigns,epsilon,diff]
     rw [show x (dst e) k - x (src e) k = -1 * (x (src e) k - x (dst e) k) by ring,mul_pow]
-    ring
+    exact mul_assoc _ _ _ |>.trans (by ac_rfl)
   constructor
   · intro h u hu
     apply h u

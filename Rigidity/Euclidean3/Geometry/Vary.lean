@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.StarSpace
+module
+
+public import Rigidity.Euclidean3.Elimination.StarSpace
+
+@[expose] public section
 
 /-! Simultaneously vary the three coordinates of the deleted vertex.
 The array of first variations of all neighbour distances has rank at most

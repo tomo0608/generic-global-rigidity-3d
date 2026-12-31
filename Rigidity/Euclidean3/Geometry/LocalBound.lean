@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Equality
+module
+
+public import Rigidity.Euclidean3.Geometry.Equality
+
+@[expose] public section
 
 /-! Local upper bounds for shellable covers use only the circuit axiom on
 five vertices and submodularity. Maximality plays no role. -/
@@ -57,7 +61,7 @@ lemma K5Matroid.extend_triangle (m : K5Matroid V r) {a : Fin n} (av : a ∈ V)
       have az : a ∉ insert u Y := fun h => ax (insert_subset hu ts h)
       have zn : Z.card = 5 := by
         unfold Z
-        rw [card_insert_of_not_mem az,card_insert_of_not_mem ny,tn]
+        rw [card_insert_of_notMem az,card_insert_of_notMem ny,tn]
       have em : (i,j) ∈ pairs Z := by
         refine mem_filter.mpr ⟨mem_product.mpr ?_,lt⟩
         rcases ends with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;> simp [Z]
@@ -142,7 +146,7 @@ lemma K5Matroid.clique_upper (m : K5Matroid V r) (size : 5 ≤ V.card)
     have bt := m.bound _ (pairs_mono (Subset.trans ax xs))
     have tc := pairs_twice T
     have ac := pairs_twice (insert a T)
-    rw [card_insert_of_not_mem at',tn] at ac
+    rw [card_insert_of_notMem at',tn] at ac
     rw [tn] at tc
     unfold capacity at ih' ⊢
     omega

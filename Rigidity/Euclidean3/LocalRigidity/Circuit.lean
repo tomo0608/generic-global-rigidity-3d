@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.RankAxioms
-import Rigidity.Euclidean3.Geometry.Bipartite
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.RankAxioms
+public import Rigidity.Euclidean3.Geometry.Bipartite
+
+@[expose] public section
 
 /-! Every five-point clique is a circuit of the actual squared-distance
 differential. Dependence uses an affine dependence on five points; a free
@@ -80,7 +84,7 @@ lemma k5_dependent (xs : X ⊆ V) (size : X.card = 5) :
     · obtain rfl := Subtype.ext eq
       have no : ¬ (i.val = a.val ∧ i.val = b.val) :=
         fun e => ne (Subtype.ext (e.1.symm.trans e.2))
-      simp [vel,t,no]
+      simp [vel,t,show ¬ (i = a ∧ i = b) from fun h => ne (h.1.symm.trans h.2)]
     rw [vel_comm,ordered j i l]
     exact add_comm _ _
   have h := dependence_identity p u c hc pc

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.GaleKernel
+module
+
+public import Rigidity.Euclidean3.Stress.GaleKernel
+
+@[expose] public section
 
 /-! From a single maximal stress at a generic placement to a positive
 semidefinite maximal stress at another generic placement. This does
@@ -38,7 +42,7 @@ lemma sparse_deformation [DecidableEq κ] (s : Stress G V p M)
   have nz : (Z * D * Zᵀ) i j ≠ 0 := fun h => k (by rw [Matrix.map_apply,h,map_zero])
   have row (a b) (m : (Z * D * Zᵀ) a b ≠ 0) : a ∈ V := by
     by_contra out
-    exact m (by simp [mul_apply,blank a out])
+    exact m (by simp [Matrix.mul_apply,blank a out])
   have iv := row i j nz
   have jv := row j i (by rwa [(gram_symm sd Z).apply i j])
   exact ⟨iv,jv,or_iff_not_imp_left.mpr fun ne => by_contra fun na => nz (orth i iv j jv ne na)⟩

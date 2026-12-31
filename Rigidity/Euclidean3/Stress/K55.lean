@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.TwistOpen
+module
+
+public import Rigidity.Euclidean3.Stress.TwistOpen
+
+@[expose] public section
 
 /-! A nonempty open set of failures of global uniqueness for K₅,₅.
 The density argument is made in the ambient space of all n labels. -/
@@ -70,7 +74,7 @@ open Twist
 theorem k55 : Source.k55 := by
   rintro n G V ⟨size,L,⟨sub,bip⟩,sz⟩ hg
   let R := V \ L
-  have rn : R.card = 5 := by rw [show R = V \ L from rfl,card_sdiff sub,size,sz]
+  have rn : R.card = 5 := by rw [show R = V \ L from rfl,card_sdiff_of_subset sub,size,sz]
   let l := (equivFinOfCardEq sz).symm
   let r := (equivFinOfCardEq rn).symm
   have dis : Disjoint L R := disjoint_left.mpr fun _ hi hj => (mem_sdiff.mp hj).2 hi

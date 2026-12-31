@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadCluster
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadCluster
+
+@[expose] public section
 
 /-! Dimension accounting with inactive labels. The dimension difference
 automatically cancels their free coordinates. -/
@@ -41,7 +45,7 @@ lemma bottom :
   have k := rank_remove G vs (fun j hj => (c.stars j hj).degreeFive.le)
   rw [c.size] at k
   have d := rank_erase_lower G _ c.wmem
-  rw [neighbours,card_sdiff c.sub,c.degree,c.size] at d
+  rw [neighbours,card_sdiff_of_subset c.sub,c.degree,c.size] at d
   have sub : (V \ U).erase w ⊆ V.erase i := by
     intro j hj
     obtain ⟨a,b⟩ := mem_sdiff.mp (mem_erase.mp hj).2

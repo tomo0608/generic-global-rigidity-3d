@@ -1,4 +1,9 @@
-import Rigidity.MinRank
+module
+
+public import Rigidity.MinRank
+
+@[expose] public section
+
 open Function
 open scoped Classical
 noncomputable section

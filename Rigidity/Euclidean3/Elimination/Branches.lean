@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Geometry.Motions
-import Rigidity.Euclidean3.Geometry.Bipartite
+module
+
+public import Rigidity.Euclidean3.Geometry.Motions
+public import Rigidity.Euclidean3.Geometry.Bipartite
+
+@[expose] public section
 
 /-! Definitions from §§1, 5–8; reversing a fill; the exact inputs to the peeling argument. -/
 noncomputable section

@@ -1,5 +1,10 @@
-import Rigidity.Euclidean3.Stress.FiberDerivative
-import Rigidity.Euclidean3.Stress.OrbitCompact
+module
+
+public import Rigidity.Euclidean3.Stress.FiberDerivative
+public import Rigidity.Euclidean3.Stress.OrbitCompact
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix Filter Topology
 open scoped Classical
@@ -25,7 +30,7 @@ lemma cross (s : Stress G V p M) (e : S)
   have cp : Continuous path := by
     apply continuous_pi
     intro i
-    by_cases h : i.val = e.val <;> simp [path,h] <;> fun_prop
+    by_cases h : i.val = e.val <;> simp only [path, h, if_true, if_false] <;> fun_prop
   have z : path 0 = f x := funext fun i => by simp [path]
   have nb : ∀ᶠ t in 𝓝 (0 : ℝ), ∃ y ∈ fiber (S.erase e.val) M o p ∩ U,
       measure S y e = measure S (pinAt V o p) e + t := by

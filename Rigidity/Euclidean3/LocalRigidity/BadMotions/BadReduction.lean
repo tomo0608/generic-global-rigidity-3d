@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadCount
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadCount
+
+@[expose] public section
 
 /-! JT Proposition 5.10 and the reduction of Theorem 4.4 to the three
 local exclusions. Degree-five vertices with neighbourhood exactly S

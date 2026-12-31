@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Mirror.Mirror
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.Bad
+module
+
+public import Rigidity.Euclidean3.Mirror.Mirror
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.Bad
+
+@[expose] public section
 
 /-! Lemma 16. Differentiate the uniquely normalized homogeneous motion
 as a function of all homogeneous coordinates. Polarization gives the
@@ -14,7 +18,7 @@ variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 /-- The unique solution on the regular locus. -/
-private def solution (f : E → E →L[ℝ] F) (e : F) (x : E) : E :=
+def solution (f : E → E →L[ℝ] F) (e : F) (x : E) : E :=
   if h : ∃ r, f x r = e then h.choose else 0
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
@@ -49,8 +53,10 @@ private theorem solve_derivative (T : E →L[ℝ] E →L[ℝ] F) (P : E →L[ℝ
     ((differentiableAt_inverse hz).comp z (diff z)).clm_apply (differentiableAt_const _)
   have uniq (z) (hz : IsUnit (H z)) (r) (hr : f z r = e) : r = u z := by
     change r = Ring.inverse (H z) (L e)
-    rw [← hr,show L (f z r) = H z r from rfl,← ContinuousLinearMap.mul_apply,
-      Ring.inverse_mul_cancel _ hz,ContinuousLinearMap.one_apply]
+    rw [← hr]
+    change r = (Ring.inverse (H z) * H z) r
+    rw [Ring.inverse_mul_cancel _ hz]
+    rfl
   have valid (z) (hz : IsUnit (H z)) : f z (u z) = e := by
     by_contra bad
     have a : ContinuousAt (fun w => f w (u w)) z :=
@@ -75,10 +81,10 @@ end System
 variable {n : ℕ} {G : Graph n} {V W A L : Finset (Fin n)} {v a b : Fin n}
     {y r t : Config n 4} {p q : Config n 3}
 
-private abbrev Rows (n : ℕ) :=
+abbrev Rows (n : ℕ) :=
   (Fin n → ℝ) × (Fin n → Fin n → ℝ) × ℝ × Config n 4
 
-private def moving (G : Graph n) (V : Finset (Fin n)) (a b : Fin n)
+def moving (G : Graph n) (V : Finset (Fin n)) (a b : Fin n)
     (y : Config n 4) : Config n 4 →ₗ[ℝ] Rows n where
   toFun r := (fun i => y i ⬝ᵥ r i, fun i j => if (restrict G V).Adj i j then sigma y r i j else 0,
     y b ⬝ᵥ r a, 0)
@@ -87,7 +93,7 @@ private def moving (G : Graph n) (V : Finset (Fin n)) (a b : Fin n)
   map_smul' c r := by
     ext <;> simp [dotProduct_smul,sigma,mul_add]
 
-private def coeff (G : Graph n) (V : Finset (Fin n)) (a b : Fin n) :
+def coeff (G : Graph n) (V : Finset (Fin n)) (a b : Fin n) :
     Config n 4 →L[ℝ] Config n 4 →L[ℝ] Rows n :=
   LinearMap.toContinuousLinearMap {
     toFun := fun y => (moving G V a b y).toContinuousLinearMap
@@ -98,13 +104,13 @@ private def coeff (G : Graph n) (V : Finset (Fin n)) (a b : Fin n) :
       intro c y
       ext <;> simp [moving,smul_dotProduct,sigma,mul_add] }
 
-private def pins (V A : Finset (Fin n)) : Config n 4 →L[ℝ] Rows n :=
+def pins (V A : Finset (Fin n)) : Config n 4 →L[ℝ] Rows n :=
   LinearMap.toContinuousLinearMap {
     toFun := fun r => (0,0,0,fun i => if i ∈ A ∨ i ∉ V then r i else 0)
     map_add' := by intro r t; ext <;> simp; split <;> simp_all
     map_smul' := by intro c r; ext <;> simp; split <;> simp_all }
 
-private def rhs (n : ℕ) (c : ℝ) : Rows n := (0,0,c,0)
+def rhs (n : ℕ) (c : ℝ) : Rows n := (0,0,c,0)
 
 /-- The homogeneous motion pinned on A, extended by zero off V and
 normalized by the evaluation at b of its velocity at a. -/
@@ -166,7 +172,7 @@ private lemma system_injective (s : OneStep G V v) (hy : AlgebraicGeneric y)
   have un : u a ≠ 0 := fun h => f.ba (by rw [eu,h,smul_zero,dotProduct_zero])
   obtain ⟨k,hk⟩ := one_motion s hp (q := p) (fun _ _ _ => rfl) (f.subset.trans f.sub)
     (fun _ => z_span hp (s.1.2.1.degree s.1.1))
-    (fun _ => z_span hp (by rw [card_insert_of_not_mem vn]; exact Nat.succ_le_succ f.large))
+    (fun _ => z_span hp (by rw [card_insert_of_notMem vn]; exact Nat.succ_le_succ f.large))
     mu pu (f.sub f.left) un _ m pin
   have eq (i) (hi : i ∈ V.erase v) : x i = k • r i := by
     rw [et,eu,hk _ hi,smul_comm]
@@ -197,7 +203,8 @@ private lemma variation_eq (f : Frame G V W A y r a b) (idle : Idle V r)
   refine ⟨e,?_,fun i hi => by
     rw [show e i = d i from if_pos (f.sub hi)]
     exact m.plane i (f.sub hi) (f.inside i hi)⟩
-  simp only [coeff,pins,moving,LinearMap.coe_toContinuousLinearMap',ContinuousLinearMap.add_apply,
+  rw [show (coeff G V a b y + pins V A) e = coeff G V a b y e + pins V A e from rfl]
+  simp only [coeff,pins,moving,LinearMap.coe_toContinuousLinearMap',
     LinearMap.coe_mk,AddHom.coe_mk,Prod.mk_add_mk,add_zero,zero_add,Prod.mk.injEq,Prod.mk_eq_zero]
   exact ⟨funext fun i => by
     by_cases hi : i ∈ V
@@ -267,7 +274,7 @@ private lemma symmetric_displacement (r : Config n 4) (B : Mat4) (sym : B.IsSymm
       B j i * r v i + (if i = j then (B *ᵥ r v) i else 0) := by
     simp only [displacement,Pi.sub_apply,Pi.smul_apply,smul_eq_mul,dual,LinearMap.add_apply,l,k,
       LinearMap.comp_apply,LinearMap.proj_apply,mulVecLin_apply,mulVec_single_one,transpose_apply,
-      sym.apply j i,Pi.single_apply]
+      Matrix.col_apply,sym.apply j i,Pi.single_apply]
     split <;> ring
   simp only [Pi.smul_apply,smul_eq_mul,Finset.sum_apply,term,sum_add_distrib]
   rw [sum_ite_eq' _ j,if_pos (mem_univ j)]

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Factor
+module
+
+public import Rigidity.Euclidean3.Geometry.Factor
+
+@[expose] public section
 
 /-! Jackson–Tanigawa Lemma 4.2. -/
 noncomputable section
@@ -24,7 +28,7 @@ lemma support_small (dec : Decomposed p U C t) (hp : AlgebraicGeneric p)
   obtain ⟨r,hr,nz,orth⟩ := dir (p i)
   obtain ⟨K,sk,eq⟩ := dec r hr
   apply nz
-  apply orthogonal_four hp (show 4 ≤ (insert i D).card by rw [card_insert_of_not_mem out,sz])
+  apply orthogonal_four hp (show 4 ≤ (insert i D).card by rw [card_insert_of_notMem out,sz])
   intro j hj
   rcases mem_insert.mp hj with rfl | mem
   · exact orth
@@ -38,7 +42,7 @@ lemma two_active (dec : Decomposed p U C t) (hp : AlgebraicGeneric p)
     (ta : t a ≠ 0) (tb : t b ≠ 0)
     (zero : ∀ i ∈ (univ : Finset (Fin 5)) \ {a,b}, t i = 0) : BadB U univ p := by
   let D := (univ : Finset (Fin 5)) \ {a,b}
-  have sz : D.card = 3 := by rw [show D = _ from rfl,card_sdiff (subset_univ _)]; simp [ne]
+  have sz : D.card = 3 := by rw [show D = _ from rfl,card_sdiff_of_subset (subset_univ _)]; simp [ne]
   refine ⟨a,mem_univ _,b,mem_univ _,ne,?_,⟨t b / t a,div_ne_zero tb ta,?_⟩,?_⟩
   · intro i hi j hj _ r hr
     obtain ⟨K,sk,eq⟩ := dec r hr
@@ -91,7 +95,7 @@ theorem jt42 : Source.jt42 := by
     by_contra bad
     exact (mem_sdiff.mp hi).2 (eq.symm ▸ (show i ∈ T from mem_filter.mpr ⟨mem_univ _,bad⟩))
   have n : 4 ≤ ((univ : Finset (Fin 5)) \ T).card := by
-    rw [card_sdiff (subset_univ _),card_univ,Fintype.card_fin]
+    rw [card_sdiff_of_subset (subset_univ _),card_univ,Fintype.card_fin]
     omega
   obtain ⟨X,sub,sz⟩ := exists_subset_card_eq n
   refine .inr ⟨X,sz,?_⟩

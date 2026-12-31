@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTransport
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTransport
+
+@[expose] public section
 
 /-! Splitting across the two deleted neighbours, and passing the
 common identities down to the smaller vertex set. -/

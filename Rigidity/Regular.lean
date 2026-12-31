@@ -1,5 +1,10 @@
-import Rigidity.Curve
-import Rigidity.Results
+module
+
+public import Rigidity.Curve
+public import Rigidity.Results
+
+@[expose] public section
+
 open Function Set Filter Topology
 open scoped Classical
 noncomputable section
@@ -26,7 +31,7 @@ lemma independent_near (hp : 1 < p) (hn : ∀ i : Slot G d, diff x i ≠ 0)
     apply continuous_matrix
     intro e f
     simp only [test,Matrix.of_apply,rate]
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro k _
     exact (continuous_const.mul ((diff_cont _).abs.rpow_const (fun _ => .inr (by linarith)))).mul
       continuous_const

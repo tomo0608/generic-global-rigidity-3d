@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorStress
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorStress
+
+@[expose] public section
 
 /-! Section 8, final step. Once all velocities and their variations lie
 in a common two-plane, an edge leaving the set of pinned vertices must
@@ -65,7 +69,7 @@ theorem contradiction (hc : Conn G V 4) (hv : v ∈ V)
   have small : X.card ≤ 2 := by
     by_contra! big
     apply na
-    apply orthogonal_four hy (show 4 ≤ (insert a X).card by rw [card_insert_of_not_mem an]; omega)
+    apply orthogonal_four hy (show 4 ≤ (insert a X).card by rw [card_insert_of_notMem an]; omega)
     intro i hi
     rcases mem_insert.mp hi with rfl|mi
     · exact m.1 _

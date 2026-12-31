@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorPin
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorPin
+
+@[expose] public section
 
 /-! Existence of a nonzero pinned flex. A changed distance row gives
 the prescribed rates at the centre. Its zero entries allow a whole

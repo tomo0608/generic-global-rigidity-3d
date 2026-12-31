@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofSpan
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofSpan
+
+@[expose] public section
 
 /-! Two degree-six neighbours of one degree-five vertex. Both
 restriction maps retain the motion on their common labels. -/
@@ -93,9 +97,9 @@ lemma inject (m : q ∈ e.K) (z : ∀ i ∈ Δ, p i ⬝ᵥ d.alpha q = 0) :
   have mr : r ∈ W G (V.erase u) p u a M := e.update_K c.jt m
   have x := d.alpha_zero (d.K_of_J mr)
   have h : d.alpha r = 0 := by
-    have n : v ∉ Δ := fun k => not_mem_erase _ _ (mem_erase.mp k).2
+    have n : v ∉ Δ := fun k => notMem_erase _ _ (mem_erase.mp k).2
     apply orthogonal_four d.k.hp
-      (show 4 ≤ (insert v Δ).card by rw [card_insert_of_not_mem n,c.size])
+      (show 4 ≤ (insert v Δ).card by rw [card_insert_of_notMem n,c.size])
     intro i hi
     rcases mem_insert.mp hi with g|g
     · rw [g]; exact x

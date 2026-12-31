@@ -1,7 +1,12 @@
-import Rigidity.FourLimit
-import Rigidity.GenericRank
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Data.Finsupp.Encodable
+module
+
+public import Rigidity.FourLimit
+public import Rigidity.GenericRank
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Data.Finsupp.Encodable
+
+@[expose] public section
+
 noncomputable section
 open Function MvPolynomial Set Filter Topology
 open scoped Classical
@@ -42,8 +47,11 @@ lemma dense_eval {P : Poly n d} (h : P ≠ 0) :
 theorem dense_algebraic (n d : ℕ) :
     Dense {x : Config n d | AlgebraicGeneric x} := by
   letI : Countable (Poly n d) := by
-    change Countable ((Index n d →₀ ℕ) →₀ ℚ)
-    infer_instance
+    let encode : Poly n d → ((Index n d →₀ ℕ) →₀ ℚ) := fun P =>
+      ⟨P.support, fun m => P.coeff m, fun _ => MvPolynomial.mem_support_iff⟩
+    apply Function.Injective.countable (f := encode)
+    intro P Q eq
+    exact MvPolynomial.ext P Q fun m => DFunLike.congr_fun eq m
   let U := fun P : {P : Poly n d // P ≠ 0} => {x | evaluate x P.val ≠ 0}
   have op : ∀ P, IsOpen (U P) := fun P => isOpen_ne_fun
     (continuous_iff_continuousAt.mpr fun x => (analytic_eval P.val x).continuousAt) continuous_const

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.PlaneBranch
+module
+
+public import Rigidity.Euclidean3.Elimination.PlaneBranch
+
+@[expose] public section
 
 /-! The constant-rate case. Differentiating a motion while varying just
 the deleted vertex recovers the three spatial coordinates of the motion.

@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Geometry.Homogeneous
-import Rigidity.Euclidean3.Geometry.Constant
+module
+
+public import Rigidity.Euclidean3.Geometry.Homogeneous
+public import Rigidity.Euclidean3.Geometry.Constant
+
+@[expose] public section
 
 /-! An arbitrary algebraically generic Euclidean configuration admits
 generic homogeneous representatives. Rational specializations of the scales
@@ -82,8 +86,11 @@ lemma dense_scale (hp : AlgebraicGeneric p) {P : Four.Poly n 4} (ne : P ≠ 0) :
 theorem generic_scale (hp : AlgebraicGeneric p) :
     ∃ a, AlgebraicGeneric (homogenize p a) ∧ ∀ i, a i ≠ 0 := by
   letI : Countable (Four.Poly n 4) := by
-    change Countable ((Four.Index n 4 →₀ ℕ) →₀ ℚ)
-    infer_instance
+    let encode : Four.Poly n 4 → ((Four.Index n 4 →₀ ℕ) →₀ ℚ) := fun P =>
+      ⟨P.support, fun m => P.coeff m, fun _ => MvPolynomial.mem_support_iff⟩
+    apply Function.Injective.countable (f := encode)
+    intro P Q eq
+    exact MvPolynomial.ext P Q fun m => DFunLike.congr_fun eq m
   let U := fun P : {P : Four.Poly n 4 // P ≠ 0} => {a | Four.evaluate (homogenize p a) P.val ≠ 0}
   have op (P) : IsOpen (U P) := isOpen_ne_fun
     ((continuous_iff_continuousAt.mpr fun x => (Four.analytic_eval P.val x).continuousAt).comp
@@ -117,7 +124,7 @@ lemma clear_scale (P : Four.Poly n 3) :
       aeval_X _ _
     rw [map_mul,x,map_mul,x,map_mul,(h y nz).2,
       show Four.evaluate (normalize4 y) (X i) = y i.1 i.2.succ / y i.1 0 from aeval_X _ _]
-    exact ⟨mul_ne_zero (h y nz).1 (nz _),by have := nz i.1; field_simp; ring⟩
+    exact ⟨mul_ne_zero (h y nz).1 (nz _),by have := nz i.1; field_simp⟩
 
 theorem normalized_generic {y : Config n 4} (hy : AlgebraicGeneric y) :
     ∃ (x : Config n 3) (a : Fin n → ℝ), AlgebraicGeneric x ∧ (∀ i, a i ≠ 0) ∧ y = homogenize x a := by

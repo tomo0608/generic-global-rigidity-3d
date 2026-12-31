@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadFrozen
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadFrozen
+
+@[expose] public section
 
 /-! In the frozen case the original marked set is affine. -/
 noncomputable section
@@ -34,7 +38,7 @@ lemma frozen_type (fr : Frozen G V S p v) : BadA (motions G V p) S p := by
     refine ⟨K + t • A,fun i hi => ?_⟩
     have x := l i (s.sub hi)
     rw [Pi.sub_apply,Pi.smul_apply,g i hi] at x
-    rw [add_mulVec,smul_mulVec_assoc,← x,sub_add_cancel]
+    rw [add_mulVec,smul_mulVec,← x,sub_add_cancel]
   by_contra na
   let W := V.erase v
   have small := s.minimal _ (card_erase_lt_of_mem s.hv)

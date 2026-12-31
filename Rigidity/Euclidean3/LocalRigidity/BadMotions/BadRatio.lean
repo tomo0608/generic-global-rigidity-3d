@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRate
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRate
+
+@[expose] public section
 
 /-! A nonaffine five-star would induce a smaller pinned counterexample.
 The map r ↦ r(b) − ρ r(a) has rank at most one on pinned motions

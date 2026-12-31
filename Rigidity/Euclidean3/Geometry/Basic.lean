@@ -1,4 +1,8 @@
-import Rigidity.Rank
+module
+
+public import Rigidity.Rank
+
+@[expose] public section
 
 /-! Euclidean three-space. All reductions keep the original vertex labels.
 Only pairs with both ends in the active set V are measured. -/
@@ -10,9 +14,9 @@ variable {n : ℕ} {G : Graph n} {V B C X Y : Finset (Fin n)} {i j k : Fin n}
 
 /-- A walk whose internal vertices belong to X. Equality is the empty walk. -/
 inductive Via (G : Graph n) (X : Finset (Fin n)) : Fin n → Fin n → Prop
-  | refl (i) : Via G X i i
-  | edge {i j} : G.Adj i j → Via G X i j
-  | join {i j k} : k ∈ X → Via G X i k → Via G X k j → Via G X i j
+  | refl (i : Fin n) : Via G X i i
+  | edge {i j : Fin n} : G.Adj i j → Via G X i j
+  | join {i j k : Fin n} : k ∈ X → Via G X i k → Via G X k j → Via G X i j
 
 lemma Via.symm (h : Via G X i j) : Via G X j i := by
   induction h with
@@ -29,15 +33,15 @@ lemma Via.mono (h : Via G X i j) (sub : X ⊆ Y) : Via G Y i j := by
 /-- Fill paths through X, leaving the endpoint restriction to the active set. -/
 def fill (G : Graph n) (X : Finset (Fin n)) : Graph n where
   Adj i j := i ≠ j ∧ Via G X i j
-  symm _ _ h := ⟨h.1.symm, h.2.symm⟩
-  loopless _ h := h.1 rfl
+  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
 
 def torso (G : Graph n) (V B : Finset (Fin n)) : Graph n := fill G (V \ B)
 
 def restrict (G : Graph n) (V : Finset (Fin n)) : Graph n where
   Adj i j := i ∈ V ∧ j ∈ V ∧ G.Adj i j
-  symm _ _ h := ⟨h.2.1, h.1, h.2.2.symm⟩
-  loopless _ h := h.2.2.ne rfl
+  symm := ⟨fun _ _ h => ⟨h.2.1, h.1, h.2.2.symm⟩⟩
+  loopless := ⟨fun _ h => h.2.2.ne rfl⟩
 
 def Conn (G : Graph n) (V : Finset (Fin n)) (d : ℕ) : Prop :=
   d < V.card ∧ ∀ S ⊆ V, (#S < d) →

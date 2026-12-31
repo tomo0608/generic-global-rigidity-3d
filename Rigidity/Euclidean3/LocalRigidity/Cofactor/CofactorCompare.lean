@@ -1,6 +1,11 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorFinal
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorDebt
-import Rigidity.Euclidean3.Covers.NoBlocks
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorFinal
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorDebt
+public import Rigidity.Euclidean3.Covers.NoBlocks
+
+@[expose] public section
+
 noncomputable section
 open Finset
 open scoped Classical
@@ -49,7 +54,7 @@ lemma compare_spokes (ind : euclideanRank V (edges G V) = (edges G V).card) (hv 
       (fun x => (mem_erase.mp j).1 (mem_singleton.mp x.2))
   have c : S.card = T.card := by
     have d : Disjoint ({v} : Finset _) T :=
-      disjoint_singleton_left.mpr (fun h => (not_mem_erase v V) (tw h))
+      disjoint_singleton_left.mpr (fun h => (notMem_erase v V) (tw h))
     simp [S,cross_card d]
   have sub : edges G W ∪ S ⊆ edges G V :=
     union_subset (filter_subset_filter _ (pairs_mono ws)) se

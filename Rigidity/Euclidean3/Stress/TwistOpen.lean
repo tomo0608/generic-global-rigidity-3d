@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.TwistDerivative
+module
+
+public import Rigidity.Euclidean3.Stress.TwistDerivative
+
+@[expose] public section
 
 /-! Regularity of the explicit bipartite pair. The first seven scalar
 equations kill the diagonal entries, the translation and the constant.
@@ -47,7 +51,7 @@ lemma regular (u : Input) (hu : fderiv ℝ F base u = 0) : u = 0 := by
   exact Prod.ext (Prod.ext hx hy) (Prod.ext ha (Prod.ext hv hh))
 
 lemma open_at_base : map F (𝓝 base) = 𝓝 (F base) := by
-  apply (smooth.hasStrictFDerivAt le_rfl).map_nhds_eq_of_surj
+  apply (smooth.hasStrictFDerivAt one_ne_zero).map_nhds_eq_of_surj
   apply LinearMap.range_eq_top.mpr
   have dim : Module.finrank ℝ Input = Module.finrank ℝ Output := by
     simp [Input,Output,Pair,Part,Config,Point,Module.finrank_prod]

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicBasic
+module
+
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicBasic
+
+@[expose] public section
 
 /-! Interpolation on a four-set of neighbours. Redundancy of one more
 spoke gives the two dependent extension forms of Jackson–Tanigawa. -/
@@ -33,9 +37,9 @@ lemma degree_four (red : Redundant G V) (hv : v ∈ V) (hp : AlgebraicGeneric p)
   obtain ⟨L,fit⟩ := interpolation hp four
   obtain ⟨w,hw⟩ := card_pos.mp (show 0 < (nbr G V v).card by omega)
   let T := (nbr G V v).erase w
-  have no : v ∉ T := fun h => not_mem_erase _ _ (nbr_subset (mem_erase.mp h).2)
+  have no : v ∉ T := fun h => notMem_erase _ _ (nbr_subset (mem_erase.mp h).2)
   have sz : (insert v T).card = 4 := by
-    rw [card_insert_of_not_mem no,show T = _ from rfl,card_erase_of_mem hw,four]
+    rw [card_insert_of_notMem no,show T = _ from rfl,card_erase_of_mem hw,four]
   refine ⟨L q,skew_of_quadratic ?_,fit q⟩
   apply vary_eq hp v (quad_cont _) continuous_const
   intro y hy
@@ -70,6 +74,7 @@ lemma dependent (red : Redundant G V) (hv : v ∈ V) (hp : AlgebraicGeneric p)
       quadratic (L r) y * (y ⬝ᵥ residual p w L q) := by
   refine vary_eq hp v ((quad_cont _).mul (dot_cont _)) ((quad_cont _).mul (dot_cont _)) ?_ y
   intro a ha
+  simp only [Pi.mul_apply]
   by_cases z : quadratic (L q) a = 0
   · have u : a ⬝ᵥ residual p w L q = 0 := five_test red hv hw ha m (fit q) z
     rw [z,u,mul_zero,zero_mul]

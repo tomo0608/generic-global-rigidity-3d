@@ -1,4 +1,9 @@
-import Rigidity.Regular
+module
+
+public import Rigidity.Regular
+
+@[expose] public section
+
 open Function Set Filter Topology
 open scoped Classical
 noncomputable section

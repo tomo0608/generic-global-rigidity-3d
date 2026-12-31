@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.Stress
+module
+
+public import Rigidity.Euclidean3.Stress.Stress
+
+@[expose] public section
 
 /-! Shared kernels in the graph-level version of GHT §4. The four affine
 coordinates are supplemented by one free coordinate per inactive label. -/
@@ -88,7 +92,7 @@ theorem Stress.kernel_eq (s : Stress G V p M) (hp : AlgebraicGeneric p) (size : 
     exact LinearMap.mem_ker.mpr ((affine_range.mp hx).shared M s)
   rw [LinearMap.finrank_range_of_inj (affine_inj hp size)]
   have h := M.mulVecLin.finrank_range_add_finrank_ker
-  rw [← Matrix.rank,r,Module.finrank_pi,Fintype.card_fin] at h
+  rw [Matrix.finrank_range_mulVecLin,r,Module.finrank_pi,Fintype.card_fin] at h
   have le := card_le_univ V
   rw [Fintype.card_fin] at le
   simp only [AffParams,Point,Module.finrank_prod,Module.finrank_pi,Module.finrank_self,

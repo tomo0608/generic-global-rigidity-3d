@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Radial
+module
+
+public import Rigidity.Euclidean3.Geometry.Radial
+
+@[expose] public section
 
 /-! Two spaces of rates for a one-degree-of-freedom deletion. -/
 noncomputable section

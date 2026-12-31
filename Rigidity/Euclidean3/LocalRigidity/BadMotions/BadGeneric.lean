@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRemainder
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRemainder
+
+@[expose] public section
 
 /-! The moving-pair condition excludes a linear factor of the quadric
 on Y. It also forces the two tests to have independent evaluations on
@@ -36,7 +40,7 @@ lemma no_product (m : Motion (restrict G V) p q) (nt : ¬ TrivialOn S p q)
     simp only [quadratic,mulVec_add,add_dotProduct,dotProduct_add] at h a b
     linarith
   let P := fun i => p i ⬝ᵥ A = 0
-  have count := filter_card_add_filter_neg_card_eq_card (s := Y₁) P
+  have count := card_filter_add_card_filter_not (s := Y₁) P
   rw [d.s.four] at count
   by_cases h : 1 < ((Y₁).filter P).card
   · obtain ⟨i,hi,j,hj,ne⟩ := one_lt_card.mp h

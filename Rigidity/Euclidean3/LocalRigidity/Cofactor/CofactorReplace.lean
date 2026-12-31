@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorSpokes
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorSpokes
+
+@[expose] public section
 
 /-! Replacement of a vertex with at most five neighbours by up
 to two old edges, keeping the two dimension inequalities. -/

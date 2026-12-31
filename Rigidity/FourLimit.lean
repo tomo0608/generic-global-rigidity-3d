@@ -1,5 +1,9 @@
-import Rigidity.FourInteger
-import Rigidity.Local
+module
+
+public import Rigidity.FourInteger
+public import Rigidity.Local
+
+@[expose] public section
 
 noncomputable section
 open Function Matrix Finset MvPolynomial Filter Topology
@@ -17,7 +21,7 @@ theorem power_sum_ne {ι : Type} [Fintype ι] (a b : ι → ℝ)
   have hj' : a j ≠ 0 := (mem_filter.mp hj).2
   have lim : Tendsto (fun m : ℕ => ∑ k, a k * (b k / b j)^m) atTop
       (𝓝 (∑ k, if k = j then a j else (0:ℝ))) := by
-    apply tendsto_finset_sum
+    apply tendsto_finsetSum
     intro k _
     by_cases eq : k = j
     · subst k

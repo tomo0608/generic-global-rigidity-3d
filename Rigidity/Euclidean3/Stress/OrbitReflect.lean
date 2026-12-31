@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.OrbitBasic
+module
+
+public import Rigidity.Euclidean3.Stress.OrbitBasic
+
+@[expose] public section
 
 /-! Householder transformations put any prescribed three rows in lower
 triangular form, including configurations with a zero pivot. -/

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.NoBlocks
+module
+
+public import Rigidity.Euclidean3.Covers.NoBlocks
+
+@[expose] public section
 
 /-! Theorem 13. The graph before the fill has exactly the twenty
 cross pairs off the star and exactly five edges on the star. -/

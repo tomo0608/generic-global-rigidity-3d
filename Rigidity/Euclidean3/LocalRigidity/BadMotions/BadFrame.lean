@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSixMove
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSixMove
+
+@[expose] public section
 
 /-! Two independent linear tests. Subtraction of the corresponding
 products of linear forms makes the polar vanish at the deleted label
@@ -108,7 +112,7 @@ lemma coef_lin (m : q ∈ W₁) :
     f.coef Z q = (p v ⬝ᵥ d.alpha q) • f.coef Z f.y + (p v ⬝ᵥ d.beta w q) • f.coef Z f.z := by
   have h := f.gradient g (f.split m)
   simp only [polar,map_sub,map_smul,transpose_sub,transpose_smul,sub_mulVec,add_mulVec,
-    smul_mulVec_assoc,smul_sub,smul_comm (quadratic (Z f.y) (p v)) (p v ⬝ᵥ d.alpha q),
+    smul_mulVec,smul_sub,smul_comm (quadratic (Z f.y) (p v)) (p v ⬝ᵥ d.alpha q),
     smul_comm (quadratic (Z f.y) (p v)) (p v ⬝ᵥ d.beta w q),
     smul_comm (quadratic (Z f.z) (p v)) (p v ⬝ᵥ d.alpha q),
     smul_comm (quadratic (Z f.z) (p v)) (p v ⬝ᵥ d.beta w q)] at h

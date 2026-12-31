@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.CrossRank
+module
+
+public import Rigidity.Euclidean3.Covers.CrossRank
+
+@[expose] public section
 
 /-! On a modular pair of edge sets, rates with the same boundary data
 can be pasted. For a sharp clique cover this gives a direct test for

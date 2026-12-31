@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicShrink
+module
+
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicShrink
+
+@[expose] public section
 
 /-! Cyclic flats of Euclidean three-dimensional rigidity are unions of
 five-cliques. We induct directly on the flat via circuits, using the
@@ -39,7 +43,7 @@ theorem edge (jt : Source.jt44) (fs : F ⊆ pairs V)
     have xs : X ⊆ V := insert_subset hv (filter_subset _ _)
     have size : 5 ≤ X.card := by
       have no : v ∉ N := fun h => (mem_filter.mp h).2.ne rfl
-      rw [show X = _ from rfl,card_insert_of_not_mem no]
+      rw [show X = _ from rfl,card_insert_of_notMem no]
       exact Nat.succ_le_succ big
     have xp := completed jt fs flat inc red hv big small
     by_cases hit : e ∈ pairs X

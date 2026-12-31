@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.SplitOrder
+module
+
+public import Rigidity.Euclidean3.Geometry.SplitOrder
+
+@[expose] public section
 
 /-! Counting ranks at split vertices in both directions of an order. -/
 noncomputable section
@@ -79,7 +83,7 @@ lemma Order.count (o : Order R T A S B) (h : RankFn r)
       rw [insert_sdiff_of_mem _ b]
       omega
     rw [if_neg b] at v
-    rw [insert_sdiff_of_not_mem _ b,card_insert_of_not_mem
+    rw [insert_sdiff_of_notMem _ b,card_insert_of_notMem
       (show x ∉ S \ T from fun z => no (mem_sdiff.mp z).1)]
     push_cast
     omega

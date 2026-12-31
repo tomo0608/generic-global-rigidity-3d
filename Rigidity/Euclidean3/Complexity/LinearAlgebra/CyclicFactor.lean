@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicMoving
+module
+
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicMoving
+
+@[expose] public section
 
 /-! The common linear factor of the neighbour quadratics, following
 JT Lemma 4.2. Nontrivial extendible motions provide the independent
@@ -105,11 +109,11 @@ lemma decomposition (jt : Source.jt44) :
   refine ⟨t,?_,dec⟩
   obtain ⟨K,sk,f⟩ := dec _ m
   let T := (nbr G V v).filter fun i => t i ≠ 0
-  have no : v ∉ T := fun h => not_mem_erase _ _ (nbr_subset (mem_filter.mp h).1)
+  have no : v ∉ T := fun h => notMem_erase _ _ (nbr_subset (mem_filter.mp h).1)
   by_contra! large
   change 2 < T.card at large
   apply nz
-  apply orthogonal_four s.hp (show 4 ≤ (insert v T).card by rw [card_insert_of_not_mem no]; omega)
+  apply orthogonal_four s.hp (show 4 ≤ (insert v T).card by rw [card_insert_of_notMem no]; omega)
   intro i hi
   rcases mem_insert.mp hi with rfl | u
   · apply five_test s.red s.hv hw (by rw [Function.update_eq_self]; exact s.hp) m (fit q)

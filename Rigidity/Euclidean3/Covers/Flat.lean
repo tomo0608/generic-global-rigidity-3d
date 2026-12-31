@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Covers.FlatRestore
-import Rigidity.Euclidean3.Covers.CoverLift
+module
+
+public import Rigidity.Euclidean3.Covers.FlatRestore
+public import Rigidity.Euclidean3.Covers.CoverLift
+
+@[expose] public section
 
 /-! A Euclidean proof of the flat formula, following the induction of
 Clinch–Jackson–Tanigawa, Theorem 6.3 (arXiv:1911.00207). The simplicial

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.Lift
+module
+
+public import Rigidity.Euclidean3.Elimination.Lift
+
+@[expose] public section
 
 /-! The four homogeneous motion coordinates, including the vertex
 equation, and the existence of a nontrivial five-point restriction. -/
@@ -89,7 +93,7 @@ lemma active_pair (s : OneStep G V v) (hp : AlgebraicGeneric p)
   have out : v ∉ W := fun h => (mem_erase.mp (nbr_subset h)).1 rfl
   have eq : (insert v W).erase v = W := erase_insert out
   obtain ⟨z,h⟩ := extend_fixed (u := u) hp (mem_insert_self v W)
-    (by rw [card_insert_of_not_mem out]; omega) (by rw [eq]; exact fixed)
+    (by rw [card_insert_of_notMem out]; omega) (by rw [eq]; exact fixed)
   rw [eq] at h
   apply not_constant_radial hp (by omega : 4 ≤ W.card) v
   refine ⟨z,funext fun i => ?_⟩

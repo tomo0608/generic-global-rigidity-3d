@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorAxioms
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorAxioms
+
+@[expose] public section
 
 /-! At a generic planar placement any three distinct spokes at a vertex
 give a basis of the cofactor row space there. -/

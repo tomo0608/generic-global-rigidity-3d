@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Covers.Flat
-import Rigidity.Euclidean3.FivePoints.FiveProofResidual
+module
+
+public import Rigidity.Euclidean3.Covers.Flat
+public import Rigidity.Euclidean3.FivePoints.FiveProofResidual
+
+@[expose] public section
 
 /-! Redundant spokes of a circuit and generic variation of their centre.
 The old framework is fixed throughout the variation. -/
@@ -14,8 +18,11 @@ variable {n : ℕ} {G : Graph n} {V S : Finset (Fin n)} {p q : Config n 4}
 lemma dense_update (hp : AlgebraicGeneric p) (v : Fin n) :
     Dense {y : Point 4 | AlgebraicGeneric (Function.update p v y)} := by
   letI : Countable (Four.Poly n 4) := by
-    change Countable ((Four.Index n 4 →₀ ℕ) →₀ ℚ)
-    infer_instance
+    let encode : Four.Poly n 4 → ((Four.Index n 4 →₀ ℕ) →₀ ℚ) := fun P =>
+      ⟨P.support, fun m => P.coeff m, fun _ => MvPolynomial.mem_support_iff⟩
+    apply Function.Injective.countable (f := encode)
+    intro P Q eq
+    exact MvPolynomial.ext P Q fun m => DFunLike.congr_fun eq m
   let idx := {P : Four.Poly n 4 // P ≠ 0}
   let g (P : idx) (y : Point 4) := Four.evaluate (Function.update p v y) P.val
   have an (P : idx) (x : Point 4) : AnalyticAt ℝ (g P) x := by

@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Covers.FlatCyclic
-import Rigidity.Euclidean3.Covers.SpecialReverse
+module
+
+public import Rigidity.Euclidean3.Covers.FlatCyclic
+public import Rigidity.Euclidean3.Covers.SpecialReverse
+
+@[expose] public section
 
 /-! Intermediate certificate for the induction on a flat. Its blocks
 are cliques, contain all large cliques, and attain the rank upper bound.
@@ -58,7 +62,9 @@ lemma Certificate.maximal (c : Certificate V F L) (X) :
     have xz := Subset.trans xy yz
     have eq : X = Z := by
       by_contra ne
-      have le := c.shell.overlap.forall (fun A B h => by rwa [inter_comm]) hx hz ne
+      letI : Std.Symm (fun A B : Finset (Fin n) => (A ∩ B).card ≤ 3) :=
+        ⟨fun A B h => by rwa [inter_comm]⟩
+      have le := c.shell.overlap.forall hx hz ne
       rw [inter_eq_left.mpr xz] at le
       omega
     exact Subset.antisymm (by rwa [eq]) xy

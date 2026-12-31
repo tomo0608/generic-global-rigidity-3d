@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.FlatShell
+module
+
+public import Rigidity.Euclidean3.Covers.FlatShell
+
+@[expose] public section
 
 /-! Restore a simplicial vertex to a shell. If it has at least five
 neighbours, they already form a maximal block. For four neighbours append
@@ -46,7 +50,7 @@ lemma restore (hv : v ∈ V) (ri : Rich G V)
   have us : U ⊆ V := erase_subset _ _
   have nv : v ∉ N := fun h => (mem_erase.mp (ns h)).1 rfl
   have xs : X ⊆ V := insert_subset hv (Subset.trans ns us)
-  have xn : X.card = N.card + 1 := card_insert_of_not_mem nv
+  have xn : X.card = N.card + 1 := card_insert_of_notMem nv
   have xp : pairs X ⊆ F := clique_pairs xs (star_clique cl)
   have np : pairs N ⊆ E := clique_pairs ns cl
   have es : E ⊆ pairs U := filter_subset _ _

@@ -1,7 +1,11 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofSixFinish
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.Bad
-import Rigidity.Euclidean3.FivePoints.FiveProofTangent
-import Rigidity.Euclidean3.FivePoints.FiveProofIndependent
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofSixFinish
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.Bad
+public import Rigidity.Euclidean3.FivePoints.FiveProofTangent
+public import Rigidity.Euclidean3.FivePoints.FiveProofIndependent
+
+@[expose] public section
 
 /-! Theorem 4, forward direction. All three local configurations
 forced by the degree count contradict the minimality and motion tests. -/

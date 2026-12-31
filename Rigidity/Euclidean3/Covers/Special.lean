@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Elimination.StarBound
-import Rigidity.Euclidean3.LocalRigidity.Maximality
+module
+
+public import Rigidity.Euclidean3.Elimination.StarBound
+public import Rigidity.Euclidean3.LocalRigidity.Maximality
+
+@[expose] public section
 
 /-! Theorem 11. Only the existence of a sharp flat decomposition
 is used to produce the cover. The reverse implication is unconditional. -/

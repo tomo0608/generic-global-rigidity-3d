@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofSpace
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofSpace
+
+@[expose] public section
 
 /-! Moving the five star centres independently provides five transverse
 directions in addition to the original nontrivial motion. -/
@@ -40,8 +44,8 @@ def sectionSpace (G : Graph n) (V S U : Finset (Fin n)) (p : Config n 4)
   smul_mem' := by
     rintro t q ⟨h,f,g⟩
     refine ⟨Submodule.smul_mem _ t h,fun i hi => ?_,fun i hi => ?_⟩
-    · rw [Pi.smul_apply,f i hi,map_smul,smul_mulVec_assoc]
-    rw [map_smul,quadratic,smul_mulVec_assoc,dotProduct_smul,show p i ⬝ᵥ L i q *ᵥ p i = 0 from g i hi,smul_zero]
+    · rw [Pi.smul_apply,f i hi,map_smul,smul_mulVec]
+    rw [map_smul,quadratic,smul_mulVec,dotProduct_smul,show p i ⬝ᵥ L i q *ᵥ p i = 0 from g i hi,smul_zero]
 
 variable (c : Cluster G V S U p w L)
 include c
@@ -106,7 +110,7 @@ lemma lower (jt : Source.jt44) :
           (mem_erase.mpr ⟨fun e => no (e ▸ hj),sub (mem_insert_of_mem hj)⟩)⟩
         exact nz ((inc mr).2.2 i (mem_insert_self i T))
       have k := Submodule.finrank_lt_finrank_of_lt lt
-      rw [card_insert_of_not_mem no]
+      rw [card_insert_of_notMem no]
       omega
   obtain ⟨i,hi⟩ := c.nonempty
   have s := c.stars i hi

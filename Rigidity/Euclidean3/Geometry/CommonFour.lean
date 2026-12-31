@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Elimination.FiveBranch
-import Rigidity.Euclidean3.Geometry.Scale
+module
+
+public import Rigidity.Euclidean3.Elimination.FiveBranch
+public import Rigidity.Euclidean3.Geometry.Scale
+
+@[expose] public section
 
 /-! Theorem 4. The converse follows from interpolation at the four
 common neighbours. The extra conclusions use the exclusion of type A. -/

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadDrops
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadDrops
+
+@[expose] public section
 
 /-! The proportionality lemma for a neighbour of degree six. -/
 noncomputable section

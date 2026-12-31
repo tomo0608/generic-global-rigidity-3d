@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.DifferencePlane
+module
+
+public import Rigidity.Euclidean3.Geometry.DifferencePlane
+
+@[expose] public section
 
 /-! The support of a nonzero hollow symmetric matrix of rank at most
 two is complete bipartite apart from zero rows. -/

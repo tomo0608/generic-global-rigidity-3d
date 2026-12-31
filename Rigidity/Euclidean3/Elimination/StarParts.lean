@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.SmallStar
+module
+
+public import Rigidity.Euclidean3.Geometry.SmallStar
+
+@[expose] public section
 
 /-! Assemble the atomic parts of the incident edge sets. -/
 noncomputable section

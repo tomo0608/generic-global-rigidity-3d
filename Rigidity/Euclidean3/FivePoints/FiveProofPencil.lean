@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofBundle
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofBundle
+
+@[expose] public section
 
 /-! Linear tests for extension at the middle vertex. The two coordinates
 of the target record agreement of the star values and the two remaining
@@ -25,7 +29,7 @@ def pencil (G : Graph n) (V U : Finset (Fin n)) (p : Config n 4) (w : Fin n)
   map_smul' := by
     intro t q
     apply Prod.ext <;> funext j <;>
-      simp only [Pi.smul_apply,Prod.smul_fst,Prod.smul_snd,map_smul,smul_mulVec_assoc,
+      simp only [Pi.smul_apply,Prod.smul_fst,Prod.smul_snd,map_smul,smul_mulVec,
         dotProduct_smul,smul_add,smul_sub,RingHom.id_apply]
 
 def kernelSpace (G : Graph n) (V S U : Finset (Fin n)) (p : Config n 4)

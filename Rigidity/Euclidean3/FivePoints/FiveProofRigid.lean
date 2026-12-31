@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofOutside
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofOutside
+
+@[expose] public section
 
 /-! In a minimal counterexample the value on one moving pair determines
 the motion on all active labels modulo skew transformations. -/
@@ -79,7 +83,7 @@ lemma Minimal.spread (hp : AlgebraicGeneric p) (c : Minimal G V S p)
   intro i hi
   have e := f _ (bs hi)
   rw [Pi.sub_apply,Pi.smul_apply,g _ hi] at e
-  rw [add_mulVec,smul_mulVec_assoc,← e,sub_add_cancel]
+  rw [add_mulVec,smul_mulVec,← e,sub_add_cancel]
 
 lemma Minimal.neighbour_nontrivial (hp : AlgebraicGeneric p) (c : Minimal G V S p)
     (hv : v ∈ V) (out : v ∉ S) (m : Motion (restrict G V) p q) (nt : ¬ TrivialOn S p q)

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadPinned
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadPinned
+
+@[expose] public section
 
 /-! A low-degree pinned vertex would admit a replacement triangle in
 its deletion. This finishes the degree bound of JT Lemma 5.9. -/

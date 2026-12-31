@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.RegularFiber
+module
+
+public import Rigidity.Euclidean3.Stress.RegularFiber
+
+@[expose] public section
 
 /-! Properness for the selected measurement coordinates. The slot
 indexed by none fixes the sum of the squared edge lengths. Bounds on

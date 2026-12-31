@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSixRank
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSixRank
+
+@[expose] public section
 
 /-! Injectivity of the quadric on the two-dimensional quotient. -/
 noncomputable section

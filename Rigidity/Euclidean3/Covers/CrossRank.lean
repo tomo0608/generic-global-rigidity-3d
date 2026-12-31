@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.Special
+module
+
+public import Rigidity.Euclidean3.Covers.Special
+
+@[expose] public section
 
 /-! Pinning one within-part pair of K₄,₅ makes the nine vertices
 infinitesimally rigid. The twenty cross edges are independent. -/

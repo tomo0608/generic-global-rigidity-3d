@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.StarParts
+module
+
+public import Rigidity.Euclidean3.Elimination.StarParts
+
+@[expose] public section
 
 /-! Theorem 17. The dual rank of a star is its size less three and less
 the number of freedoms left on deleting the vertex. -/

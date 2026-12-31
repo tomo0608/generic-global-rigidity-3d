@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.EdgeForm
+module
+
+public import Rigidity.Euclidean3.Geometry.EdgeForm
+
+@[expose] public section
 
 /-! The edge measurements of the entire stress kernel lie in the
 restricted tangent image. This is the linearity assertion needed by

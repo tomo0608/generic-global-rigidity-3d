@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.Terminals
+module
+
+public import Rigidity.Euclidean3.Elimination.Terminals
+
+@[expose] public section
 
 /-! Splitting vertices in a 4-connected graph. Duplicate copies pay for
 the extra extrema needed by an order of the split graph. -/
@@ -29,7 +33,7 @@ lemma copies_bound (im : U.image f = V) :
       (show copies U f ⊆ U from filter_subset _ _))
     omega
   have z : (copies U f).filter (fun j => f j = f x) = ∅ := by
-    apply eq_empty_of_forall_not_mem
+    apply eq_empty_of_forall_notMem
     intro j e
     obtain ⟨a,bj⟩ := mem_filter.mp e
     exact b (bj ▸ (mem_filter.mp a).2)

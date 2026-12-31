@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRedirectTest
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRedirectTest
+
+@[expose] public section
 
 /-! A moving marked pair stays moving after the rerouting. Adding the
 pair kills the remaining motion. -/
@@ -67,7 +71,7 @@ lemma redirected_pair (af : BadA (motions G V p) S p)
     have eq : K - t • M = P := by
       apply fits_eq s.hp sz (q := r - t • q) _ (fun a ha => u _ (s.oldS ha))
       intro a ha
-      rw [Pi.sub_apply,Pi.smul_apply,g _ ha,f _ ha,sub_mulVec,smul_mulVec_assoc]
+      rw [Pi.sub_apply,Pi.smul_apply,g _ ha,f _ ha,sub_mulVec,smul_mulVec]
     have y : quadratic P (p v) = 0 := skew_diag sk _
     rwa [← eq,quad_sub,zero,mul_zero,sub_zero] at y
   have diff {r dr : Config n 4} {R : Rule} (dp : ∀ a, a ≠ v → R.vec (p a) 0)

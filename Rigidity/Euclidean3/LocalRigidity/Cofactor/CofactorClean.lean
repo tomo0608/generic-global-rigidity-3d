@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorReduce
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorSaturate
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorReduce
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorSaturate
+
+@[expose] public section
 
 /-! A minimal graph with a marked obstruction admits an exterior
 vertex of degree at most five. Reducing that star contradicts minimality. -/

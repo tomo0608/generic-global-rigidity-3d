@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorTransfer
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorTransfer
+
+@[expose] public section
 
 /-! The stationary Euclidean variation at every generic homogeneous
 tuple. Pinning a triangle gives the uniqueness needed to transport the
@@ -22,7 +26,7 @@ lemma multiple_point (s : OneStep G V v) (hp : AlgebraicGeneric p)
   have vn : v ∉ A := fun h => (mem_erase.mp (f.sub (f.subset h))).1 rfl
   obtain ⟨c,e⟩ := one_motion s hp (q := p) (fun _ _ _ => rfl) (f.subset.trans f.sub)
     (fun _ => z_span hp (s.1.2.1.degree s.1.1))
-    (fun _ => z_span hp (by rw [card_insert_of_not_mem vn]; exact Nat.succ_le_succ f.large))
+    (fun _ => z_span hp (by rw [card_insert_of_notMem vn]; exact Nat.succ_le_succ f.large))
     f.motion f.fixed (f.sub f.left) (fun z => f.ba (by rw [z,dotProduct_zero])) _ m pin
   exact ⟨c,fun z => nz (by rw [e _ (f.sub f.left),z,zero_smul]),e⟩
 

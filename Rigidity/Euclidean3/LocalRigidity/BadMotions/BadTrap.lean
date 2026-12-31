@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSixMove
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSixMove
+
+@[expose] public section
 
 /-! Closing argument of JT Lemma 7.9. A proportional family of three
 edge rates produces a smaller pinned counterexample. We use linear
@@ -68,7 +72,7 @@ variable (s : Trap H W D p a b ρ)
 include s
 
 lemma large : 4 ≤ W.card :=
-  le_trans (by rw [card_insert_of_not_mem s.ad,s.dc] : 4 ≤ (insert a D).card)
+  le_trans (by rw [card_insert_of_notMem s.ad,s.dc] : 4 ≤ (insert a D).card)
     (card_le_card (insert_subset s.ha s.ds))
 
 lemma witness (l : Config n 4 →ₗ[ℝ] ℝ) :

@@ -1,4 +1,9 @@
-import Rigidity.Euclidean3.Geometry.Projection
+module
+
+public import Rigidity.Euclidean3.Geometry.Projection
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix Filter Topology
 open scoped Classical
@@ -25,7 +30,7 @@ lemma rates {R : FiveProof.Rule} {u : Config n 3} (r : ∀ i k, R.relate (q i k)
     have h := rule_dot a a
     rw [dotProduct_comm (u (src i) - u (dst i)),← two_mul] at h
     rw [eval_row]
-    simpa [vel,measurements,measure_sq,dotProduct,pow_two] using h
+    simpa [vel,measurements,measure_sq,dotProduct,pow_two] using! h
   obtain ⟨_|i,h⟩ := e
   · have t := rule_sum rate
     rw [← mul_sum] at t

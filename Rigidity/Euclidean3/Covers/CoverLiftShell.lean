@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Geometry.PairSets
-import Rigidity.Euclidean3.Elimination.Sequence
+module
+
+public import Rigidity.Euclidean3.Geometry.PairSets
+public import Rigidity.Euclidean3.Elimination.Sequence
+
+@[expose] public section
 
 /-! Shell operations for lifting the obstruction in Theorem 19.
 Inserting a previously unused vertex in one block preserves every old
@@ -124,7 +128,7 @@ lemma grow_cost (sh : Shell (V.erase v) 3 (A ++ X :: B)) :
     by_cases b : e ∈ pairs (insert v X) <;> simp [multiplicity,a,b]
     omega
   simp only [value,List.map_append,List.map_cons,List.sum_append,List.sum_cons,capacity,
-    card_insert_of_not_mem out] at *
+    card_insert_of_notMem out] at *
   omega
 
 end Rigidity.E3.CoverLift

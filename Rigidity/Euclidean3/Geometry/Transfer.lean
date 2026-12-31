@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Geometry.Derivations
-import Rigidity.Euclidean3.Stress.Hendrickson
+module
+
+public import Rigidity.Euclidean3.Geometry.Derivations
+public import Rigidity.Euclidean3.Stress.Hendrickson
+
+@[expose] public section
 
 /-! Generic squared-length fibers have a common space of equilibrium
 stresses. A derivation on a field containing both realizations first gives
@@ -46,7 +50,6 @@ lemma rational_lift (hp : AlgebraicGeneric p) (he : Equivalent G 2 p q)
     rw [measure_sq,measure_sq,← p',← q'] at h
     exact h
   have rel := congrArg (fun r => (D.deriv r).val) eq
-  dsimp only at rel
   rw [differentiate_sq,differentiate_sq,p',q',w'] at rel
   rw [eval_row,eval_row]
   exact (mul_left_cancel₀ (by norm_num : (2 : ℝ) ≠ 0) rel).symm

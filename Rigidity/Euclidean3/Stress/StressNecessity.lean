@@ -1,5 +1,10 @@
-import Rigidity.Euclidean3.Stress.FiberGram
-import Rigidity.Euclidean3.LocalRigidity.RankTransfer
+module
+
+public import Rigidity.Euclidean3.Stress.FiberGram
+public import Rigidity.Euclidean3.LocalRigidity.RankTransfer
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix Filter Topology
 open scoped Classical

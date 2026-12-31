@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadOutside
-import Rigidity.Euclidean3.FivePoints.FiveProofTangent
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadOutside
+public import Rigidity.Euclidean3.FivePoints.FiveProofTangent
+
+@[expose] public section
 
 /-! JT Lemma 5.9 for the affine type. At degree at most three,
 every deleted motion extends. At degree four a moving pair suffices
@@ -60,7 +64,7 @@ lemma Minimal.ext_test (hp : AlgebraicGeneric p) (c : Minimal G V S p) (aff : Af
   let s := Function.update dq v 0
   have ms : Motion (restrict G (V.erase v)) p s := derivative_delete (restrict_motion m v) dp d
   have fs : Fits (S.erase v) p s dA := derivative_fits
-    (fun k hk => f k (mem_erase.mp hk).2) (not_mem_erase v S) dp d da
+    (fun k hk => f k (mem_erase.mp hk).2) (notMem_erase v S) dp d da
   have nz : quadratic dA (p v) ≠ 0 := by
     intro z
     have t := diff_quad da dv zm
@@ -72,7 +76,7 @@ lemma Minimal.ext_test (hp : AlgebraicGeneric p) (c : Minimal G V S p) (aff : Af
   let t := quadratic (L r) (p v) / quadratic (L s) (p v)
   have ff : Fits (S.erase v) p (r - t • s) (M - t • dA) := by
     intro k hk
-    rw [Pi.sub_apply,Pi.smul_apply,g k hk,fs k hk,sub_mulVec,smul_mulVec_assoc]
+    rw [Pi.sub_apply,Pi.smul_apply,g k hk,fs k hk,sub_mulVec,smul_mulVec]
   have test : quadratic (L (r - t • s)) (p v) = 0 := by
     rw [map_sub,map_smul,quad_sub,div_mul_cancel₀ _ nz',sub_self]
   have z' := c.diag hp aff hv (extend (motion_sub ms mr t) bs (l _) test) ff
@@ -97,7 +101,7 @@ lemma Minimal.affine_degree (hp : AlgebraicGeneric p) (c : Minimal G V S p)
   have first {r K} (mr : Motion (restrict G (V.erase v)) p r) (g : Fits (S.erase v) p r K) :
       polar K (p v) = 0 := by
     obtain ⟨R,dr,dK,dv,dp,d,dk⟩ := ruleAt hp v (polar K (p v)) r K
-    have z := diag (derivative_delete mr dp d) (derivative_fits g (not_mem_erase _ _) dp d dk)
+    have z := diag (derivative_delete mr dp d) (derivative_fits g (notMem_erase _ _) dp d dk)
     have t := diff_quad dk dv (diag mr g)
     rw [z,zero_add] at t
     exact Four.dot_self_zero t
@@ -110,7 +114,7 @@ lemma Minimal.affine_degree (hp : AlgebraicGeneric p) (c : Minimal G V S p)
   apply skew_of_quadratic
   intro a
   obtain ⟨R,dq,dM,dv,dp,d,dm⟩ := ruleAt hp v a q M
-  have t := first (derivative_delete mr dp d) (derivative_fits g (not_mem_erase _ _) dp d dm)
+  have t := first (derivative_delete mr dp d) (derivative_fits g (notMem_erase _ _) dp d dm)
   have dQ : R.mat (M + Mᵀ) (dM + dMᵀ) := fun i j => R.add (dm i j) (dm j i)
   have hq := Rule.vecEq (Rule.mv dQ dv) (show R.vec 0 0 from fun _ => R.zero) z
   change polar M a + polar dM (p v) = 0 at hq
@@ -143,7 +147,7 @@ lemma tangent (hp : AlgebraicGeneric p) (c : Minimal G V S p) (aff : AffineNontr
   obtain ⟨R,dq,dA,dv,dp,d,da⟩ := ruleAt hp v x q A
   have ms := derivative_delete (restrict_motion m v) dp d
   have fs : Fits (S.erase v) p (Function.update dq v 0) dA := derivative_fits
-    (fun k hk => f k (mem_erase.mp hk).2) (not_mem_erase v S) dp d da
+    (fun k hk => f k (mem_erase.mp hk).2) (notMem_erase v S) dp d da
   have zq : quadratic A (p v) = 0 := by rw [quadratic,← f v hv]; exact m.1 v
   have u := diff_quad da dv zq
   rw [z,add_zero] at u

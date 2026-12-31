@@ -1,5 +1,10 @@
-import Rigidity.Euclidean3.Geometry.CommonStar
-import Rigidity.Euclidean3.Stress.K55
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Rigidity.Euclidean3.Geometry.CommonStar
+public import Rigidity.Euclidean3.Stress.K55
+
+@[expose] public section
 
 /-! A constant incident rate annihilates the stress diagonal by virtual
 work. This avoids adding the other twenty edges of a complete bipartite
@@ -56,7 +61,7 @@ theorem Bv.not_global (cgt : Source.cgt210) (b : Bv G V v) (s : OneStep G V v) :
   have size := s.1.2.1.1
   obtain ⟨p,hp,M,h,pos,r⟩ := generic_psd cgt size hg
   have diag := h.zero_diagonal (b.constant s hp)
-  have z := (pos.dotProduct_mulVec_zero_iff (Pi.single v 1)).mp
+  have z := (pos.dotProduct_mulVec_zero_iff (x := Pi.single v 1)).mp
     (by rw [mulVec_single_one]; simp [diag])
   have aff : AffineValues V p (Pi.single v 1) :=
     affine_range.mp (by rw [← h.kernel_eq hp (by omega) r]; exact LinearMap.mem_ker.mpr z)

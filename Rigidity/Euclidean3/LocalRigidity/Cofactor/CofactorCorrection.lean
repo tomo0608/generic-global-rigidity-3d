@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.Cyclic
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.Cyclic
+
+@[expose] public section
 
 /-! A velocity on a terminal set is correctable at a terminal if replacing
 the velocity there can freeze every incident pair. Record the auxiliary
@@ -77,6 +81,6 @@ lemma forget_range (fs : F ⊆ pairs V) (S : Finset (Fin n)) (p : Config n 2) :
   exact hz i (mem_product.mp m).1 j (mem_product.mp m).2
 
 lemma unmarked (p : Config n 2) : mark p ∅ = ⊤ := by
-  exact top_unique fun _ _ i hi => (not_mem_empty _ hi).elim
+  exact top_unique fun _ _ i hi => (notMem_empty _ hi).elim
 
 end Rigidity.E3.Cofactor

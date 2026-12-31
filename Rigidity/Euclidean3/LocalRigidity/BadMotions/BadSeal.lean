@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSplit
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSplit
+
+@[expose] public section
 
 /-! A motion on the double deletion fixing the marked set and the
 four remaining neighbours is trivial. Otherwise its pinned restriction

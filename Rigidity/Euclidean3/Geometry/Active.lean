@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.CommonFour
+module
+
+public import Rigidity.Euclidean3.Geometry.CommonFour
+
+@[expose] public section
 
 /-! A mechanism in the deletion necessarily changes a neighbour distance.
 Otherwise its rigid motion on the star extends across the deleted vertex. -/
@@ -83,7 +87,7 @@ lemma missing_star (s : OneStep G V v) :
   have eq : (insert v W).erase v = W := erase_insert out
   have size : 4 ≤ W.card := s.1.2.1.degree s.1.1
   obtain ⟨z,h⟩ := extend_fixed (u := u) hp (mem_insert_self v W)
-    (by rw [card_insert_of_not_mem out]; omega) (by rw [eq]; exact old)
+    (by rw [card_insert_of_notMem out]; omega) (by rw [eq]; exact old)
   rw [eq] at h
   exact no ⟨z,funext fun i => (h _ i.property).symm⟩
 

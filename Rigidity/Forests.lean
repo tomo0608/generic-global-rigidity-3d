@@ -1,4 +1,8 @@
-import Rigidity.Rows
+module
+
+public import Rigidity.Rows
+
+@[expose] public section
 
 noncomputable section
 open Function Matrix Finset SimpleGraph
@@ -18,9 +22,11 @@ theorem constant_of_reachable {a b : Fin n} {f : Fin n → ℝ}
 def piece (c : Edge G → Fin d) (k : Fin d) : Graph n where
   Adj a b := ∃ e, c e = k ∧ s(src e, dst e) = s(a,b)
   symm := by
+    constructor
     rintro a b ⟨e,hc,he⟩
     exact ⟨e,hc,he.trans (Sym2.eq_swap)⟩
   loopless := by
+    constructor
     rintro a ⟨e,_,h⟩
     have ne : src e ≠ dst e := e.property.1.ne
     rcases Sym2.eq_iff.mp h with he|he <;> exact ne (he.1.trans he.2.symm)
@@ -36,7 +42,6 @@ theorem partition_of_potentials (c : Edge G → Fin d)
     obtain ⟨e,he,eq⟩ := hab
     rw [← eq]
     apply isBridge_iff.mpr
-    refine ⟨⟨e,he,rfl⟩, ?_⟩
     intro path
     obtain ⟨u,ne,hu⟩ := h e
     apply ne

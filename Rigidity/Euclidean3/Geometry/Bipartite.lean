@@ -1,5 +1,10 @@
-import Rigidity.Euclidean3.Stress.Stress
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Rigidity.Euclidean3.Stress.Stress
+public import Mathlib.LinearAlgebra.Vandermonde
+
+@[expose] public section
 
 /-! The K₅,₅ obstruction from the open super-stability theorem.
 The ten quadratic evaluations are independent by a Vandermonde specialization.
@@ -15,9 +20,9 @@ def homCoord {R : Type} [One R] (x : Fin 3 → R) : Option (Fin 3) → R
   | none => 1
   | some k => x k
 
-private def a : Fin 10 → Option (Fin 3) :=
+def a : Fin 10 → Option (Fin 3) :=
   ![none,none,none,none,some 0,some 0,some 0,some 1,some 1,some 2]
-private def b : Fin 10 → Option (Fin 3) :=
+def b : Fin 10 → Option (Fin 3) :=
   ![none,some 0,some 1,some 2,some 0,some 1,some 2,some 1,some 2,some 2]
 
 def quadEval {R : Type} [CommRing R] (x : Fin n → Fin 3 → R) (f : Fin 10 → Fin n) :
@@ -120,7 +125,7 @@ theorem bipartite_psd_zero (hb : bipartite G V L) (size : V.card = 10)
     (hp : AlgebraicGeneric p) (hs : Stress G V p M) (pos : M.PosSemidef) : M = 0 := by
   have diag := bipartite_diagonal hb size hp hs
   ext i j
-  have h := (pos.dotProduct_mulVec_zero_iff (Pi.single j 1)).mp (by
+  have h := (pos.dotProduct_mulVec_zero_iff (x := Pi.single j 1)).mp (by
     rw [mulVec_single_one]
     simp [diag])
   rw [mulVec_single_one] at h

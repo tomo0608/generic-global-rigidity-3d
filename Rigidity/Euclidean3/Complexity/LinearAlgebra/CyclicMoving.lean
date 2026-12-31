@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicSpokes
+module
+
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.CyclicSpokes
+
+@[expose] public section
 
 /-! A moving neighbour pair gives nontrivial extensions at a dense set
 of centre positions. Hence the old motion space is neither affine on the
@@ -102,9 +106,9 @@ lemma nonaffine (jt : Source.jt44)
     rintro rfl
     exact nu ⟨K,sk,fun i hi => by simpa using eq i hi⟩
   have fit : Fits (nbr G V v) p u (K + t • A) := fun i hi => by
-    rw [eq i hi,add_mulVec,smul_mulVec_assoc]
+    rw [eq i hi,add_mulVec,smul_mulVec]
   rw [centre s.hp (by rw [s.five]; decide) fit h,polar_flip,neg_eq_zero,
-    add_mulVec,smul_mulVec_assoc,dotProduct_add,skew_diag sk,zero_add,dotProduct_smul,
+    add_mulVec,smul_mulVec,dotProduct_add,skew_diag sk,zero_add,dotProduct_smul,
     smul_eq_mul] at z
   exact (mul_eq_zero.mp z).resolve_left nz
 

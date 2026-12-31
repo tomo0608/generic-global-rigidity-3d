@@ -1,5 +1,9 @@
-import Rigidity.FourPeel
-import Rigidity.Converse
+module
+
+public import Rigidity.FourPeel
+public import Rigidity.Converse
+
+@[expose] public section
 
 noncomputable section
 open Function Filter Topology Set
@@ -75,7 +79,7 @@ theorem cofinite_dimension (d : ℕ) [NeZero d] :
       generic_local_nonint hp hs hx⟩
   · have hm : 2 ≤ m := by
       by_contra! lt
-      interval_cases m <;> norm_num at hp hne
+      interval_cases m <;> (first | (norm_num at hp; done) | norm_num at hne)
     exact good_integer hm (hM m (le_of_not_gt (fun l => h m hm l rfl))) ha
 
 theorem dimension_four :

@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Stress.Gale
-import Mathlib.Algebra.Polynomial.Eval.Defs
+module
+
+public import Rigidity.Euclidean3.Stress.Gale
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+
+@[expose] public section
 
 /-! A polynomial lifting lemma. Clear the minor used to solve
 a full row rank system, retaining the initial vector at t = 0. -/
@@ -43,7 +47,7 @@ lemma lift_vector [DecidableEq ι] (A : Matrix ι κ P) (x : κ → ℝ)
     rw [map_sub,map_mul,d,one_mul,show ev 0 (v j) = x j from congrFun c j,
       show ev 0 (((B * D.adjugate) *ᵥ w) j) = 0 from congrFun z j,sub_zero]
   change A *ᵥ (D.det • v - (B * D.adjugate) *ᵥ w) = 0
-  rw [mulVec_sub,mulVec_smul,mulVec_mulVec,← Matrix.mul_assoc,mul_adjugate,smul_mulVec_assoc,
+  rw [mulVec_sub,mulVec_smul,mulVec_mulVec,← Matrix.mul_assoc,mul_adjugate,smul_mulVec,
     one_mulVec]
   exact sub_self _
 

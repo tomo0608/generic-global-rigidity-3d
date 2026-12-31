@@ -1,4 +1,10 @@
-import Rigidity.Packing
+module
+
+public import Rigidity.FiniteExtrema
+public import Rigidity.Packing
+
+@[expose] public section
+
 open Function Matrix SimpleGraph Finset
 open scoped Classical
 noncomputable section
@@ -8,7 +14,7 @@ variable {n d : ℕ} {G : Graph n} {p : ℝ} {x : Config n d}
 theorem minimal_rigid_rows (h : InfRigid G p x) :
     ∃ H : Graph n, H ≤ G ∧ InfRigid H p x ∧ IndependentAt H p x := by
   let S := {H : Graph n | H ≤ G ∧ InfRigid H p x}
-  obtain ⟨H,⟨le,hr⟩,hmin⟩ := Set.Finite.exists_minimal_wrt id S
+  obtain ⟨H,⟨le,hr⟩,hmin⟩ := Rigidity.minimal_in S
     (Set.toFinite _) ⟨G,le_rfl,h⟩
   refine ⟨H,le,hr,?_⟩
   have single (e : Edge H) : ∃ w : Config n d, ∀ f : Edge H,

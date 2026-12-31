@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofIndependent
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofIndependent
+
+@[expose] public section
 
 /-! Five external stars around a common vertex. Every star contributes
 a separate variation. Their interpolants cannot agree on a common

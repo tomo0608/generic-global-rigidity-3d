@@ -1,4 +1,8 @@
-import Rigidity.FourStar
+module
+
+public import Rigidity.FourStar
+
+@[expose] public section
 
 noncomputable section
 open Function Finset Matrix Filter
@@ -101,7 +105,7 @@ lemma test_continuous (g : Slot G d → ℝ) (m : ℕ) (σ : Slot G d → Bool)
   apply continuous_matrix
   intro e f
   simp only [test,Matrix.of_apply,rate]
-  apply continuous_finset_sum
+  apply continuous_finsetSum
   intro k _
   apply Continuous.mul _ continuous_const
   unfold hybrid signedPower

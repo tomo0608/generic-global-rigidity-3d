@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorCorrection
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorCorrection
+
+@[expose] public section
 
 /-! The rank of a cofactor system, including auxiliary copies of
 labels, can only drop when specializing a generic placement. -/
@@ -29,8 +33,8 @@ lemma links_rank (E : Finset (Link n)) (p : Config n 2) :
     ext e t
     simp only [Matrix.map_apply,formalLinks,Matrix.of_apply,map_sum,map_mul,map_sub,
       apply_ite (Four.evaluate p),map_one,map_zero,symbol_eval,LinearMap.toMatrix'_apply]
-    rfl
-  rw [h,Matrix.rank,← Matrix.toLin'_apply',Matrix.toLin'_toMatrix',
+    simp [linkMap,unflat,dotProduct,Pi.single_apply]
+  rw [h,← Matrix.finrank_range_mulVecLin,← Matrix.toLin'_apply',Matrix.toLin'_toMatrix',
     LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr (unflat n).surjective)]
 
 lemma links_max (hp : AlgebraicGeneric p) (q : Config n 2) (E : Finset (Link n)) :
@@ -53,8 +57,8 @@ lemma links_max (hp : AlgebraicGeneric p) (q : Config n 2) (E : Finset (Link n))
   have li : LinearIndependent ℝ ((M p).col ∘ a) :=
     Matrix.mulVec_injective_iff.mp ((Four.gram_inj _).mp h)
   change (M q).rank ≤ (M p).rank
-  rw [Matrix.rank_eq_finrank_span_cols,← sp,finrank_span_eq_card ind,← finrank_span_eq_card li,
-    Matrix.rank_eq_finrank_span_cols]
+  rw [← Matrix.finrank_span_range_col,← sp,finrank_span_eq_card ind,← finrank_span_eq_card li,
+    ← Matrix.finrank_span_range_col]
   exact Submodule.finrank_mono (Submodule.span_mono (Set.range_comp_subset_range _ _))
 
 lemma map_null {A B : Type} [AddCommGroup A] [Module ℝ A] [FiniteDimensional ℝ A]

@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Stress.Stress
-import Rigidity.Parity
+module
+
+public import Rigidity.Euclidean3.Stress.Stress
+public import Rigidity.Euclidean3.Stress.Parity
+
+@[expose] public section
 
 /-! Rotation orbits on a compact fiber. A slice cuts out the three
 infinitesimal rotations by three linear equations. -/

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GlobalRigidity3D.torso",
+    "GlobalRigidity3D.five_connected",
+    "GlobalRigidity3D.cover",
+    "GlobalRigidity3D.quadratic_queries"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

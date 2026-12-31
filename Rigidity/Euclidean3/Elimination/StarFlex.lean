@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Elimination.Freedom
-import Rigidity.Euclidean3.Covers.Shared
+module
+
+public import Rigidity.Euclidean3.Elimination.Freedom
+public import Rigidity.Euclidean3.Covers.Shared
+
+@[expose] public section
 
 /-! On deleting a vertex, a rigid remainder permits an arbitrary competitor
 only if its neighbours are a common affine image, with the vertex itself
@@ -58,7 +62,7 @@ lemma extend_fixed (hp : AlgebraicGeneric p) (hv : v ∈ V) (size : 5 ≤ V.card
     ∃ z : Point 3, ∀ i ∈ V.erase v, vel p u i v = (p i - p v) ⬝ᵥ z := by
   let W := V.erase v
   have ws : W ⊆ V := erase_subset _ _
-  have out : v ∉ W := not_mem_erase _ _
+  have out : v ∉ W := notMem_erase _ _
   have sz : W.card = V.card - 1 := card_erase_of_mem hv
   obtain ⟨Y,ys,yn⟩ := exists_subset_card_eq (by omega : 3 ≤ W.card)
   let e := (equivFinOfCardEq yn).symm

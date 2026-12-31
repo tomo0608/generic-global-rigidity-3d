@@ -1,4 +1,8 @@
-import Rigidity.Nonintegral
+module
+
+public import Rigidity.Nonintegral
+
+@[expose] public section
 
 noncomputable section
 open Function Matrix Finset SimpleGraph
@@ -64,8 +68,8 @@ theorem tree_weights (h : Packs G d) :
   obtain ⟨T,hT,hd⟩ := h
   let H : Graph n := {
     Adj := fun a b => ∃ k, (T k).Adj a b
-    symm := by rintro a b ⟨k,hk⟩; exact ⟨k,hk.symm⟩
-    loopless := by rintro a ⟨k,hk⟩; exact hk.ne rfl }
+    symm := by constructor; rintro a b ⟨k,hk⟩; exact ⟨k,hk.symm⟩
+    loopless := by constructor; rintro a ⟨k,hk⟩; exact hk.ne rfl }
   have le : H ≤ G := by
     rintro i j ⟨k,hk⟩
     exact (hT k).1 hk
@@ -91,7 +95,7 @@ theorem tree_weights (h : Packs G d) :
       · subst f
         have hn : ¬ (D e).Reachable (src e) (dst e) :=
           (isBridge_iff.mp (isAcyclic_iff_forall_adj_isBridge.mp
-            (hT _).2.IsAcyclic (hc e))).2
+            (hT _).2.isAcyclic (hc e)))
         simp [diff,W,hn,Reachable.refl]
       · by_cases ec : c e = c f
         · have adj : (D f).Adj (src e) (dst e) :=
@@ -103,7 +107,7 @@ theorem tree_weights (h : Packs G d) :
     exact full_identity mat
   · intro u hu a b
     funext k
-    apply constant_of_reachable (f := fun i => u i k) ((hT k).2.isConnected.preconnected a b)
+    apply constant_of_reachable (f := fun i => u i k) ((hT k).2.connected.preconnected a b)
     intro i j hij
     rcases lt_or_gt_of_ne hij.ne with lt|gt
     · let e : Edge H := ⟨(i,j),lt,⟨k,hij⟩⟩

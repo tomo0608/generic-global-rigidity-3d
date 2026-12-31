@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Circuit
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Circuit
+
+@[expose] public section
 
 /-! The sequence characterization implies the maximality conclusion of JT.
 The implication works for the explicit rank-function encoding, without
@@ -43,9 +47,9 @@ lemma K5Matroid.basis (m : K5Matroid V r) (fs : F ⊆ pairs V) :
       obtain ⟨f,h⟩ := mem_inter.mp ht
       exact (mem_insert.mp h).resolve_left fun z => out (z ▸ f)
     rw [eq₁,eq₂] at a
-    rw [card_insert_of_not_mem eb] at b
+    rw [card_insert_of_notMem eb] at b
     refine ⟨insert e B,ins,?_⟩
-    rw [card_insert_of_not_mem eb]
+    rw [card_insert_of_notMem eb]
     omega
 
 def SequenceSufficiency : Prop :=

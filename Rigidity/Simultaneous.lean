@@ -1,4 +1,8 @@
-import Rigidity.Smooth
+module
+
+public import Rigidity.Smooth
+
+@[expose] public section
 
 open Set
 open scoped Classical

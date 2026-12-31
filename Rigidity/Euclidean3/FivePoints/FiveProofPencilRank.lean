@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofPencil
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofPencil
+
+@[expose] public section
 
 /-! Dimension bounds for the pencil of extension tests. -/
 noncomputable section
@@ -83,7 +87,7 @@ lemma variation (_jt : Source.jt44) (m : q ∈ domain G ((V \ U).erase w) S p) (
   intro j hj
   have t := c.stars j hj
   have eq : L j r = dA (some j) := fits_eq s.hp t.four.ge (t.fit r)
-    (derivative_fits (t.fit q) (not_mem_erase _ _) dp d (da (some j)))
+    (derivative_fits (t.fit q) (notMem_erase _ _) dp d (da (some j)))
   rw [eq]
   exact da (some j)
 

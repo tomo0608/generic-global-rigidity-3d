@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.StressImage
+module
+
+public import Rigidity.Euclidean3.Stress.StressImage
+
+@[expose] public section
 
 /-! Remove translations and inactive coordinates in the stress kernel. -/
 noncomputable section

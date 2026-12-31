@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorStationary
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorStationary
+
+@[expose] public section
 
 /-! Algebraic differentiation in §8. Extend the coordinate partDs
 to the real field by compatible finite algebraic extensions. This permits

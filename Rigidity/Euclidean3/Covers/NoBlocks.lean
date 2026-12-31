@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.Hinges
+module
+
+public import Rigidity.Euclidean3.Covers.Hinges
+
+@[expose] public section
 
 /-! A nine-set followed by a two-thin shell with independent repeated
 pairs cannot be globally rigid at equality unless the shell is empty. -/

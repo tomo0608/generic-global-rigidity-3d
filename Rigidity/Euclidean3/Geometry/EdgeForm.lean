@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.StressJet
+module
+
+public import Rigidity.Euclidean3.Stress.StressJet
+
+@[expose] public section
 
 /-! Turn an arbitrary linear functional on squared edge lengths
 into its symmetric, supported, zero-row-sum matrix. -/

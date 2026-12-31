@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofCluster
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofCluster
+
+@[expose] public section
 
 /-! Dimension accounting with inactive labels. The dimension difference
 automatically cancels their free coordinates. -/
@@ -40,7 +44,7 @@ def affineSpace (S : Finset (Fin n)) (p : Config n 4) : Submodule ℝ (Config n 
     exact ⟨A+B,fun i hi => by rw [Pi.add_apply,f _ hi,g _ hi,add_mulVec]⟩
   smul_mem' := by
     rintro t q ⟨A,f⟩
-    exact ⟨t • A,fun i hi => by rw [Pi.smul_apply,f _ hi,smul_mulVec_assoc]⟩
+    exact ⟨t • A,fun i hi => by rw [Pi.smul_apply,f _ hi,smul_mulVec]⟩
 
 def cliqueSpace (V : Finset (Fin n)) (p : Config n 4) := motions (graphOf (pairs V)) V p
 
@@ -125,7 +129,7 @@ lemma rank_remove (G : Graph n) (sub : U ⊆ V)
     have le : (nbr G (V \ U) i).card ≤ 5 :=
       (card_le_card (filter_subset_filter _ sdiff_subset)).trans (d i (mem_insert_self i U))
     rw [show V \ insert i U = (V \ U).erase i by
-      ext; simp only [mem_sdiff,mem_insert,mem_erase]; tauto,card_insert_of_not_mem out]
+      ext; simp only [mem_sdiff,mem_insert,mem_erase]; tauto,card_insert_of_notMem out]
     omega
 
 def domain (G : Graph n) (V S : Finset (Fin n)) (p : Config n 4) :=
@@ -172,7 +176,7 @@ lemma bottom (jt : Source.jt44) :
   have k := rank_remove G vs (fun j hj => (c.stars j hj).degreeFive.le)
   rw [c.size] at k
   have d := rank_erase_lower G _ c.wmem
-  rw [neighbours,card_sdiff c.sub,c.degree,c.size] at d
+  rw [neighbours,card_sdiff_of_subset c.sub,c.degree,c.size] at d
   have sub : (V \ U).erase w ⊆ V.erase i := by
     intro j hj
     obtain ⟨a,b⟩ := mem_sdiff.mp (mem_erase.mp hj).2

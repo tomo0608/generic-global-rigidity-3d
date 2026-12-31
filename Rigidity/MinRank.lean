@@ -1,4 +1,9 @@
-import Rigidity.Counting
+module
+
+public import Rigidity.Counting
+
+@[expose] public section
+
 open SimpleGraph Function Finset
 open scoped Classical
 noncomputable section
@@ -96,10 +101,11 @@ lemma delete_count (e : Edge G) :
       exact h (deleteEdges_adj.mpr ⟨f.property.2,fun he => ne (edge_inj he)⟩)
     · rintro rfl h
       exact (deleteEdges_adj.mp h).2 rfl
-  have c := diff_card sub
-  have q : {f : Edge G // ¬ D.Adj (src f) (dst f)} ≃ {f : Edge G // f = e} := Equiv.subtypeEquivRight (fun f => Iff.of_eq (congrFun eq f))
-  rw [Fintype.card_congr q] at c
-  have one : 1 = ec G - ec D := by simpa using c
+  have one : 1 = ec G - ec D := by
+    generalize D = H at sub eq ⊢
+    have q : {f : Edge G // ¬ H.Adj (src f) (dst f)} ≃ {f : Edge G // f = e} :=
+      Equiv.subtypeEquivRight (fun f => Iff.of_eq (congrFun eq f))
+    simpa using (Fintype.card_congr q).symm.trans (diff_card sub)
   change ec D + 1 = _
   omega
 

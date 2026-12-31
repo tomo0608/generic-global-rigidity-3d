@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorTwist
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorTwist
+
+@[expose] public section
 
 /-! Theorem 14 (mirror exclusion), using only the JT type B obstruction
 and CGT positive semidefinite stress existence. -/

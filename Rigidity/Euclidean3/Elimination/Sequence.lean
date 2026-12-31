@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Maximality
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Maximality
+
+@[expose] public section
 
 /-! Expand a shellable clique cover into a proper sequence of five-sets.
 Choose three vertices in each block meeting all but at most one old vertex.
@@ -34,7 +38,7 @@ lemma cell_info {e} (ex : e ∈ pairs (X \ T)) (ts : T ⊆ X) (tn : T.card = 3) 
   refine ⟨insert_subset ix (insert_subset jx ts),?_,mem_filter.mpr
     ⟨mem_product.mpr ⟨mem_insert_self _ _,mem_insert_of_mem (mem_insert_self _ _)⟩,lt⟩⟩
   unfold cell
-  rw [card_insert_of_not_mem (by simp [lt.ne,it]),card_insert_of_not_mem jt,tn]
+  rw [card_insert_of_notMem (by simp [lt.ne,it]),card_insert_of_notMem jt,tn]
 
 lemma cell_private {e f} (ex : e ∈ pairs (X \ T)) (fx : f ∈ pairs (X \ T))
     (h : e ∈ pairs (cell T f)) : e = f := by
@@ -64,7 +68,7 @@ lemma build_cells (h : ProperSequence V L) (xs : X ⊆ V)
       obtain ⟨f,hf,h⟩ := mem_biUnion.mp ((mem_union.mp m).resolve_left (disjoint_left.mp fresh ex))
       exact out ((cell_private ex (fs hf) h).symm ▸ hf)
     refine ⟨P ++ [cell T e],pp.snoc (Subset.trans cx xs) cn new,?_,?_⟩
-    · rw [List.length_append,len,card_insert_of_not_mem out,List.length_singleton,add_assoc]
+    · rw [List.length_append,len,card_insert_of_notMem out,List.length_singleton,add_assoc]
     rw [covered_snoc,cov,biUnion_insert]
     ac_rfl
 

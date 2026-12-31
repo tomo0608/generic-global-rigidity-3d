@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSix
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSix
+
+@[expose] public section
 
 /-! The rank of the two extension equations and the bound on the
 subspace with several vanishing beta vectors. -/

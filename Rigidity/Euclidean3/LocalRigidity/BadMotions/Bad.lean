@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadFinalSix
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadAdjacent
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadFinalSix
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadAdjacent
+
+@[expose] public section
 
 /-! Jackson–Tanigawa, Theorem 4.4. A minimal bad set, chosen with
 maximum marked degree sum, admits none of the three configurations

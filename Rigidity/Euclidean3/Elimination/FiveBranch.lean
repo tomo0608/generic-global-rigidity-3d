@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Closure
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Closure
+
+@[expose] public section
 
 /-! Closing §5 from the five-point classification. Only the forward
 direction and the missing-pair conclusion of Theorem 4 enter here. -/

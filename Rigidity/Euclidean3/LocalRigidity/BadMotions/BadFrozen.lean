@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadCommute
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadCommute
+
+@[expose] public section
 
 /-! Motions of the deletion that are trivial on S. If they are all
 trivial on the neighbourhood, the restriction to S must be affine. -/
@@ -76,7 +80,7 @@ lemma detect (ha : a ∈ S) (hb : b ∈ S) (ne : a ≠ b) (hd : D = S \ {a,b})
     intro h
     apply bad
     apply sub_eq_zero.mp
-    apply orthogonal_four s.hp (show 4 ≤ (insert a D).card by rw [card_insert_of_not_mem ad,dc]) _
+    apply orthogonal_four s.hp (show 4 ≤ (insert a D).card by rw [card_insert_of_notMem ad,dc]) _
     intro i hi
     exact (mem_insert.mp hi).elim (fun e => e.symm ▸ h) (fun k => all _ k)
   have eq : p b ⬝ᵥ z = ρ * (p a ⬝ᵥ z) := by

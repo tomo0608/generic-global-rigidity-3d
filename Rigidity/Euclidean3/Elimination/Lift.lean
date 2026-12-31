@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Scale
+module
+
+public import Rigidity.Euclidean3.Geometry.Scale
+
+@[expose] public section
 
 /-! Spherical motions, ordinary velocities and the rank closure agree
 under a nonzero rescaling at each vertex. -/

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorSpecialize
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorSpecialize
+
+@[expose] public section
 
 /-! Specializing just the centre can lower the rank of a star on any
 space cut out by old edges and old correction conditions. -/

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofAnchor
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofAnchor
+
+@[expose] public section
 
 /-! The two equivalent systems of extension tests after deleting
 an external five-star and one of its degree-six neighbours. -/
@@ -48,7 +52,7 @@ def beta (w : Fin n) : Config n 4 →ₗ[ℝ] Point 4 where
   toFun q := q w + (d.L q)ᵀ *ᵥ p w
   map_add' q r := by simp only [Pi.add_apply,map_add,transpose_add,add_mulVec]; abel
   map_smul' t q := by
-    simp only [Pi.smul_apply,map_smul,transpose_smul,RingHom.id_apply,smul_add,smul_mulVec_assoc]
+    simp only [Pi.smul_apply,map_smul,transpose_smul,RingHom.id_apply,smul_add,smul_mulVec]
 
 def K := W₁ ⊓ LinearMap.ker ((first p v d.b d.X).prod (second p v d.X))
 
@@ -102,7 +106,7 @@ lemma extend (jt : Source.jt44) (m : q ∈ d.K) :
   rwa [← h]
 
 lemma quadratic_zero (jt : Source.jt44) (m : q ∈ d.K) : second p v d.L q = 0 := by
-  simpa only [Function.update_self] using (d.extend jt m).1 v
+  simpa only [Function.update_self] using! (d.extend jt m).1 v
 
 lemma beta_zero (jt : Source.jt44) (m : q ∈ d.K) (hw : w ∈ B₁) :
     p v ⬝ᵥ d.beta w q = 0 := by

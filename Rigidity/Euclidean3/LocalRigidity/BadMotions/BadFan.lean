@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRatio
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadRatio
+
+@[expose] public section
 
 /-! JT Claim 6.3 and Lemma 6.2 for the degree-five neighbourhood. -/
 noncomputable section
@@ -26,7 +30,7 @@ lemma detect (hd : D = nbr G V v \ {a,b})
     intro h
     apply bad
     apply sub_eq_zero.mp
-    apply orthogonal_four s.hp (show 4 ≤ (insert a D).card by rw [card_insert_of_not_mem ad,s.dc]) _
+    apply orthogonal_four s.hp (show 4 ≤ (insert a D).card by rw [card_insert_of_notMem ad,s.dc]) _
     intro i hi
     exact (mem_insert.mp hi).elim (fun e => e.symm ▸ h) (fun k => all _ k)
   have eq : p b ⬝ᵥ z = ρ * (p a ⬝ᵥ z) := by

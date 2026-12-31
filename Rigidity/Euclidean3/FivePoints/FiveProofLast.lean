@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofFork
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofFork
+
+@[expose] public section
 
 /-! The coplanar case. Join the spare label to two triangle labels
 and both endpoints, then pin the new triangle. -/

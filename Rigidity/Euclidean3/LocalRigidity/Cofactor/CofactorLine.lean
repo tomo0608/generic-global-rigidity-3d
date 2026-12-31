@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorStar
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorStar
+
+@[expose] public section
 
 /-! A weak star imposes at most one condition on the old motions.
 When its centre lies on an active line, that condition is the rate of

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorDirections
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorDirections
+
+@[expose] public section
 
 /-! The use of the five-point type B obstruction in the pencil lemma.
 After pinning a triangle the ratio of any two nonzero proportional
@@ -20,7 +24,7 @@ lemma rescale (m : Motion (restrict G V) (point p) r) (c : Fin n → ℝ) :
     Motion (restrict G V) (homogenize p c) (fun i => c i • r i) := by
   rw [point_eq] at m
   obtain ⟨x,hx,rfl⟩ := motion_lift (a := 1) (fun _ => one_ne_zero) m
-  simpa [liftVel] using lift_motion c hx
+  simpa [liftVel] using! lift_motion c hx
 
 namespace Aligned
 variable (h : Aligned G V v p q L A a)
@@ -66,14 +70,13 @@ lemma no_ratio (jt : Source.jt44) (s : OneStep G V v) (hb : b ∈ L) (ab : a ≠
       exact (smul_eq_zero.mp ((eu i).symm.trans (pw i hi))).resolve_left (nc i)
     obtain ⟨k,hk⟩ := one_motion (A := B) s hp (q := p) (fun _ _ _ => rfl)
       (bs.trans nbr_subset) (fun _ => z_span hp (s.1.2.1.degree s.1.1))
-      (fun _ => z_span hp (by rw [card_insert_of_not_mem bv,sz]))
+      (fun _ => z_span hp (by rw [card_insert_of_notMem bv,sz]))
       mr (fun _ hi => pin _ (sub hi)) (nbr_subset (h.lsub h.left)) nz _ mu pu
     rw [eu,eu,hk a (nbr_subset (h.lsub h.left)),hk b (nbr_subset (h.lsub hb)),ratio]
     simp only [smul_smul]
     congr 1
     unfold ρ
     field_simp [nc a]
-    ring
   have pz : Pinned (S \ {a,b}) (fun i => c i • r i) := by
     rw [eq]
     exact fun i hi => by simp [pin i (sub hi)]

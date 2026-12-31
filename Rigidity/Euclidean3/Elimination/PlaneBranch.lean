@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Hollow
+module
+
+public import Rigidity.Euclidean3.Geometry.Hollow
+
+@[expose] public section
 
 /-! The non-affine branch of §5, including the exact cut of changed
 distances and both size restrictions in the partition. -/

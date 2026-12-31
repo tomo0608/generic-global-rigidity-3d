@@ -1,4 +1,9 @@
-import Rigidity.Euclidean3.Elimination.StarStress
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Rigidity.Euclidean3.Elimination.StarStress
+
+@[expose] public section
 
 /-! Section 8. A rank-one variation against a positive semidefinite
 stress. The reciprocal homogeneous scales are applied to the vectors
@@ -39,7 +44,7 @@ lemma stress_kernel (s : Stress G V p M) (pos : M.PosSemidef)
     linear_combination M i j * eq i hi j hj k
   have a := stress_sum s d
   simp_rw [term,← mul_sum] at a
-  apply (pos.dotProduct_mulVec_zero_iff h).mp
+  apply (pos.dotProduct_mulVec_zero_iff (x := h)).mp
   rw [star_trivial]
   exact (mul_eq_zero.mp a).resolve_left (by norm_num)
 
@@ -61,7 +66,7 @@ theorem vanish (hp : AlgebraicGeneric p) (s : Stress G V p M) (pos : M.PosSemide
     rw [sigma,rel i,rel j,smul_dotProduct,smul_dotProduct,smul_eq_mul,smul_eq_mul] at a
     simp only [sigma,u,x,dotProduct_smul,smul_eq_mul]
     field_simp [nz i,nz j]
-    linear_combination c i * c j * a
+    linear_combination a
   have aff : AffineValues V p x := affine_range.mp (by
     rw [← s.kernel_eq hp (size.trans (card_le_card ws)) rk]
     exact LinearMap.mem_ker.mpr ker)

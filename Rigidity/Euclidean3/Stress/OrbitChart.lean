@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.OrbitBasic
+module
+
+public import Rigidity.Euclidean3.Stress.OrbitBasic
+
+@[expose] public section
 
 /-! A closed set of representatives suffices for local openness.
 On an open patch of unique representatives, an image is open because

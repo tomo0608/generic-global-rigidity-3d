@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadBeta
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTrapFinish
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadBeta
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTrapFinish
+
+@[expose] public section
 
 /-! The two directions in K. One comes from the original graph, and
 one fixes the distinguished five-set. -/

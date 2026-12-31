@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTransfer
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTransfer
+
+@[expose] public section
 
 /-! Quadrics on two five-sets. At a common label, opposite fits give
 a singular point, which compensates for the repeated evaluation. -/

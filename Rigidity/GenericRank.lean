@@ -1,4 +1,9 @@
-import Rigidity.Definable
+module
+
+public import Rigidity.Definable
+
+@[expose] public section
+
 open Function Matrix Set
 open scoped Classical
 noncomputable section

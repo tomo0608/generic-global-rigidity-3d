@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofGraft
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofGraft
+
+@[expose] public section
 
 /-! Pinning the four leaves of the auxiliary star kills the entire
 motion on the remaining original vertices. -/
@@ -48,7 +52,7 @@ lemma graft_trivial (jt : Source.jt44) (m : q ∈ W₁) (z : second p u M q = 0)
   obtain ⟨t⟩ := d.coeff jt
   let H := aux G J₁ Y₁ S u
   have sub : Y₁ ⊆ J₁ := fun i hi => old i hi
-  have no : u ∉ J₁ := fun h => not_mem_erase _ _ (mem_erase.mp h).2
+  have no : u ∉ J₁ := fun h => notMem_erase _ _ (mem_erase.mp h).2
   obtain ⟨r,mr,h⟩ := aux_new d.k no d.s.out sub m z
     (fun i hi j hj _ => by rw [sigma,pin i hi,pin j hj,dotProduct_zero,dotProduct_zero,add_zero])
   obtain ⟨b,hb⟩ := card_pos.mp (show 0 < (Y₁).card by rw [d.s.four]; decide)

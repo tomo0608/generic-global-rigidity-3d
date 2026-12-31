@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.PositivePath
+module
+
+public import Rigidity.Euclidean3.Stress.PositivePath
+
+@[expose] public section
 
 /-! Choice of a positive parameter preserving rank and normalized
 genericity. Only one real parameter is needed. -/
@@ -23,8 +27,8 @@ lemma keep_rank (A : Matrix (Fin n) (Fin n) P) (init : A.map (ev 0) = M) :
   rw [comm] at nz
   have li : LinearIndependent ℝ ((A.map (ev t)).col ∘ a) :=
     Matrix.mulVec_injective_iff.mp ((Four.gram_inj _).mp nz)
-  rw [Matrix.rank_eq_finrank_span_cols,← sp,finrank_span_eq_card ind,← finrank_span_eq_card li,
-    Matrix.rank_eq_finrank_span_cols]
+  rw [← Matrix.finrank_span_range_col,← sp,finrank_span_eq_card ind,← finrank_span_eq_card li,
+    ← Matrix.finrank_span_range_col]
   exact Submodule.finrank_mono (Submodule.span_mono (Set.range_comp_subset_range _ _))
 
 lemma choose_parameter (hp : AlgebraicGeneric p) (Y : Fin n → Fin 4 → P)

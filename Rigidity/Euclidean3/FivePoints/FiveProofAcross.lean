@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofTwin
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofTwin
+
+@[expose] public section
 
 /-! Transfer the three equations past both deleted neighbours. -/
 noncomputable section

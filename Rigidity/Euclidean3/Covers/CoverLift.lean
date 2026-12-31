@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.CoverLiftRank
+module
+
+public import Rigidity.Euclidean3.Covers.CoverLiftRank
+
+@[expose] public section
 
 /-! Section 11, Theorem 19. Lift one vertex at a time and retain the
 large-clique property. This also proves connectivity without any rank

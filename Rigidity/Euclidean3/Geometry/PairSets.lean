@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.StarStress
+module
+
+public import Rigidity.Euclidean3.Elimination.StarStress
+
+@[expose] public section
 
 /-! Ordered representatives of unordered edges and elementary counts. -/
 noncomputable section

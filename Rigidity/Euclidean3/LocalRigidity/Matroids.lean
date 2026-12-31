@@ -1,6 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Rigidity.Euclidean3.Covers.Cover
-import Rigidity.Euclidean3.Geometry.Anchors
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Rigidity.Euclidean3.Covers.Cover
+public import Rigidity.Euclidean3.Geometry.Anchors
+
+@[expose] public section
 
 /-! The two rank models in JT and CJT. The ground set consists of ordered
 representatives i < j. All matroid axioms and comparisons are confined to it. -/

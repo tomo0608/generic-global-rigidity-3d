@@ -1,5 +1,10 @@
-import Rigidity.Euclidean3.Geometry.Anchors
-import Mathlib.LinearAlgebra.Matrix.PosDef
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Rigidity.Euclidean3.Geometry.Anchors
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+
+@[expose] public section
 
 /-! Stress criteria cited in §§5, 7, 8 and 11, specialized to dimension three.
 Stress matrices are extended by zero on the inactive labels. -/

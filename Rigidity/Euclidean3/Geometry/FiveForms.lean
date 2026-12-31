@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Geometry.Homogeneous
-import Rigidity.Euclidean3.Geometry.Equality
+module
+
+public import Rigidity.Euclidean3.Geometry.Homogeneous
+public import Rigidity.Euclidean3.Geometry.Equality
+
+@[expose] public section
 
 /-! Linear algebra for JT Lemma 4.2. We use polarization over the reals in
 place of polynomial factorization. -/

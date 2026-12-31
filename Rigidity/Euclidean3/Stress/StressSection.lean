@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.KernelSection
+module
+
+public import Rigidity.Euclidean3.Stress.KernelSection
+
+@[expose] public section
 
 /-! The stress equations form one rational polynomial system even
 when some of the labels are inactive. -/

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorRatio
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorRatio
+
+@[expose] public section
 
 /-! The two aligned flexes span the same plane. We use commuting
 identities for evaluations, with no commutation assumption on the

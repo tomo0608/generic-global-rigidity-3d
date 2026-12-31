@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Nine
+module
+
+public import Rigidity.Euclidean3.Geometry.Nine
+
+@[expose] public section
 
 /-! A nontrivial motion of a closed K₄,₅ changes every within-part
 pair. In particular no appeal to the type-A exclusion is required here. -/

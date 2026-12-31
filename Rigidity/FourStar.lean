@@ -1,4 +1,9 @@
-import Rigidity.FourGeneric
+module
+
+public import Rigidity.FourGeneric
+
+@[expose] public section
+
 noncomputable section
 open Function Matrix Finset MvPolynomial Filter Topology
 open scoped Classical
@@ -93,12 +98,12 @@ lemma common_samples (h : Interpolates I d m) {b : I → Fin n} (hb : Injective 
   have ha : AnalyticOnNhd ℝ f Set.univ := by
     intro y _
     simp only [f,Matrix.det_apply',samples,Matrix.of_apply,Function.comp_apply]
-    apply Finset.analyticAt_sum
+    apply Finset.analyticAt_fun_sum
     intro π _
     apply AnalyticAt.mul analyticAt_const
-    apply Finset.analyticAt_prod
+    apply Finset.analyticAt_fun_prod
     intro i _
-    apply Finset.analyticAt_prod
+    apply Finset.analyticAt_fun_prod
     intro j _
     have proj : AnalyticAt ℝ (fun u : Config n d => u (b j) (π i j)) y :=
       ((ContinuousLinearMap.proj (π i j) : Point d →L[ℝ] ℝ).comp

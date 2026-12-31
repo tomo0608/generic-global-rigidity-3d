@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Covers.CoverLiftRank
-import Rigidity.Euclidean3.Geometry.Jets
+module
+
+public import Rigidity.Euclidean3.Covers.CoverLiftRank
+public import Rigidity.Euclidean3.Geometry.Jets
+
+@[expose] public section
 
 /-! The simplicial-vertex argument for Euclidean flats. Differentiate a
 pinned infinitesimal motion in three directions at the vertex. The resulting

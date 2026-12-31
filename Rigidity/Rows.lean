@@ -1,6 +1,10 @@
-import Rigidity.Geometry
-import Rigidity.Line
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import Rigidity.Geometry
+public import Rigidity.Line
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+
+@[expose] public section
 
 noncomputable section
 open Function Matrix Finset SimpleGraph
@@ -107,7 +111,7 @@ theorem forest_formal (h : Forests G d) : ∃ g : Slot G d → ℝ, FullRows g :
     by_cases he : e = f
     · subst f
       have hd : ¬ (D e).Reachable (src e) (dst e) :=
-        (isBridge_iff.mp (isAcyclic_iff_forall_adj_isBridge.mp (ac _) (hc e))).2
+        (isBridge_iff.mp (isAcyclic_iff_forall_adj_isBridge.mp (ac _) (hc e)))
       simp [u,hd,Reachable.refl]
     · by_cases eq : c e = c f
       · have adj : (D f).Adj (src e) (dst e) :=

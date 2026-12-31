@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.RigidDeletion
+module
+
+public import Rigidity.Euclidean3.Elimination.RigidDeletion
+
+@[expose] public section
 
 /-! At any realization equivalent to a generic rigid one, the vectors from
 each vertex to its neighbours span three-space. -/

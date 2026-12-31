@@ -1,4 +1,10 @@
-import Rigidity.Simultaneous
+module
+
+public import Rigidity.FiniteExtrema
+public import Rigidity.Simultaneous
+
+@[expose] public section
+
 open SimpleGraph Finset Function
 open scoped Classical
 noncomputable section
@@ -124,7 +130,7 @@ theorem sparse_iff_forests : Sparse G d ↔ Forests G d := by
   refine ⟨fun h => ?_,Forests.sparse⟩
   by_contra bad
   let S := {H : Graph n | H ≤ G ∧ ¬ Forests H d}
-  obtain ⟨H,⟨le,no⟩,minimal⟩ := Set.Finite.exists_minimal_wrt id S
+  obtain ⟨H,⟨le,no⟩,minimal⟩ := Rigidity.minimal_in S
     (Set.toFinite _) ⟨G,le_rfl,bad⟩
   have nonint : ∀ z : ℤ, (3/2:ℝ) ≠ z := by
     intro z hz

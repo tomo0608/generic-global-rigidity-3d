@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.RateSpace
+module
+
+public import Rigidity.Euclidean3.Geometry.RateSpace
+
+@[expose] public section
 
 /-! The common four-dimensional space of incident edge rates contains
 the three radial columns of each realization, hence every difference row. -/

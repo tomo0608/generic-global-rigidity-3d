@@ -1,5 +1,9 @@
-import Rigidity.FourGeneric
-import Rigidity.Isometry
+module
+
+public import Rigidity.FourGeneric
+public import Rigidity.Isometry
+
+@[expose] public section
 
 noncomputable section
 open Filter Topology

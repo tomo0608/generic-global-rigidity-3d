@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.CoverLiftShell
+module
+
+public import Rigidity.Euclidean3.Covers.CoverLiftShell
+
+@[expose] public section
 
 /-! A cheap proper cover that contains each large clique in some block
 can be lifted through a single elimination. This invariant allows induction
@@ -152,7 +156,7 @@ lemma four (hv : v ∈ V) (big : 5 ≤ (V.erase v).card)
   let U := V.erase v
   have ns : N ⊆ U := nbr_subset
   have nv : v ∉ N := fun m => (mem_erase.mp (ns m)).1 rfl
-  have xn : X.card = 5 := by rw [show X = insert v N from rfl,card_insert_of_not_mem nv,size]
+  have xn : X.card = 5 := by rw [show X = insert v N from rfl,card_insert_of_notMem nv,size]
   have vs' : vertices L ⊆ U := vs old.shell
   have sub (Y) (h : Y ⊆ U) : Y ∩ X ⊆ N := by
     intro i hi

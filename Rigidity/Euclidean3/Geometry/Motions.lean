@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Matroids
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Matroids
+
+@[expose] public section
 
 /-! JT Definition 4.1, Lemma 4.2 and Theorem 4.4 in homogeneous coordinates.
 The predicates on a graph inspect the full motion space, including rotations. -/

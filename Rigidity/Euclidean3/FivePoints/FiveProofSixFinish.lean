@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofLast
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofLast
+
+@[expose] public section
 
 /-! Two external degree-six neighbours are impossible. -/
 noncomputable section
@@ -31,7 +35,7 @@ local notation "P₀" => aux G J₀ Δ S u
 omit c in
 include d in
 lemma free (i) : ¬ (P₀).Adj v i := by
-  have no : v ∉ J₀ := fun m => not_mem_erase _ _ (mem_erase.mp m).2
+  have no : v ∉ J₀ := fun m => notMem_erase _ _ (mem_erase.mp m).2
   have nd : v ∉ Δ := fun m => no (subD m)
   rintro ((h|h)|h)
   · exact no h.1
@@ -52,7 +56,7 @@ lemma detects (t : Coeff d) (m : Motion P₀ p q) (pin : Pinned Δ q)
   apply c.pinned k h pin
   intro j hj
   have out : j ∉ Δ := disjoint_left.mp c.dis.symm hj
-  apply orthogonal_four d.k.hp (show 4 ≤ (insert j Δ).card by rw [card_insert_of_not_mem out,c.size])
+  apply orthogonal_four d.k.hp (show 4 ≤ (insert j Δ).card by rw [card_insert_of_notMem out,c.size])
   intro i hi
   rcases mem_insert.mp hi with rfl|hi
   · exact m.1 _
@@ -61,7 +65,7 @@ lemma detects (t : Coeff d) (m : Motion P₀ p q) (pin : Pinned Δ q)
 
 lemma rich (t : Coeff d) (hi : i ∈ insert t.i Δ) :
     ∃ q, Motion P₀ p q ∧ sigma p q i t.j = 0 ∧ ∃ j ∈ Δ, sigma p q j t.j ≠ 0 := by
-  have out : u ∉ J₀ := fun h => not_mem_erase _ _ (mem_erase.mp (mem_erase.mp h).2).2
+  have out : u ∉ J₀ := fun h => notMem_erase _ _ (mem_erase.mp (mem_erase.mp h).2).2
   have iv : i ∈ J₀ := insert_subset (c.oldB t.hi) subD hi
   obtain ⟨q,m,z,zero,fix,nt⟩ := c.exists_old i t.j
   obtain ⟨r,mr,h⟩ := aux_new d.k out d.s.out subD m z fix
@@ -84,7 +88,7 @@ theorem impossible : False := by
   apply Fork.impossible (G := P₀) (p := p) (D := Δ) (a := t.i) (b := t.j)
     (z := v) (ρ := t.t t.j / t.t t.i)
   refine ⟨c.jt,d.k.hp,c.size,disjoint_left.mp c.dis.symm t.hi,disjoint_left.mp c.dis.symm t.hj,
-    (fun h => not_mem_erase _ _ (mem_erase.mp h).2),
+    (fun h => notMem_erase _ _ (mem_erase.mp h).2),
     (mem_erase.mp (nbr_subset t.hi)).1,(mem_erase.mp (nbr_subset t.hj)).1,
     t.ne,div_ne_zero t.tj t.ti,free (d := d),aux_fixed,?_,fun _ hi => c.rich t hi⟩
   intro q m i hi

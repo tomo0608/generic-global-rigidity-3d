@@ -1,5 +1,10 @@
-import Rigidity.Euclidean3.Stress.OrbitRank
-import Rigidity.Euclidean3.Geometry.Projection
+module
+
+public import Rigidity.Euclidean3.Stress.OrbitRank
+public import Rigidity.Euclidean3.Geometry.Projection
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix Filter Topology
 open scoped Classical

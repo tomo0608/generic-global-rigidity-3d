@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Matroids
-import Rigidity.Euclidean3.Stress.Stress
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Matroids
+public import Rigidity.Euclidean3.Stress.Stress
+
+@[expose] public section
 
 /-! Survey Lemma 4.8. The only external inputs to the induction are
 Hendrickson's conditions and the local rank upper bound. -/

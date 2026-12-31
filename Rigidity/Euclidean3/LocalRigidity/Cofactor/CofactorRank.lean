@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Circuit
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Circuit
+
+@[expose] public section
 
 /-! The planar cofactor matrix is polynomial in the point coordinates.
 One algebraically generic placement realizes every row rank. -/
@@ -45,8 +49,8 @@ lemma maximal (hp : AlgebraicGeneric p) (q : Config n 2) (F : Pairs n) :
   rw [eval] at h
   have li : LinearIndependent ℝ ((cofactorMatrix F p).col ∘ a) :=
     Matrix.mulVec_injective_iff.mp ((Four.gram_inj _).mp h)
-  rw [Matrix.rank_eq_finrank_span_cols,← sp,finrank_span_eq_card ind,← finrank_span_eq_card li,
-    Matrix.rank_eq_finrank_span_cols]
+  rw [← Matrix.finrank_span_range_col,← sp,finrank_span_eq_card ind,← finrank_span_eq_card li,
+    ← Matrix.finrank_span_range_col]
   exact Submodule.finrank_mono (Submodule.span_mono (Set.range_comp_subset_range _ _))
 
 theorem rank_at (hp : AlgebraicGeneric p) (F : Pairs n) :
@@ -78,7 +82,7 @@ lemma rank_eq (hp : AlgebraicGeneric p) (F : Pairs n) :
     cofactorRank F = Module.finrank ℝ (LinearMap.range (rows F p)) := by
   rw [rank_at hp,rows,LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr
     (LinearEquiv.curry ℝ ℝ (Fin n) (Fin 3)).symm.surjective)]
-  rfl
+  exact (Matrix.finrank_range_mulVecLin _).symm
 
 lemma rows_apply (fs : F ⊆ pairs V) (p : Config n 2) (u : Config n 3) (e : F) :
     rows F p u e = rate p u e.val.1 e.val.2 := by

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofJets
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofJets
+
+@[expose] public section
 
 /-! Reduction lemma in Section 2. The commutator argument uses arbitrary
 real motions and coordinate derivations extended to their entries. -/
@@ -108,7 +112,6 @@ lemma pin_common (jt : Source.jt44) (hp : AlgebraicGeneric p) (sz : S.card = 5)
         exact z
       exact quad _ h
     have z := congrArg (fun w => p x ⬝ᵥ w) zero
-    dsimp at z
     rw [add_mulVec,dotProduct_add,mulVec_transpose,dotProduct_comm (p x) (p i ᵥ* A),
       ← dotProduct_mulVec,dotProduct_zero] at z
     exact z
@@ -128,9 +131,9 @@ lemma pin_common (jt : Source.jt44) (hp : AlgebraicGeneric p) (sz : S.card = 5)
   have eq : B - t • A = K := by
     refine fits_eq hp (by omega : 4 ≤ S.card) ?_ g
     intro j hj
-    rw [Pi.sub_apply,Pi.smul_apply,f _ hj,fit _ hj,sub_mulVec,smul_mulVec_assoc]
+    rw [Pi.sub_apply,Pi.smul_apply,f _ hj,fit _ hj,sub_mulVec,smul_mulVec]
   have k := skew_diag sk (p i)
-  rw [← eq,sub_mulVec,smul_mulVec_assoc,dotProduct_sub,dotProduct_smul,smul_eq_mul,
+  rw [← eq,sub_mulVec,smul_mulVec,dotProduct_sub,dotProduct_smul,smul_eq_mul,
     show p i ⬝ᵥ A *ᵥ p i = 0 from quad i hi,mul_zero,sub_zero] at k
   simpa only [quadratic,k,zero_add] using d i (quad i hi)
 

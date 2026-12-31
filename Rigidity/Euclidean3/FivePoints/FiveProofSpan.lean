@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofRaw
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofRaw
+
+@[expose] public section
 
 /-! A simultaneous form of the span argument. A changing ratio would
 put all the first gradients in one fixed line. -/

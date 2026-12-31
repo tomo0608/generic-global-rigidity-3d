@@ -1,4 +1,8 @@
-import Rigidity.Nonintegral
+module
+
+public import Rigidity.Nonintegral
+
+@[expose] public section
 
 noncomputable section
 open Function Matrix Finset SimpleGraph

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.StarFlex
+module
+
+public import Rigidity.Euclidean3.Elimination.StarFlex
+
+@[expose] public section
 
 /-! Evaluation and differentiation in a common subfield of the reals.
 These first-order computations never require genericity of a competitor. -/

@@ -1,6 +1,10 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofReduce
-import Rigidity.Euclidean3.Geometry.PairSets
-import Rigidity.Euclidean3.LocalRigidity.Maximality
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofReduce
+public import Rigidity.Euclidean3.Geometry.PairSets
+public import Rigidity.Euclidean3.LocalRigidity.Maximality
+
+@[expose] public section
 
 /-! Complete a graph up to one free edge of the five-set, taking a
 basis without disturbing the original constraints. -/
@@ -45,7 +49,7 @@ lemma complete (m : K5Matroid V r) (fs : F ⊆ pairs V) (ev : e ∈ pairs V)
       rw [insert_comm]; omega
     have k := maximal (insert x A) (mem_filter.mpr ⟨mem_powerset.mpr (insert_subset hx s),
       Subset.trans f (subset_insert _ _),u⟩)
-    rw [card_insert_of_not_mem out] at k
+    rw [card_insert_of_notMem out] at k
     omega
   have eq : r (insert e A) = r (pairs V) := by
     have z := m.closure_rank uv

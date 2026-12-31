@@ -1,4 +1,9 @@
-import Rigidity.Euclidean3.Stress.StressSection
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Rigidity.Euclidean3.Stress.StressSection
+
+@[expose] public section
 
 /-! The positive cone relative to the four affine coordinates is
 open when a fixed set of four labels is used as a transversal. -/
@@ -56,7 +61,7 @@ theorem positive_off_near (cn : Continuous N) (h : PositiveOff V W (N p)) :
       isClosed_eq (continuous_apply _) continuous_const
   have c : Continuous (fun z : Config n 3 × (Fin n → ℝ) => z.2 ⬝ᵥ N z.1 *ᵥ z.2) := by
     have a := (cn.comp (continuous_fst (Y := Fin n → ℝ))).matrix_mulVec continuous_snd
-    exact continuous_finset_sum _ fun i _ => ((continuous_apply i).comp continuous_snd).mul
+    exact continuous_finsetSum _ fun i _ => ((continuous_apply i).comp continuous_snd).mul
       ((continuous_apply i).comp a)
   have pos : ∀ᶠ q in 𝓝 p, ∀ x ∈ K, 0 < x ⬝ᵥ N q *ᵥ x := by
     apply kc.eventually_forall_of_forall_eventually
@@ -83,10 +88,10 @@ lemma Stress.positive_off (s : Stress G V p M) (hp : AlgebraicGeneric p)
   intro x z ne
   have ge := size.ge.trans (card_le_card sub)
   have sx : star x = x := by ext; simp
-  have l := psd.2 x
+  have l := (Matrix.posSemidef_iff_dotProduct_mulVec.mp psd).2 x
   rw [sx] at l
   refine lt_of_le_of_ne l (fun eq => ne ?_)
-  have k := (psd.dotProduct_mulVec_zero_iff x).mp (by rw [sx]; exact eq.symm)
+  have k := (psd.dotProduct_mulVec_zero_iff (x := x)).mp (by rw [sx]; exact eq.symm)
   have a : AffineValues V p x := by
     rw [← affine_range,← s.kernel_eq hp ge r]
     exact LinearMap.mem_ker.mpr k
@@ -129,7 +134,7 @@ lemma Stress.positive_rank (s : Stress G V p M) (sub : W ⊆ V) (size : W.card =
     have b := pos _ h ne
     rw [e] at b
     exact ⟨b.le,fun z => (b.ne (by rw [z,dotProduct_zero])).elim⟩
-  refine ⟨⟨?_,fun x => by rw [show star x = x by ext; simp]; exact (split x).1⟩,?_⟩
+  refine ⟨Matrix.posSemidef_iff_dotProduct_mulVec.mpr ⟨?_,fun x => by rw [show star x = x by ext; simp]; exact (split x).1⟩,?_⟩
   · show Mᴴ = M
     rw [conjTranspose_eq_transpose_of_trivial,s.symm.eq]
   have eq : LinearMap.ker M.mulVecLin = LinearMap.range (affineMap V p) :=
@@ -138,7 +143,7 @@ lemma Stress.positive_rank (s : Stress G V p M) (sub : W ⊆ V) (size : W.card =
   have g : FullSpan V p := fun u c h => sp u c (fun i m => h i (sub m))
   have ge := size.ge.trans (card_le_card sub)
   have d := M.mulVecLin.finrank_range_add_finrank_ker
-  rw [eq,← Matrix.rank,LinearMap.finrank_range_of_inj (g.inj (card_pos.mp (by omega)))] at d
+  rw [eq,Matrix.finrank_range_mulVecLin,LinearMap.finrank_range_of_inj (g.inj (card_pos.mp (by omega)))] at d
   have le := card_le_univ V
   rw [Fintype.card_fin] at le
   simp only [AffParams,Point,Module.finrank_prod,Module.finrank_pi,Module.finrank_self,

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.DualRank
+module
+
+public import Rigidity.Euclidean3.Geometry.DualRank
+
+@[expose] public section
 
 /-! A set of at most three bars at a new vertex contributes its full
 cardinality to the rank, even above an arbitrary graph on the old vertices. -/
@@ -17,7 +21,7 @@ lemma triangle_extension (size : 5 ≤ V.card) (hv : v ∈ V) (ys : Y ⊆ V.eras
   let X := insert v Y
   let P := pairs W ∪ pairs X
   have ws : W ⊆ V := erase_subset _ _
-  have out : v ∉ W := not_mem_erase _ _
+  have out : v ∉ W := notMem_erase _ _
   have wn : W.card = V.card - 1 := card_erase_of_mem hv
   have no : v ∉ Y := fun m => out (ys m)
   have xn : X.card = 4 := by simp [X,no,yn]

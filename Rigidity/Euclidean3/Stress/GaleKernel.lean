@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.GaleRank
+module
+
+public import Rigidity.Euclidean3.Stress.GaleRank
+
+@[expose] public section
 
 /-! Lift the four coordinate columns through a polynomial family of
 Gale matrices. Normalization rescales the stress by a congruence. -/

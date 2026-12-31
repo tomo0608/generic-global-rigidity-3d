@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Deform
+module
+
+public import Rigidity.Euclidean3.Geometry.Deform
+
+@[expose] public section
 
 /-! Vary the scalar product, inserting one vector at a time.
 The previous non-neighbours give a full-row-rank system at zero. -/
@@ -42,7 +46,7 @@ lemma extend_rows (s : Stress G V p M) (hp : AlgebraicGeneric p)
       change (Z * J).map (ev 0) (f j) k = _
       rw [Matrix.map_mul]
       change (Z.map (ev 0) * J.map (ev 0)) (f j) k = (B * J.map (ev 0)) (f j) k
-      rw [mul_apply,mul_apply]
+      rw [Matrix.mul_apply,Matrix.mul_apply]
       exact sum_congr rfl fun l _ => congrArg (· * J.map (ev 0) l k)
         (congrFun (hz _ (us j.property)) l)
     have sur : ∃ R : Matrix κ U ℝ, A.map (ev 0) * R = 1 := by
@@ -69,7 +73,7 @@ lemma extend_rows (s : Stress G V p M) (hp : AlgebraicGeneric p)
       rw [ti]
       have row : (T * J) j = (Z * J) j := by
         funext k
-        simp only [mul_apply,ts _ h]
+        simp only [Matrix.mul_apply,ts _ h]
       rw [row]
       exact congrFun zero ⟨j,mem_filter.mpr ⟨h,na⟩⟩
     refine ⟨T,?_,?_,?_⟩
@@ -89,7 +93,7 @@ lemma extend_rows (s : Stress G V p M) (hp : AlgebraicGeneric p)
     change (T * J) j ⬝ᵥ T k = 0
     have row : (T * J) j = (Z * J) j := by
       funext l
-      simp only [mul_apply,ts _ a]
+      simp only [Matrix.mul_apply,ts _ a]
     rw [row,ts _ b]
     exact orth j a k b ne na
 

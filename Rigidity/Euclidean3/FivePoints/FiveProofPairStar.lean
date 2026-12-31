@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofGraftRigid
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofGraftRigid
+
+@[expose] public section
 
 /-! The star on S together with a fixed triangle retains at least
 two freedoms. The three edge values to a selected neighbour detect

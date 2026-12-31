@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofPlane
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofPlane
+
+@[expose] public section
 
 /-! Four low-rank evaluations of the pencil would all have the same
 two-dimensional image. The two-position injectivity lemma excludes
@@ -84,10 +88,10 @@ lemma two_drop (jt : Source.jt44) (hi : i ∈ U) {X : Finset (Fin n)}
   have ts : T ⊆ X := Subset.trans (erase_subset _ _) (erase_subset _ _)
   have tw : w ∉ T := fun h => out (ts h)
   have t4 (j) (hj : j ∈ X) (no : j ∉ T) : 4 ≤ (insert w (insert j T)).card := by
-    rw [card_insert_of_not_mem (show w ∉ insert j T by
-      simp [tw,show w ≠ j from fun eq => out (eq.symm ▸ hj)]),card_insert_of_not_mem no,tn]
-  have ta := t4 a ha (fun h => not_mem_erase _ _ (mem_erase.mp h).2)
-  have tb := t4 b hb (not_mem_erase _ _)
+    rw [card_insert_of_notMem (show w ∉ insert j T by
+      simp [tw,show w ≠ j from fun eq => out (eq.symm ▸ hj)]),card_insert_of_notMem no,tn]
+  have ta := t4 a ha (fun h => notMem_erase _ _ (mem_erase.mp h).2)
+  have tb := t4 b hb (notMem_erase _ _)
   obtain ⟨D,ds,z,k⟩ := finite_cut K₀ F₀ T
   have sum : (∑ j ∈ T, finrank ℝ ((K₀).map (F₀ j))) ≤ 4 := by
     exact le_trans (sum_le_sum (fun j hj => low j (ts hj))) (by simp [tn])
@@ -143,7 +147,7 @@ theorem impossible (jt : Source.jt44) : False := by
   have small : X.card ≤ 3 := by
     by_contra! h
     obtain ⟨T,sub,tn⟩ := exists_subset_card_eq (show 4 ≤ X.card from h)
-    exact c.no_four_drops jt hi tn (fun k => not_mem_erase _ _ (mem_filter.mp (sub k)).1)
+    exact c.no_four_drops jt hi tn (fun k => notMem_erase _ _ (mem_filter.mp (sub k)).1)
       (fun a ha => (mem_filter.mp (sub ha)).2)
   have eq (j) (hj : j ∈ U) : ((nbr G V j).erase w).filter (fun a => ¬ R a) = X :=
     eq_of_subset_of_card_le (filter_subset_filter _ (erase_subset_erase _ (filter_subset _ _)))
@@ -151,8 +155,8 @@ theorem impossible (jt : Source.jt44) : False := by
   have big := c.low_leaves jt hi hi
   change 3 ≤ (((nbr G V i).erase w).filter fun a => ¬ R a).card at big
   rw [eq _ hi] at big
-  have out : w ∉ X := fun k => not_mem_erase _ _ (mem_filter.mp k).1
-  apply c.no_four jt (B := insert w X) (by rw [card_insert_of_not_mem out]; omega)
+  have out : w ∉ X := fun k => notMem_erase _ _ (mem_filter.mp k).1
+  apply c.no_four jt (B := insert w X) (by rw [card_insert_of_notMem out]; omega)
   intro j hj
   refine insert_subset (c.stars j hj).hw ?_
   rw [← eq _ hj]

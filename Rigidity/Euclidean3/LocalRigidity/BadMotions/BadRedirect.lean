@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadType
-import Rigidity.Euclidean3.FivePoints.FiveProofSpace
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadType
+public import Rigidity.Euclidean3.FivePoints.FiveProofSpace
+
+@[expose] public section
 
 /-! Secondary maximization for JT Claim 6.5. Rerouting a star towards
 the marked vertices preserves the edge count. -/
@@ -47,7 +51,7 @@ lemma redirect_nbr (G : Graph n) (sub : S ⊆ V) (out : v ∉ S) :
   constructor
   · intro h
     rcases (mem_filter.mp h).2 with e|e
-    · exact False.elim (not_mem_erase _ _ e.1)
+    · exact False.elim (notMem_erase _ _ e.1)
     rcases ((SimpleGraph.fromRel_adj _ _ _).mp e).2 with g|g
     · exact g.2
     exact False.elim (out g.2)

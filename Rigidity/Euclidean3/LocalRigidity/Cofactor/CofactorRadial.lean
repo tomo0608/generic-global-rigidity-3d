@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorWidth
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorWidth
+
+@[expose] public section
 
 /-! Up to three spokes are independent, even in ambient sets of
 order below five. We complete the row matrix with constant rows. -/
@@ -111,7 +115,7 @@ lemma clique_full (big : 3 ≤ S.card) : cofactorRank (pairs S) + 6 = 3 * S.card
   | empty => simp
   | @insert v T no ih =>
     have a := rise no
-    rw [card_insert_of_not_mem no]
+    rw [card_insert_of_notMem no]
     constructor <;> omega
 
 end Rigidity.E3.Cofactor

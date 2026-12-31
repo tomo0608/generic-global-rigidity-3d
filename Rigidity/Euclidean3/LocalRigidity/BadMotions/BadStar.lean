@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadCount
-import Rigidity.Euclidean3.FivePoints.FiveProofVariation
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadCount
+public import Rigidity.Euclidean3.FivePoints.FiveProofVariation
+
+@[expose] public section
 
 /-! JT Section 6. Variation of the centre gives the alternatives of JT
 Lemma 4.2 directly for the restriction to a degree-five neighbourhood. -/
@@ -112,7 +116,7 @@ lemma varied (m : Motion (restrict G V) p q) (x : Point 4) :
   obtain ⟨R,dq,dA,dM,da,dm,dv,dp,dr⟩ := two_rules s.hp v x q (L q) M
   let r := Function.update dq v 0
   have no : v ∉ (nbr G V v).erase w :=
-    fun h => not_mem_erase _ _ (nbr_subset (mem_erase.mp h).2)
+    fun h => notMem_erase _ _ (nbr_subset (mem_erase.mp h).2)
   have eq : L r = dA := fits_eq s.hp s.four.ge (s.fit r)
     (derivative_fits (s.fit q) no dp dr da)
   subst dA
@@ -170,7 +174,7 @@ lemma tangent_test (m : Motion (restrict G V) p q) (nz : residual p w L q ≠ 0)
     rw [eq,g w s.hw,sub_self]
   rw [map_sub,map_smul] at eq
   have a : L r = K + t • L q := sub_eq_iff_eq_add.mp eq
-  simp only [polar,a,transpose_add,transpose_smul,sk,add_mulVec,smul_mulVec_assoc,
+  simp only [polar,a,transpose_add,transpose_smul,sk,add_mulVec,smul_mulVec,
     neg_mulVec,smul_add]
   abel
 
@@ -267,11 +271,11 @@ lemma decompose (m : Motion (restrict G V) p q) (nt : ¬ TrivialOn S p q)
     exact s.fit _ i (mem_erase.mpr ⟨iw,hi⟩)
   refine ⟨K,t,sk,fit,?_⟩
   let T := (nbr G V v).filter fun i => t i ≠ 0
-  have no : v ∉ T := fun h => not_mem_erase _ _ (nbr_subset (mem_filter.mp h).1)
+  have no : v ∉ T := fun h => notMem_erase _ _ (nbr_subset (mem_filter.mp h).1)
   by_contra! large
   change 2 < T.card at large
   apply nz
-  apply orthogonal_four s.hp (show 4 ≤ (insert v T).card by rw [card_insert_of_not_mem no]; omega)
+  apply orthogonal_four s.hp (show 4 ≤ (insert v T).card by rw [card_insert_of_notMem no]; omega)
   intro i hi
   rcases mem_insert.mp hi with rfl | a
   · exact (s.zero_tests m).1

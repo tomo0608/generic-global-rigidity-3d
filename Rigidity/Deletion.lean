@@ -1,4 +1,8 @@
-import Rigidity.Three
+module
+
+public import Rigidity.Three
+
+@[expose] public section
 
 open SimpleGraph
 open scoped Classical
@@ -67,7 +71,8 @@ theorem compact_pinned {d : ℕ} (hp : 1 < p) (hc : G.Connected)
     IsCompact {y : Config n d | Equivalent G p x y ∧ y o = x o} := by
   let S := {y : Config n d | Equivalent G p x y ∧ y o = x o}
   have closed : IsClosed S := by
-    apply IsClosed.inter _ (isClosed_eq (continuous_apply _) continuous_const)
+    change IsClosed ({y | Equivalent G p x y} ∩ {y : Config n d | y o = x o})
+    refine IsClosed.inter ?_ (isClosed_eq (continuous_apply o) continuous_const)
     change IsClosed {y : Config n d | ∀ i j, G.Adj i j → measureP p (x i) (x j) = measureP p (y i) (y j)}
     simp only [Set.setOf_forall]
     apply isClosed_iInter
@@ -78,7 +83,7 @@ theorem compact_pinned {d : ℕ} (hp : 1 < p) (hc : G.Connected)
     intro _
     apply isClosed_eq continuous_const
     unfold measureP
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro k _
     apply Continuous.rpow_const _ (fun _ => .inr (by linarith))
     fun_prop

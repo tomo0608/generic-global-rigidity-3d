@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.OrbitReflect
+module
+
+public import Rigidity.Euclidean3.Stress.OrbitReflect
+
+@[expose] public section
 
 /-! A triangular gauge. Strict pivots characterize the open patch.
 The weak inequalities give a closed set meeting every orbit, including
@@ -106,7 +110,7 @@ theorem transverse (g : gauge a b p = 0) (pos : positive a b c p)
   have e (i j) : Q j i = -Q i j := congrFun (congrFun sk i) j
   have diag (i) : Q i i = 0 := by linarith only [e i i]
   ext i j
-  rw [zero_apply]
+  change Q i j = 0
   fin_cases i <;> fin_cases j <;> first
     | exact diag _
     | exact a10

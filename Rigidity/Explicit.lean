@@ -1,4 +1,9 @@
-import Rigidity.Conull
+module
+
+public import Rigidity.Conull
+
+@[expose] public section
+
 open Filter Topology Function
 open scoped Classical
 noncomputable section

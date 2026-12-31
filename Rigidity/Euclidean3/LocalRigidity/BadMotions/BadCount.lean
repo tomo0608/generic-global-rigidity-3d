@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadInside
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadInside
+
+@[expose] public section
 
 /-! JT Proposition 5.10. Charging external vertices of degree five
 isolates a short list of local obstructions. -/
@@ -36,7 +40,7 @@ theorem degree_limit (sub : S ⊆ V) (sz : S.card = 5)
         obtain ⟨s,g⟩ := mem_filter.mp hj
         exact mem_filter.mpr ⟨mem_filter.mpr ⟨sub s,g⟩,fun h => h.2.1 s⟩
       have lim := card_le_card l
-      have plus := filter_card_add_filter_neg_card_eq_card (s := nbr G V i) P
+      have plus := card_filter_add_card_filter_not (s := nbr G V i) P
       unfold P at plus lim
       omega
     have d := degree i hi ins
@@ -69,7 +73,7 @@ theorem degree_limit (sub : S ⊆ V) (sz : S.card = 5)
         have x := degree j (mem_filter.mp mem).1 bad.1
         have lt := bad.2
         exact mem_filter.mpr ⟨mem,bad.1,by omega⟩
-      have z := filter_card_add_filter_neg_card_eq_card (s := nbr G V i) (Pays G V S)
+      have z := card_filter_add_card_filter_not (s := nbr G V i) (Pays G V S)
       rw [income]; omega
     omega
   have sum := sum_le_sum localBound

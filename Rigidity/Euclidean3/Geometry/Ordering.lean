@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Basic
+module
+
+public import Rigidity.Euclidean3.Geometry.Basic
+
+@[expose] public section
 
 /-! Ordering a finite graph with prescribed possible extrema. A set of
 terminals suffices iff it meets every nonempty region with at most one
@@ -16,8 +20,8 @@ lemma Hits.mono (h : Hits R x A) (s : A ⊆ B) : Hits R x B :=
   let ⟨y,m,e⟩ := h; ⟨y,s m,e⟩
 
 inductive Order (R : α → α → Prop) (T : Finset α) : Finset α → Finset α → Finset α → Prop
-  | nil (A B) : Order R T A ∅ B
-  | cons {x A S B} : x ∉ S → (x ∈ T ∨ Hits R x A ∧ Hits R x (S ∪ B)) →
+  | nil (A B : Finset α) : Order R T A ∅ B
+  | cons {x : α} {A S B : Finset α} : x ∉ S → (x ∈ T ∨ Hits R x A ∧ Hits R x (S ∪ B)) →
       Order R T (insert x A) S B → Order R T A (insert x S) B
 
 lemma Order.mono (o : Order R T A S B) {L H} (l : A ⊆ L) (h : B ⊆ H) : Order R T L S H := by
@@ -91,7 +95,7 @@ lemma Order.extend (o : Order R T A S B) (sym : Symmetric R) (con : Linked R C)
     obtain ⟨out,d⟩ := disjoint_insert_left.mp dis
     rw [filter_insert] at two
     by_cases h : Hits R x C
-    · rw [if_pos h,card_insert_of_not_mem (by simp [no])] at two
+    · rw [if_pos h,card_insert_of_notMem (by simp [no])] at two
       obtain ⟨y,hy⟩ := card_pos.mp (show 0 < (S.filter fun i => Hits R i C).card by omega)
       obtain ⟨ys,z,zc,yz⟩ := mem_filter.mp hy
       obtain ⟨i,ic,xi⟩ := h

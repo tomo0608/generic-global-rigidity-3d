@@ -1,4 +1,9 @@
-import Rigidity.Deletion
+module
+
+public import Rigidity.Deletion
+
+@[expose] public section
+
 open Function
 open scoped Classical
 noncomputable section

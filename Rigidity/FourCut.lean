@@ -1,4 +1,9 @@
-import Rigidity.FourSmall
+module
+
+public import Rigidity.FourSmall
+
+@[expose] public section
+
 open Function Matrix Finset SimpleGraph MvPolynomial
 open scoped Classical
 noncomputable section
@@ -119,8 +124,8 @@ lemma small_solvable [NeZero d] (hm : 2 ≤ m) (hx : AlgebraicGeneric x)
     (S : Finset (Fin n)) (le : S.card ≤ 2*d) : Solvable G ((m:ℝ)+1) x S := by
   let H : Graph n := {
     Adj := fun i j => G.Adj i j ∧ i ∈ S ∧ j ∈ S
-    symm := by rintro i j ⟨a,b,c⟩; exact ⟨a.symm,c,b⟩
-    loopless := by rintro i ⟨a,_⟩; exact a.ne rfl }
+    symm := by constructor; rintro i j ⟨a,b,c⟩; exact ⟨a.symm,c,b⟩
+    loopless := by constructor; rintro i ⟨a,_⟩; exact a.ne rfl }
   obtain ⟨y,hy⟩ := small_witness hm (signs H m x) S le (fun e => e.property.2.2)
   intro r
   obtain ⟨u,hu⟩ := fullRows_iff_surjective.mp (generic_independent_of_witness m hx y hy)
@@ -192,7 +197,7 @@ theorem split_all [NeZero d] [NeZero n] (hp : 1 < p) (hne : p ≠ 2)
       generic_local_nonint hp hs hx⟩
   · have hm : 2 ≤ m := by
       by_contra! lt
-      interval_cases m <;> norm_num at hp hne
+      interval_cases m <;> (first | (norm_num at hp; done) | norm_num at hne)
     have ind := split_independent hm ha h
     have iff : InfRigid G ((m:ℝ)+1) x ↔ Packs G d := by
       refine ⟨InfRigid.packs,?_⟩

@@ -1,5 +1,10 @@
-import Rigidity.Euclidean3.Stress.CGT
-import Rigidity.Euclidean3.FivePoints.FiveProofJets
+module
+
+public import Rigidity.FiniteExtrema
+public import Rigidity.Euclidean3.Stress.CGT
+public import Rigidity.Euclidean3.FivePoints.FiveProofJets
+
+@[expose] public section
 
 /-! Use free entries of the stress as independent parameters alongside
 the vertex coordinates. Differentiation may prescribe both sets. -/
@@ -14,7 +19,7 @@ lemma coordinates {ι : Type} [Fintype ι] (T : Submodule ℝ (ι → ℝ))
     ∃ S : Finset ι, base ⊆ S ∧ (∀ y : ι → ℝ, ∃ x ∈ T, ∀ i ∈ S, x i = y i) ∧
       ∀ x ∈ T, (∀ i ∈ S, x i = 0) → x = 0 := by
   let good := {S : Finset ι | base ⊆ S ∧ ∀ y : ι → ℝ, ∃ x ∈ T, ∀ i ∈ S, x i = y i}
-  obtain ⟨S,⟨bs,sur⟩,max⟩ := Set.Finite.exists_maximal_wrt id good (Set.toFinite good)
+  obtain ⟨S,⟨bs,sur⟩,max⟩ := Rigidity.maximal_in good (Set.toFinite good)
     ⟨base,Subset.refl _,hit⟩
   refine ⟨S,bs,sur,fun x hx z => ?_⟩
   funext j

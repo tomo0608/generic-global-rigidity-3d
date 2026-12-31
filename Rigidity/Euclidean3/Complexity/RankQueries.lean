@@ -1,7 +1,11 @@
-import Rigidity.Euclidean3.Elimination.SmallGlobal
-import Rigidity.Euclidean3.Stress.StressNecessity
-import Rigidity.Euclidean3.Stress.K55
-import Rigidity.Euclidean3.Stress.Hendrickson
+module
+
+public import Rigidity.Euclidean3.Elimination.SmallGlobal
+public import Rigidity.Euclidean3.Stress.StressNecessity
+public import Rigidity.Euclidean3.Stress.K55
+public import Rigidity.Euclidean3.Stress.Hendrickson
+
+@[expose] public section
 
 /-! Section 10. A deterministic decision tree over the ordinary rank
 oracle on graphs with n labels. Each nonterminal round asks for one rank,

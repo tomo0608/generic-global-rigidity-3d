@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorRank
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorRank
+
+@[expose] public section
 
 /-! The rank axioms for the actual planar cofactor matrix. -/
 noncomputable section

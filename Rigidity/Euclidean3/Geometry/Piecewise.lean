@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.Paste
+module
+
+public import Rigidity.Euclidean3.Covers.Paste
+
+@[expose] public section
 
 /-! Count the independent affine restrictions by codimension. Inactive
 labels contribute equally to both dimensions and cancel. -/

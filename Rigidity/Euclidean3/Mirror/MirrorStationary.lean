@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorCut
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorCut
+
+@[expose] public section
 
 /-! Section 8. The stationary two-plane condition implies mirror exclusion.
 Only derivatives in rank-one symmetric directions are needed. -/

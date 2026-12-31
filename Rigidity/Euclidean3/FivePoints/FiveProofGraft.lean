@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofAcross
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTriangle
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofAcross
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTriangle
+
+@[expose] public section
 
 /-! Auxiliary stars on unused labels and a pinned version of the
 exclusion of type B. -/

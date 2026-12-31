@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorDebt
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorDebt
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
+
+@[expose] public section
 
 /-! Enlarge an edge set until it spans together with the marked
 clique while preserving the rank increase of that clique. Keep the
@@ -54,12 +58,12 @@ lemma grow (fs : F ⊆ pairs V) (ss : S ⊆ V) :
     have a := rank_inc (subset_insert e _) (insert_subset he ps)
     have b := mc.rank_step (insert_subset he ds) (subset_insert e D)
     have card := card_sdiff_add_card_eq_card (subset_insert e D)
-    rw [card_insert_of_not_mem out] at card
+    rw [card_insert_of_notMem out] at card
     have c := gap ds (insert_subset he ds) (subset_insert e D) ss
     rw [insert_union] at c
     have bad := h (insert e D) (mem_filter.mpr ⟨mem_powerset.mpr (insert_subset he ds),
       Subset.trans cd (subset_insert _ _),by rw [insert_union]; omega⟩)
-    rw [card_insert_of_not_mem out] at bad
+    rw [card_insert_of_notMem out] at bad
     omega
   have a := rank_inc cl (filter_subset _ _)
   rw [mc.closure_rank ps] at a
@@ -78,7 +82,7 @@ lemma through (fs : F ⊆ pairs V) (ds : D ⊆ F) (di : cofactorRank D = D.card)
     refine mem_filter.mpr ⟨fs hx,?_⟩
     by_contra diff
     have out : x ∉ B := fun k => diff (congrArg cofactorRank (insert_eq_of_mem k))
-    have size := card_insert_of_not_mem out
+    have size := card_insert_of_notMem out
     have lo := rank_inc (subset_insert x B) (insert_subset (fs hx) bs)
     have hi := rank_bound (insert x B)
     have k := maximal (insert x B) (mem_filter.mpr
@@ -123,7 +127,7 @@ lemma spokes (fs : F ⊆ pairs V) (ss : S ⊆ V) (sz : S.card = 5) (ho : o ∈ S
   have b := pairs_twice (S.erase o)
   rw [sz] at a
   rw [card_erase_of_mem ho,sz] at b
-  rw [eq,card_sdiff (pairs_mono (erase_subset _ _))]
+  rw [eq,card_sdiff_of_subset (pairs_mono (erase_subset _ _))]
   omega
 
 lemma prepare (fs : F ⊆ pairs V) (ss : S ⊆ V) (sz : S.card = 5) (ho : o ∈ S)

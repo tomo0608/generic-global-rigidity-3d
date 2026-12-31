@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorFrame
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorFrame
+
+@[expose] public section
 
 /-! Crossing of two lines through four generic points. Clearing the
 intersection denominator gives a polynomial certificate that also tests
@@ -62,8 +66,6 @@ lemma good (hp : AlgebraicGeneric p) (i j k l m : Fin n)
   have z := ev x
   rw [bad,map_zero,xi,xj,xk,xl,xm] at z
   norm_num [cert,Matrix.det_fin_three,area,rows3] at z
-  change (4:ℝ) = 0 ∨ (-4:ℝ) = 0 ∨ (-4:ℝ) = 0 at z
-  norm_num at z
 
 lemma relation (u v r : Point 2) :
     area r v • u - area r u • v = area u v • r := by

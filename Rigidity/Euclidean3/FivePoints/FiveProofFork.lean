@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofPairStar
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofPairStar
+
+@[expose] public section
 
 /-! The last type-B obstruction. A fixed triangle determines a normal
 direction. If its pairing with the difference of the two selected
@@ -37,7 +41,7 @@ include f
 
 lemma normal : ∃ x : Point 4, (∀ i ∈ D, p i ⬝ᵥ x = 0) ∧ p b ⬝ᵥ x = 1 ∧ p z ⬝ᵥ x ≠ 0 := by
   obtain ⟨L,h⟩ := interpolation f.hp (show (insert b D).card = 4 by
-    rw [card_insert_of_not_mem f.bd,f.size])
+    rw [card_insert_of_notMem f.bd,f.size])
   let q : Config n 4 := fun i => if i = b then Pi.single 0 1 else 0
   let x := L q 0
   have t (i) (hi : i ∈ D) : p i ⬝ᵥ x = 0 := by
@@ -52,7 +56,7 @@ lemma normal : ∃ x : Point 4, (∀ i ∈ D, p i ⬝ᵥ x = 0) ∧ p b ⬝ᵥ x
     simp [q]
   refine ⟨x,t,e,fun g => ?_⟩
   have u : x = 0 := orthogonal_four f.hp (show 4 ≤ (insert z D).card by
-    rw [card_insert_of_not_mem f.zd,f.size]) _ (fun i hi =>
+    rw [card_insert_of_notMem f.zd,f.size]) _ (fun i hi =>
       (mem_insert.mp hi).elim (fun k => k.symm ▸ g) (t i))
   rw [u,dotProduct_zero] at e
   exact zero_ne_one e
@@ -73,7 +77,7 @@ lemma identity (a b : Fin n) (ρ : ℝ) (m : Motion G p q) :
 lemma perpendicular (x : Point 4) (h : ∀ i ∈ D, p i ⬝ᵥ x = 0) (e : p b ⬝ᵥ x = 1)
     (y : Point 4) (k : ∀ i ∈ D, p i ⬝ᵥ y = 0) : y = (p b ⬝ᵥ y) • x := by
   apply sub_eq_zero.mp
-  apply orthogonal_four f.hp (show 4 ≤ (insert b D).card by rw [card_insert_of_not_mem f.bd,f.size])
+  apply orthogonal_four f.hp (show 4 ≤ (insert b D).card by rw [card_insert_of_notMem f.bd,f.size])
   intro i hi
   rw [dotProduct_sub,dotProduct_smul,smul_eq_mul]
   rcases mem_insert.mp hi with g|g

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadFreedom
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadFreedom
+
+@[expose] public section
 
 /-! Exclusion of two external neighbours of degree six. The three
 remaining neighbours and two active labels give the pinned obstruction. -/
@@ -72,7 +76,7 @@ lemma kill (ne : v ≠ w) {t : Fin n → ℝ} (k : ∀ j ∈ B₂, ∀ q ∈ W�
     (mul_eq_zero.mp ((d.common_rate e ne hj (k j hj) mq hi).symm.trans (z _ hi))).resolve_left nz
   have b : Pinned B₂ r := by
     intro c hc
-    apply orthogonal_four d.k.hp (show 4 ≤ (insert c D₀).card by rw [card_insert_of_not_mem
+    apply orthogonal_four d.k.hp (show 4 ≤ (insert c D₀).card by rw [card_insert_of_notMem
       (e.away (v := v) hc),dc]) _
     intro i hi
     rcases mem_insert.mp hi with rfl | h
@@ -99,7 +103,7 @@ theorem impossible (ne : v ≠ w) : False := by
     rw [d.common_rate e ne hj (k _ hj) mq hc,d.common_rate e ne hi (k _ hi) mq hc,
       ← mul_assoc,div_mul_cancel₀ _ ni]
   have sz := d.three_less e ne
-  exact trap.impossible d.s.toMinimal (not_mem_erase w _) (by omega)
+  exact trap.impossible d.s.toMinimal (notMem_erase w _) (by omega)
 
 end Six
 end Rigidity.E3.Bad

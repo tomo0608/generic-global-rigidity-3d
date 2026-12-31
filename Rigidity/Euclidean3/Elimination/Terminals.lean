@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Ordering
+module
+
+public import Rigidity.Euclidean3.Geometry.Ordering
+
+@[expose] public section
 
 /-! Minimal sets of allowable endpoints. Two overlapping private regions
 with boundary at most one must have an isolated union. Charge them together. -/
@@ -85,7 +89,7 @@ lemma cut_off (sym : Symmetric R) (cl : Boundary R U D = ∅)
   intro x m
   obtain ⟨k,y,v,e⟩ := mem_filter.mp m
   obtain ⟨yu,yn⟩ := mem_sdiff.mp v
-  have nx : x ∉ D := fun xd => Finset.not_mem_empty y (cl ▸
+  have nx : x ∉ D := fun xd => Finset.notMem_empty y (cl ▸
     (show y ∈ Boundary R U D from mem_filter.mpr ⟨mem_sdiff.mpr ⟨cs yu,yn⟩,x,xd,sym e⟩))
   obtain ⟨xu,out⟩ := mem_sdiff.mp k
   exact mem_filter.mpr ⟨mem_sdiff.mpr ⟨xu,fun xc => out (mem_sdiff.mpr ⟨xc,nx⟩)⟩,y,yu,e⟩

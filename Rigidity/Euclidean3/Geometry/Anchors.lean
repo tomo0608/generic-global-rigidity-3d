@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Elimination.Criteria
-import Rigidity.FourGeneric
+module
+
+public import Rigidity.Euclidean3.Elimination.Criteria
+public import Rigidity.FourGeneric
+
+@[expose] public section
 
 /-! A common generic placement attains the maximum for every active graph.
 Four generic anchors determine a point, including for nongeneric competitors. -/
@@ -18,7 +22,8 @@ lemma at_generic (hp : AlgebraicGeneric p) (q : Config n 3) (G : Graph n) :
     apply Four.generic_independent_of_witness 1 hp q
     unfold IndependentAt at ind
     rw [Four.weights_integer] at ind
-    simpa [Four.signs] using ind
+    have eq : Four.signs H 1 q = Four.signs H 1 p := by funext i; simp [Four.signs]
+    rwa [eq] at ind
   calc
     _ ≤ rowRank H 2 q := rank_mono_spans sp
     _ = rowRank H 2 p := (rank_independent ind).trans (rank_independent ip).symm

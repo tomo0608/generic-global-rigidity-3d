@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadGeneric
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadGeneric
+
+@[expose] public section
 
 /-! Polarization at one regular direction removes the quadratic
 remainder on all motions. -/
@@ -93,7 +97,7 @@ lemma high_zero (high : d.Good w (p i)) (t : ℝ)
 
 omit g in
 lemma lowY : 3 ≤ ((Y₁).filter fun i => ¬ d.Good w (p i)).card := by
-  have count := filter_card_add_filter_neg_card_eq_card (s := Y₁) (fun i => d.Good w (p i))
+  have count := card_filter_add_card_filter_not (s := Y₁) (fun i => d.Good w (p i))
   rw [d.s.four] at count
   by_contra! small
   obtain ⟨i,hi,j,hj,ne⟩ := one_lt_card.mp
@@ -116,7 +120,7 @@ lemma lowY : 3 ≤ ((Y₁).filter fun i => ¬ d.Good w (p i)).card := by
 
 omit g in
 lemma lowB : 2 ≤ ((B₁).filter fun i => ¬ d.Good w (p i)).card := by
-  have count := filter_card_add_filter_neg_card_eq_card (s := B₁) (fun i => d.Good w (p i))
+  have count := card_filter_add_card_filter_not (s := B₁) (fun i => d.Good w (p i))
   rw [d.hx.size] at count
   by_contra! small
   have e : f.coef d.X f.z = 0 := by

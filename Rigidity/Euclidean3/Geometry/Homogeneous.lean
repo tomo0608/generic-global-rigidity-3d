@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Motions
+module
+
+public import Rigidity.Euclidean3.Geometry.Motions
+
+@[expose] public section
 
 /-! Generic interpolation and skew forms for the spherical model of JT. -/
 noncomputable section
@@ -72,7 +76,8 @@ lemma skew_of_quadratic {A : Mat4} (h : ∀ y, quadratic A y = 0) : Aᵀ = -A :=
   ext i j
   have z := b (Pi.single i 1) (Pi.single j 1)
   simp only [mulVec_single_one,single_dotProduct,one_mul,transpose_apply] at z
-  rw [transpose_apply,neg_apply]
+  change A j i = -A i j
+  change A i j + A j i = 0 at z
   linarith
 
 lemma skew_pair {K : Mat4} (sk : Kᵀ = -K) (x y : Point 4) :
@@ -87,7 +92,7 @@ lemma skew_pinned {K : Mat4} (sk : Kᵀ = -K) (hp : AlgebraicGeneric p) (size : 
     (pin : ∀ j ∈ Y, K *ᵥ p j = 0) (i : Fin n) : K *ᵥ p i = 0 := by
   by_cases hi : i ∈ Y
   · exact pin _ hi
-  apply orthogonal_four hp (show 4 ≤ (insert i Y).card by rw [card_insert_of_not_mem hi,size]) _
+  apply orthogonal_four hp (show 4 ≤ (insert i Y).card by rw [card_insert_of_notMem hi,size]) _
   intro j hj
   rcases mem_insert.mp hj with rfl | mem
   · exact skew_diag sk _

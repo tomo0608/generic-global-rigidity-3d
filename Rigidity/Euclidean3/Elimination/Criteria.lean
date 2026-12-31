@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Congruence
+module
+
+public import Rigidity.Euclidean3.Geometry.Congruence
+
+@[expose] public section
 
 /-! Statements use concrete geometry and graph operations. The section 10
 reduction below takes its named geometric and counting inputs explicitly. -/

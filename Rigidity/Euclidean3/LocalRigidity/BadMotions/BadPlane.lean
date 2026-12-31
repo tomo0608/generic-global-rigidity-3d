@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadMixed
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadMixed
+
+@[expose] public section
 
 /-! Simultaneous vanishing at two external labels forces a trivial
 motion. A quadric vanishing on a hyperplane and four generic points

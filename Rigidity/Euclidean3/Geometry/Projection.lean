@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.PinnedKernel
+module
+
+public import Rigidity.Euclidean3.Stress.PinnedKernel
+
+@[expose] public section
 
 /-! Select independent measured coordinates, retaining the sum of
 all squared lengths as a coordinate to make level sets bounded. -/

@@ -1,6 +1,10 @@
-import Rigidity.Euclidean3.Covers.Flat
-import Rigidity.Euclidean3.Elimination.Freedom
-import Rigidity.Euclidean3.Covers.NoBlocks
+module
+
+public import Rigidity.Euclidean3.Covers.Flat
+public import Rigidity.Euclidean3.Elimination.Freedom
+public import Rigidity.Euclidean3.Covers.NoBlocks
+
+@[expose] public section
 
 /-! Extract a minimal dependent set through any edge whose removal
 preserves rank. The rank is one less than its size. -/
@@ -22,7 +26,7 @@ lemma circuit_core (fs : F ⊆ pairs V) (he : e ∈ F)
   have dep : insert e B ∈ T := by
     have h := rank_inc s fs
     apply mem_filter.mpr
-    rw [card_insert_of_not_mem out]
+    rw [card_insert_of_notMem out]
     exact ⟨mem_powerset.mpr (Subset.refl _),by omega⟩
   obtain ⟨C,mc,minC⟩ := exists_min_image T card ⟨_,dep⟩
   obtain ⟨sub,lt⟩ := mem_filter.mp mc

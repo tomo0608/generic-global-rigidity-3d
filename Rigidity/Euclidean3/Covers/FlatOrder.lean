@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Covers.FlatMotion
+module
+
+public import Rigidity.Euclidean3.Covers.FlatMotion
+
+@[expose] public section
 
 /-! Localized version of the split-vertex ordering argument. At most three
 boundary vertices and one distinguished interior vertex are charged in

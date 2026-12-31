@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorGeneric
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorGeneric
+
+@[expose] public section
 
 /-! For a real functional L, shear the velocities by t L in one
 spatial coordinate and transform points by the adjugate transpose.
@@ -57,8 +61,11 @@ lemma line_generic (hy : AlgebraicGeneric y) (L : Form) :
     ∃ t, t ≠ 0 ∧ scale L t ≠ 0 ∧ scale L (-t) ≠ 0 ∧
       AlgebraicGeneric (shear L t y) ∧ AlgebraicGeneric (shear L (-t) y) := by
   letI : Countable (Four.Poly n 4) := by
-    change Countable ((Four.Index n 4 →₀ ℕ) →₀ ℚ)
-    infer_instance
+    let encode : Four.Poly n 4 → ((Four.Index n 4 →₀ ℕ) →₀ ℚ) := fun P =>
+      ⟨P.support, fun m => P.coeff m, fun _ => MvPolynomial.mem_support_iff⟩
+    apply Function.Injective.countable (f := encode)
+    intro P Q eq
+    exact MvPolynomial.ext P Q fun m => DFunLike.congr_fun eq m
   let idx := {P : Four.Poly n 4 // P ≠ 0}
   let g (P : idx) (t : ℝ) := Four.evaluate (shear L t y) P.val * Four.evaluate (shear L (-t) y) P.val
   have an (P : idx) (t : ℝ) : AnalyticAt ℝ (g P) t := by
@@ -90,7 +97,8 @@ lemma line_generic (hy : AlgebraicGeneric y) (L : Form) :
     isOpen_ne_fun (continuous_iff_continuousAt.mpr fun x => (an P x).continuousAt) continuous_const
   let U := {s : ℝ | s ≠ 0 ∧ scale L s ≠ 0 ∧ scale L (-s) ≠ 0}
   have ou : IsOpen U := by
-    apply IsOpen.inter (isOpen_ne_fun continuous_id continuous_const)
+    change IsOpen ({s : ℝ | s ≠ 0} ∩ ({s | scale L s ≠ 0} ∩ {s | scale L (-s) ≠ 0}))
+    apply IsOpen.inter (isOpen_ne_fun continuous_id' continuous_const)
     exact IsOpen.inter (isOpen_ne_fun (by unfold scale; fun_prop) continuous_const)
       (isOpen_ne_fun (by unfold scale; fun_prop) continuous_const)
   have nu : U.Nonempty := by

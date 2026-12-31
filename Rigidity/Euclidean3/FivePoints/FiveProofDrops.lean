@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofProducts
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofProducts
+
+@[expose] public section
 
 /-! Five rank drops force a common line in the output. This
 contradicts independence of the two rows at the deleted vertex. -/
@@ -61,7 +65,7 @@ lemma coincide {T : Finset (Fin n)} (sz : T.card = 5)
   have all (q) (m : q ∈ D) (a) (out : a ∉ U)
       (H : Submodule ℝ (ℝ × ℝ)) (k : d.F w (p a) q ∈ H) (x : Point 4) :
       d.F w x q ∈ H := by
-    apply span (show 4 ≤ (insert a U).card by rw [card_insert_of_not_mem out,un]) d.k.hp _ x
+    apply span (show 4 ≤ (insert a U).card by rw [card_insert_of_notMem out,un]) d.k.hp _ x
     intro l hl
     rcases mem_insert.mp hl with rfl | h
     · exact k
@@ -69,7 +73,7 @@ lemma coincide {T : Finset (Fin n)} (sz : T.card = 5)
     exact H.zero_mem
   have tiny : D ⊓ LinearMap.ker (d.F w (p i)) ≤ C₁ := by
     intro q h
-    exact f.common (ds h.1) (all q h.1 i (fun t => not_mem_erase _ _ (mem_erase.mp t).2) ⊥ h.2)
+    exact f.common (ds h.1) (all q h.1 i (fun t => notMem_erase _ _ (mem_erase.mp t).2) ⊥ h.2)
   have eq : D.map (d.F w (p i)) = (W₁).map (d.F w (p i)) := by
     have l := Submodule.finrank_mono tiny
     have h := map_null D (d.F w (p i))
@@ -79,7 +83,7 @@ lemma coincide {T : Finset (Fin n)} (sz : T.card = 5)
     exact Submodule.eq_of_le_of_finrank_eq sub (le_antisymm (Submodule.finrank_mono sub) (by omega))
   rw [← eq]
   rintro _ ⟨q,h,rfl⟩
-  exact all q h j (not_mem_erase _ _) ((W₁).map (d.F w (p j))) ⟨q,ds h,rfl⟩ (p i)
+  exact all q h j (notMem_erase _ _) ((W₁).map (d.F w (p j))) ⟨q,ds h,rfl⟩ (p i)
 
 theorem impossible : False := by
   let Y := (Y₁).filter fun i => ¬ d.Good w (p i)

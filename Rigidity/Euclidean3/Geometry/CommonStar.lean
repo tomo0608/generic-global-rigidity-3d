@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Active
+module
+
+public import Rigidity.Euclidean3.Geometry.Active
+
+@[expose] public section
 
 /-! For a common four-set, every incident rate vector is affine on the
 neighbours. A nonradial rate vector therefore produces a constant one. -/
@@ -66,7 +70,7 @@ lemma affine_incident {a : Fin n → ℝ} (nz : ∀ i, a i ≠ 0)
     apply mul_left_cancel₀ (nz i)
     linear_combination k
   field_simp
-  linear_combination -(a v) * l
+  linear_combination -l
 
 theorem Bv.constant (b : Bv G V v) (s : OneStep G V v) (hp : AlgebraicGeneric p) :
     (1 : nbr G V v → ℝ) ∈ Star.space G V v p := by

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSecond
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadSecond
+
+@[expose] public section
 
 /-! Mixed derivative identities and the rank-drop test at a leaf. -/
 noncomputable section
@@ -98,7 +102,7 @@ lemma regular_pair (hi : i ∈ U) (hj : j ∈ U)
 lemma low_leaves (hi : i ∈ U) (hj : j ∈ U) :
     3 ≤ (((nbr G V j).erase w).filter fun a => ¬ Regular F G V S U p w L i a).card := by
   have th := c.stars j hj
-  have cnt := filter_card_add_filter_neg_card_eq_card (s := (nbr G V j).erase w)
+  have cnt := card_filter_add_card_filter_not (s := (nbr G V j).erase w)
     (Regular F G V S U p w L i)
   rw [th.four] at cnt
   by_contra! small

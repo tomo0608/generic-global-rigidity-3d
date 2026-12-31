@@ -1,4 +1,9 @@
-import Rigidity.Synthesis
+module
+
+public import Rigidity.Synthesis
+
+@[expose] public section
+
 open Filter Topology Function
 open scoped Classical
 noncomputable section
@@ -50,10 +55,10 @@ lemma all_strict (hp : 1 < p) :
     HasStrictFDerivAt (measurements G p) (derivAll G p x) x := by
   apply hasStrictFDerivAt_pi.mpr
   intro e
-  apply HasStrictFDerivAt.sum (u := Finset.univ) (A := fun k y => |diff y (e,k)|^p)
+  apply HasStrictFDerivAt.fun_sum (u := Finset.univ) (A := fun k y => |diff y (e,k)|^p)
   intro k _
   exact ((smooth_abs_power hp).contDiffAt.hasStrictDerivAt'
-    (deriv_abs_power hp (diff x (e,k))) le_rfl).comp_hasStrictFDerivAt x
+    (deriv_abs_power hp (diff x (e,k))) one_ne_zero).comp_hasStrictFDerivAt x
       (edgeCLM (e,k)).hasStrictFDerivAt
 
 lemma independent_open (hp : 1 < p) (h : IndependentAt G p x) :
@@ -64,7 +69,7 @@ lemma independent_open (hp : 1 < p) (h : IndependentAt G p x) :
     apply continuous_matrix
     intro e f
     simp only [test,Matrix.of_apply,rate]
-    apply continuous_finset_sum
+    apply continuous_finsetSum
     intro k _
     exact ((continuous_slopeP hp).comp (diff_cont (e,k))).mul continuous_const
   filter_upwards [ct.continuousAt.eventually_ne (x := x) (y := 0) hw] with y hy

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Elimination.Freedom
+module
+
+public import Rigidity.Euclidean3.Elimination.Freedom
+
+@[expose] public section
 
 /-! The grouped inequality following Theorem 17. The sum is taken over
 the realized freedoms at least three. All other multiplicities vanish. -/

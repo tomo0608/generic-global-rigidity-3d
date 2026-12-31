@@ -1,10 +1,14 @@
-import Rigidity.Geometry
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Analysis.Normed.Lp.PiLp
-import Mathlib.Analysis.Convex.SpecificFunctions.Pow
-import Mathlib.Analysis.MeanInequalitiesPow
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FinCases
+module
+
+public import Rigidity.Geometry
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 noncomputable section
 open Function Set Finset

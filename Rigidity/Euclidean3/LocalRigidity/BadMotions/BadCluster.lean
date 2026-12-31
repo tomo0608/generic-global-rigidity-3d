@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadOpen
-import Rigidity.Euclidean3.FivePoints.FiveProofSeven
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadOpen
+public import Rigidity.Euclidean3.FivePoints.FiveProofSeven
+
+@[expose] public section
 
 /-! Five external stars around a common vertex. Every star contributes
 a separate variation. Their interpolants cannot agree on a common

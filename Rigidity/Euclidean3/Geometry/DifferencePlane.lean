@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Vary
+module
+
+public import Rigidity.Euclidean3.Geometry.Vary
+
+@[expose] public section
 
 /-! A non-affine star forces a genuine plane of solutions. -/
 noncomputable section

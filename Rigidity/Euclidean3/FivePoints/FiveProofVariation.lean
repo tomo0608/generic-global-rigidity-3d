@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofResidual
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofResidual
+
+@[expose] public section
 
 /-! Varying the centre of an external five-star. The first derivatives
 of the two extension tests are dependent. On tangent directions the
@@ -31,7 +35,7 @@ lemma varied (m : Motion (restrict G V) p q) (x : Point 4) :
   obtain ⟨R,dq,dA,dM,da,dm,dv,dp,dr⟩ := two_rules s.hp v x q (L q) M
   let r := Function.update dq v 0
   have no : v ∉ (nbr G V v).erase w :=
-    fun h => not_mem_erase _ _ (nbr_subset (mem_erase.mp h).2)
+    fun h => notMem_erase _ _ (nbr_subset (mem_erase.mp h).2)
   have eq : L r = dA := fits_eq s.hp s.four.ge (s.fit r)
     (derivative_fits (s.fit q) no dp dr da)
   subst dA
@@ -89,7 +93,7 @@ lemma tangent_test (m : Motion (restrict G V) p q) (nz : residual p w L q ≠ 0)
     rw [eq,g w s.hw,sub_self]
   rw [map_sub,map_smul] at eq
   have a : L r = K + t • L q := sub_eq_iff_eq_add.mp eq
-  simp only [polar,a,transpose_add,transpose_smul,sk,add_mulVec,smul_mulVec_assoc,
+  simp only [polar,a,transpose_add,transpose_smul,sk,add_mulVec,smul_mulVec,
     neg_mulVec,smul_add]
   abel
 

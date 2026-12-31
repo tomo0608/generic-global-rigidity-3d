@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofFrame
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofFrame
+
+@[expose] public section
 
 /-! First and second variations of the remainder. The common
 coefficients of the two products are varied at the same time as the
@@ -44,7 +48,7 @@ lemma rem_change {R : Rule} {x C D : Point 4} (m : q ∈ W₁)
     intro i j
     have l := R.sub (R.sub (g.move t i j) (R.mul (t.da i) (c j)))
       (R.mul (t.db w f.hw i) (e j))
-    simp only [remForm,sub_apply,vecMulVec_apply]
+    simp only [remForm,Matrix.sub_apply,vecMulVec_apply]
     convert l using 1
     ring
   refine ⟨dt,?_⟩

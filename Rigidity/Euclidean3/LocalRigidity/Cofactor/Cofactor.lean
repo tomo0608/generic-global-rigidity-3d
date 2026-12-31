@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorClean
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorCompare
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorClean
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorCompare
+
+@[expose] public section
 
 /-! Rank equality for the polynomial cofactor representation. A
 dependent star either has a rigid quartet among its neighbours or
@@ -17,7 +21,7 @@ lemma short_star (hp : AlgebraicGeneric p) (fs : F ⊆ pairs (V.erase v))
     (dep : inc p N v (flex p F) < N.card) :
     (∃ T ⊆ N, T.card = 4 ∧ width p T (flex p F) = 0) ∨
       width p N (flex p F) + 3 < N.card := by
-  have nv : v ∉ N := fun h => (not_mem_erase v V) (ns h)
+  have nv : v ∉ N := fun h => (notMem_erase v V) (ns h)
   have low : min 3 N.card ≤ inc p N v (flex p F) :=
     radial hp nv (weak_plain hp fs nv (inc_le p N v (flex p F))).2.1
   have big : 4 ≤ N.card := by omega

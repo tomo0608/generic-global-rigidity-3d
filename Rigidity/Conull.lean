@@ -1,5 +1,9 @@
-import Rigidity.Tight
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import Rigidity.Tight
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+@[expose] public section
 
 open MeasureTheory Filter Topology Set Function
 open scoped Classical
@@ -136,7 +140,7 @@ lemma ae_independent (hp : 1 < p) (hs : ∀ z : ℤ, p ≠ (z : ℝ)) (hf : Fore
         apply continuous_matrix
         intro e j
         simp only [test,Matrix.of_apply,rate]
-        apply continuous_finset_sum
+        apply continuous_finsetSum
         intro k _
         exact ((continuous_slopeP hp).comp (diff_cont (e,k))).mul continuous_const
       have an (v : Config n d) (t : ℝ) (ht : a + t • v ∈ region s) :

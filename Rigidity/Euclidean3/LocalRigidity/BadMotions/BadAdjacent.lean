@@ -1,6 +1,10 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadOverlap
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadReduction
-import Rigidity.Euclidean3.FivePoints.FiveProofIndependent
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadOverlap
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadReduction
+public import Rigidity.Euclidean3.FivePoints.FiveProofIndependent
+
+@[expose] public section
 
 /-! JT Lemma 6.7. Two independent variations eliminate the mixed
 extension test. The argument also covers intersecting neighbourhoods. -/
@@ -117,9 +121,9 @@ lemma mixed_next (jv : j ≠ v)
     exact derivative_delete m dp d
   have ar : Pass F S p r := s.marked.diff s.out f dp d c
   have e : L r = dL := fits_eq s.hp s.four.ge (s.fit r)
-    (derivative_fits (s.fit q) (fun k => not_mem_erase _ _ (nbr_subset (mem_erase.mp k).2)) dp d a)
+    (derivative_fits (s.fit q) (fun k => notMem_erase _ _ (nbr_subset (mem_erase.mp k).2)) dp d a)
   have g : M r = dM := fits_eq s.hp u.four.ge (u.fit r)
-    (derivative_fits (u.fit q) (not_mem_erase _ _) dp d b)
+    (derivative_fits (u.fit q) (notMem_erase _ _) dp d b)
   subst dL dM
   have t := Rule.eqZero (R.add (Rule.dot dv (Rule.mv a (dp j jv)))
     (Rule.dot (dp j jv) (Rule.mv b dv))) z

@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorTangent
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorPattern
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorTangent
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorPattern
+
+@[expose] public section
 
 /-! The dimension of the space of rates visible on a subset of labels. -/
 noncomputable section

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.FivePoints.FiveProofDelete
+module
+
+public import Rigidity.Euclidean3.FivePoints.FiveProofDelete
+
+@[expose] public section
 
 /-! For an external vertex of degree at most four the extension test
 is a single quadratic equation. Two differentiations at that vertex
@@ -18,7 +22,7 @@ lemma affine_restore (out : v ∉ S) {x : Point 4}
 
 lemma quad_sub (A B : Mat4) (x : Point 4) (t : ℝ) :
     quadratic (A - t • B) x = quadratic A x - t * quadratic B x := by
-  rw [quadratic,sub_mulVec,smul_mulVec_assoc,dotProduct_sub,dotProduct_smul,smul_eq_mul]
+  rw [quadratic,sub_mulVec,smul_mulVec,dotProduct_sub,dotProduct_smul,smul_eq_mul]
   rfl
 
 lemma Minimal.vanish (hp : AlgebraicGeneric p) (c : Minimal G V S p) (hv : v ∈ V)
@@ -33,14 +37,14 @@ lemma Minimal.vanish (hp : AlgebraicGeneric p) (c : Minimal G V S p) (hv : v ∈
     rw [quad_sub,div_mul_cancel₀ _ nz,sub_self]
   have g : Fits B p (r - t • q) (L r - t • A) := by
     intro i hi
-    rw [Pi.sub_apply,Pi.smul_apply,h r i hi,f i hi,sub_mulVec,smul_mulVec_assoc]
+    rw [Pi.sub_apply,Pi.smul_apply,h r i hi,f i hi,sub_mulVec,smul_mulVec]
   obtain ⟨K,k⟩ := affine_restore out (c.aff.1 _ (extend (motion_sub m mr t) bs g z))
   obtain ⟨M,l⟩ := af
   apply bad
   refine ⟨K + t • M,fun i hi => ?_⟩
   have a := k i hi
   rw [Pi.sub_apply,Pi.smul_apply,l i hi] at a
-  rw [add_mulVec,smul_mulVec_assoc,← a,sub_add_cancel]
+  rw [add_mulVec,smul_mulVec,← a,sub_add_cancel]
 
 lemma two_rules (hp : AlgebraicGeneric p) (v : Fin n) (a : Point 4)
     (q : Config n 4) (A M : Mat4) :
@@ -105,7 +109,7 @@ theorem Minimal.outside (hp : AlgebraicGeneric p) (c : Minimal G V S p) (hv : v 
     rw [card_erase_of_mem hv]; omega
   obtain ⟨B,bs,bv,sz⟩ := exists_subsuperset_card_eq
     (show nbr G V v ⊆ V.erase v from nbr_subset) (by omega : _ ≤ 4) big
-  have no : v ∉ B := fun h => not_mem_erase _ _ (bv h)
+  have no : v ∉ B := fun h => notMem_erase _ _ (bv h)
   obtain ⟨L,fit⟩ := interpolation hp sz
   let H := G ⊔ SimpleGraph.fromRel (fun i j => i ∈ B ∧ j ∈ B)
   have incl (q) (m : Motion (restrict G V) p q) : Motion (restrict H (V.erase v)) p q := by

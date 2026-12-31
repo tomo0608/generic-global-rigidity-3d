@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadBest
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadBest
+
+@[expose] public section
 
 /-! JT Lemma 6.6(iv). The transverse variation transfers vanishing
 of any old pair to all motions passing the linear condition. -/

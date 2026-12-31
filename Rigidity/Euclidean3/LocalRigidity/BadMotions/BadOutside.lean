@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTest
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadTest
+
+@[expose] public section
 
 /-! JT Lemma 5.8. Outside the marked set the linear test is stable under
 two successive differentiations at the deleted vertex. -/
@@ -23,7 +27,7 @@ lemma Mark.vanish (hp : AlgebraicGeneric p) (k : Mark F G V S p) (hv : v ∈ V)
     rw [quad_sub,div_mul_cancel₀ _ nz,sub_self]
   have g : Fits B p (r - t • q) (L r - t • A) := by
     intro i hi
-    rw [Pi.sub_apply,Pi.smul_apply,h r i hi,f i hi,sub_mulVec,smul_mulVec_assoc]
+    rw [Pi.sub_apply,Pi.smul_apply,h r i hi,f i hi,sub_mulVec,smul_mulVec]
   exact bad (pass_back (k.restore out (k.holds _ (extend (motion_sub m mr t) bs g z))) af)
 
 lemma Mark.polar_zero (hp : AlgebraicGeneric p) (k : Mark F G V S p) (hv : v ∈ V)
@@ -71,7 +75,7 @@ theorem Minimal.outside (hp : AlgebraicGeneric p) (c : Minimal G V S p) (hv : v 
     rw [card_erase_of_mem hv]; omega
   obtain ⟨B,bs,bv,sz⟩ := exists_subsuperset_card_eq
     (show nbr G V v ⊆ V.erase v from nbr_subset) (by omega : _ ≤ 4) big
-  have no : v ∉ B := fun h => not_mem_erase _ _ (bv h)
+  have no : v ∉ B := fun h => notMem_erase _ _ (bv h)
   obtain ⟨L,fit⟩ := interpolation hp sz
   let H := G ⊔ SimpleGraph.fromRel (fun i j => i ∈ B ∧ j ∈ B)
   have incl (q) (m : Motion (restrict G V) p q) : Motion (restrict H (V.erase v)) p q := by

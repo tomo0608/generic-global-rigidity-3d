@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Complexity.LinearAlgebra.Cyclic
-import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
+module
+
+public import Rigidity.Euclidean3.Complexity.LinearAlgebra.Cyclic
+public import Rigidity.Euclidean3.LocalRigidity.Cofactor.CofactorMatroid
+
+@[expose] public section
 
 /-! Incidences at the five marked vertices after charging six
 incidences to every other vertex. -/
@@ -23,7 +27,6 @@ lemma marked_bound (sv : S ⊆ V) (sz : S.card = 5)
   rw [sum_const,smul_eq_mul] at deg
   have eq := sum_sdiff sv (f := fun i => (nbr G V i).card)
   rw [handshake] at eq
-  dsimp only at eq
   have c := card_sdiff_add_card_eq_card sv
   omega
 

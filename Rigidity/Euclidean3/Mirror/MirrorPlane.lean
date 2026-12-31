@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorDerivation
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorDerivation
+
+@[expose] public section
 
 /-! The distance-difference plane forces the nonconstant branch.
 We first show that an arbitrary equivalent realization has a

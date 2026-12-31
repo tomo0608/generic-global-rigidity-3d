@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.PairSets
+module
+
+public import Rigidity.Euclidean3.Geometry.PairSets
+
+@[expose] public section
 
 /-! The cover-to-geometry implication of Theorem 11 uses only rank
 submodularity, the five-point circuit and redundancy. -/
@@ -36,7 +40,7 @@ lemma SpecialCover.lower (d : SpecialCover G V v A L) (sz : (nbr G V v).card = 5
   have a := d.1
   have b := d.2.1
   have h := card_le_card a
-  rw [card_sdiff (show nbr G V v ⊆ V.erase v from nbr_subset),sz,b] at h
+  rw [card_sdiff_of_subset (show nbr G V v ⊆ V.erase v from nbr_subset),sz,b] at h
   omega
 
 theorem special_reverse (hc : Conn G V 4) (hr : RR G V) (hv : v ∈ V)

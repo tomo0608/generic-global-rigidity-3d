@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.PositiveStress
+module
+
+public import Rigidity.Euclidean3.Stress.PositiveStress
+
+@[expose] public section
 
 /-! At an algebraically independent argument every vector in the kernel
 of a rational polynomial matrix extends to a global continuous section.
@@ -63,13 +67,13 @@ lemma kernel_section (hp : AlgebraicGeneric p) (A : Matrix ι κ (Four.Poly n 3)
       ext i j
       by_cases e : i = j <;> simp [Matrix.one_apply,d,smul_eq_mul,e]
     unfold t T
-    rw [Matrix.map_sub _ (map_sub _),ld,Matrix.map_mul,sub_mulVec,smul_mulVec_assoc,
+    rw [Matrix.map_sub _ (map_sub _),ld,Matrix.map_mul,sub_mulVec,smul_mulVec,
       one_mulVec,← mulVec_mulVec,bx,mulVec_zero,sub_zero]
   refine ⟨fun q => d⁻¹ • (T.map (Four.evaluate q) *ᵥ x),?_,?_,?_⟩
   · have cont : Continuous (fun q : Config n 3 => T.map (Four.evaluate q)) :=
       continuous_matrix fun i j => continuous_iff_continuousAt.mpr fun q =>
         (Four.analytic_eval (T i j) q).continuousAt
-    exact continuous_const.smul (cont.matrix_mulVec continuous_const)
+    exact (continuous_const (y := d⁻¹)).smul (cont.matrix_mulVec continuous_const)
   · change d⁻¹ • (t *ᵥ x) = x
     rw [val,inv_smul_smul₀ nz]
   intro q

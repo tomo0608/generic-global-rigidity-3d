@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadStar
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.BadMotions.BadStar
+
+@[expose] public section
 
 /-! The ratio on a pinned neighbourhood is constant along the transverse
 variation. The second derivative argument replaces a specialization

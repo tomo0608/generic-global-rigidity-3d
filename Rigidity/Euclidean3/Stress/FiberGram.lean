@@ -1,5 +1,10 @@
-import Rigidity.Euclidean3.Stress.FiberSlice
-import Rigidity.Euclidean3.Covers.Crossing
+module
+
+public import Rigidity.Euclidean3.Stress.FiberSlice
+public import Rigidity.Euclidean3.Covers.Crossing
+
+@[expose] public section
+
 noncomputable section
 open Finset Matrix Filter Topology
 open scoped Classical

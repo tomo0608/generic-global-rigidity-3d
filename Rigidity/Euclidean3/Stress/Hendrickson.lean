@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Elimination.Connectivity
-import Rigidity.Euclidean3.LocalRigidity.Circuit
+module
+
+public import Rigidity.Euclidean3.Elimination.Connectivity
+public import Rigidity.Euclidean3.LocalRigidity.Circuit
+
+@[expose] public section
 
 /-! Derive Hendrickson's redundant rigidity conclusion from two independent
 stress results. If one stress uses an edge it supplies a row dependence.

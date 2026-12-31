@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Stress.Conic
+module
+
+public import Rigidity.Euclidean3.Stress.Conic
+
+@[expose] public section
 
 /-! CGT, Theorem 2.10 in dimension three. We start from a maximum-rank
 stress, deform its bilinear form, then continue the new stress in a

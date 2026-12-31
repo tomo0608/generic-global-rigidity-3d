@@ -1,8 +1,12 @@
-import Rigidity.Euclidean3.LocalRigidity.RankAxioms
-import Mathlib.FieldTheory.Differential.Basic
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.Algebra.DualNumber
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.RankAxioms
+public import Mathlib.FieldTheory.Differential.Basic
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.Algebra.DualNumber
+
+@[expose] public section
 
 /-! Differentiate a finite list of polynomial identities at a generic real
 tuple. Only the finitely many competitor coordinates have to be adjoined
@@ -31,13 +35,16 @@ lemma rational_derivation (ι : Type) (w : ι → ℚ) (K : Type) [Field K]
   let g : P →+* TrivSqZeroExt K K :=
     eval₂Hom ((TrivSqZeroExt.inlHom K K).comp (j.comp C))
       (fun i => (j (X i), (w i : K)))
+  have gx (i : ι) : g (X i) = (j (X i), (w i : K)) :=
+    MvPolynomial.eval₂Hom_X' ((TrivSqZeroExt.inlHom K K).comp (j.comp C))
+      (fun k => (j (X k), (w k : K))) i
   let π := (TrivSqZeroExt.fstHom K K K).toRingHom
   have first : π.comp g = j := by
     apply MvPolynomial.ringHom_ext
     · exact fun r => DFunLike.congr_fun (RingHom.ext_rat ((π.comp g).comp C) (j.comp C)) r
     intro i
     change (g (X i)).fst = _
-    unfold g; rw [eval₂Hom_X']; rfl
+    rw [gx]; rfl
   have units (y : nonZeroDivisors P) : IsUnit (g y.val) := by
     rw [TrivSqZeroExt.isUnit_iff_isUnit_fst]
     change IsUnit ((π.comp g) y.val)
@@ -55,7 +62,7 @@ lemma rational_derivation (ι : Type) (w : ι → ℚ) (K : Type) [Field K]
   refine ⟨⟨D⟩,fun i => ?_⟩
   change D (j (X i)) = _
   rw [hD,show G (j (X i)) = g (X i) from IsLocalization.lift_eq units (X i)]
-  unfold g; rw [eval₂Hom_X']; rfl
+  rw [gx]; rfl
 
 
 lemma independent_derivation {ι : Type} {x : ι → ℝ} (ind : AlgebraicIndependent ℚ x)

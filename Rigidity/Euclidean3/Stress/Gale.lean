@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.LocalRigidity.RankTransfer
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.RankTransfer
+
+@[expose] public section
 
 /-! Factor a maximal stress using a basis of its column space.
 Every collection of at most |V| - 4 active rows is independent. -/

@@ -1,4 +1,9 @@
-import Rigidity.Separation
+module
+
+public import Rigidity.Separation
+
+@[expose] public section
+
 open Filter Topology Set Function
 namespace Rigidity
 noncomputable section
@@ -86,7 +91,7 @@ theorem MultiAffine.unique_shifts (h : MultiAffine P) {s : ℝ}
     obtain ⟨hz, hd⟩ := fractional_split hs (af 0) ((af 0).sub (af 1)) rel
     apply ih (S.erase i) (Finset.erase_ssubset hi) c lower
     have lim : Tendsto (fun t : ℝ => t - c) (𝓝 c) (𝓝 0) := by
-      simpa using (continuousAt_id (x := c)).sub (continuousAt_const (y := c)) |>.tendsto
+      simpa [Pi.sub_def, id] using (continuousAt_id (x := c)).sub (continuousAt_const (y := c)) |>.tendsto
     filter_upwards [lim.eventually hz, lim.eventually hd] with t z d
     let u := fun j => if j ∈ S.erase i then (t - r j)^s else a j
     have up (v : ℝ) : P (update u i v) = F v (t-c) := by

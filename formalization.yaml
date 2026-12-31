@@ -1,0 +1,134 @@
+version: "v0.4"
+project:
+  name: Generic global rigidity in three dimensions
+  description: >-
+    When do edge lengths determine a generic realization of a finite simple
+    graph in Euclidean three-space up to isometry? We characterize these graphs
+    by redundant rigidity of every torso on at least five vertices, together
+    with 4-connectivity and the exclusion of K₅,₅. An equivalent test uses
+    thin, shellable covers. For 5-connected graphs, K₅,₅ is the only
+    redundantly rigid exception. Graphs of order at most four are handled by
+    completeness. The decision tree uses at most 1 + n(n−1)/2 + n(n+6)
+    rigidity rank queries.
+  authors: ["Tomohiro Sugiyama"]
+  responsible_maintainers: ["Tomohiro Sugiyama"]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO, math.MG]
+  msc2020: ["52C25", "05C40"]
+sources:
+  - title: Generic global rigidity in three dimensions
+    authors: ["Tomohiro Sugiyama"]
+    type: preprint
+    id: "https://hexagonmath.org/2612.12163v1"
+    location: "Hexagon 2612.12163v1, 30 December 2026. Theorems 1, 18, 19, Section 10 and pp. 56–57."
+    relationship: formalizes
+    license: "HEX 1.0 (https://hexagonmath.org/licenses/nonexclusive-distrib/1.0/)"
+    note: >-
+      The paper presents the author's results together with their Lean proofs.
+      Its reproducibility section fixes the earlier Lean 4.19.0 snapshot.
+  - title: "Rigidity of graphs and frameworks: A matroid theoretic approach"
+    authors: ["J. Cruickshank", "B. Jackson", "T. Jordán", "S.-i. Tanigawa"]
+    id: "https://arxiv.org/abs/2508.11636"
+    location: "Conjecture 4.9, discussed in Section 11 of the Hexagon paper"
+    relationship: background
+    note: "Origin of the cover question. The compared theorem uses the block sizes in Sugiyama's Theorem 19."
+  - title: "A proof of Graver’s maximality conjecture"
+    authors: ["B. Jackson", "S.-i. Tanigawa"]
+    id: "https://arxiv.org/abs/2612.32313"
+    location: "Theorems 1.1, 1.2 and 4.4"
+    relationship: formalizes
+    note: "Supporting local rigidity results proved internally, including the five-neighbour argument."
+  - title: "Abstract 3-rigidity and bivariate C¹₂-splines II: Combinatorial characterization"
+    authors: ["K. Clinch", "B. Jackson", "S.-i. Tanigawa"]
+    location: "Discrete Analysis 2022:3, Theorems 4.5 and 6.3. Reference [2] of the preprint."
+    relationship: formalizes
+    note: "Supporting cofactor results cjt45 and cjt63."
+  - title: "Generically globally rigid graphs have generic universally rigid frameworks"
+    authors: ["R. Connelly", "S. J. Gortler", "L. Theran"]
+    id: "https://arxiv.org/abs/1604.07475"
+    location: "Theorem 2.10, reference [5] of the preprint."
+    relationship: formalizes
+    note: "The dimension-three argument uses cgt210, derived from stress necessity."
+  - title: "Characterizing generic global rigidity"
+    authors: ["S. J. Gortler", "A. D. Healy", "D. P. Thurston"]
+    location: "American Journal of Mathematics 132 (2010), 897–939. Reference [10] of the preprint."
+    relationship: formalizes
+    note: "Stress necessity in dimension three, proved internally as GHT.necessity."
+related_formalizations:
+  - id: "https://github.com/tomo0608/generic-global-rigidity-3d/tree/84601d0662a757d2f26639485e97550657971f54"
+    relationship: builds-on
+    note: "Original development distributed with v1. The registration branch ports these sources and adds independent statements."
+status:
+  scope: >-
+    The comparison covers Theorems 1, 18 and 19 for all finite simple graphs
+    on labelled vertices in dimension three and the rank-oracle decision tree
+    of Section 10. The original proofs and the four
+    theorem applications have been checked on Lean 4.19.0. The registration branch
+    builds with Lean 4.37.1. The implementation with the verified rank routine is
+    checked separately in the paper snapshot. The bit
+    cost of one rank computation, the higher-dimensional extension of Theorem
+    17 and Section 12 are outside this claim. Conjecture 20 remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: Codex
+      tool_setup: >-
+        Developed arguments, examples and counterexamples, wrote the Lean
+        formalization and Python checks, and assisted with literature,
+        exposition and the formulation of Conjecture 20.
+    - method: agent
+      models: ["Anthropic Claude"]
+      tool_setup: "Reviewed mathematics and exposition alongside separate Codex reviews."
+    - method: agent
+      framework: Codex
+      tool_setup: "Adapted sources, prepared the Comparator statements and registration record, and ran local checks."
+  notes: >-
+    Sugiyama set the questions, challenged arguments, identified gaps,
+    requested revisions and selected the results. See the disclosure on p. 57
+    and the README at the original commit. Cost and elapsed effort are unreported.
+fidelity:
+  divergences: >-
+    Labels are Fin n. Only the initial placement is generic. Global uses the
+    exponent 2 on three coordinates. The torso is restricted to its active
+    vertices for rank. Theorems 1 and 19 include the paper's completeness
+    case for n ≤ 4. Theorem 19 moves the K₅,₅ exclusion into the right-hand
+    side and uses blocks of size at least five. All pairs, including nonedges,
+    contribute to the repetition penalty. Theorem 18 specializes the active
+    set to all labels. The algorithm uses the true rank oracle for correctness
+    and bounds calls for every reply function. No extra literature hypotheses
+    are supplied.
+review:
+  status: self-assessed
+  reviewers: ["Separate Codex agents", "Anthropic Claude"]
+  notes: >-
+    The author compared the main definitions with Lean and examined the proof
+    structure. Individual steps did not all receive independent human review.
+    The named systems reviewed the mathematics and exposition of the paper.
+    The port has a separate local build and axiom check for the four declarations.
+    No independent human or Palomar approval is claimed.
+alignment:
+  namespace: GlobalRigidity3D
+  statements:
+    - source: "Theorem 1"
+      lean: GlobalRigidity3D.torso
+      module: Solution
+      note: "Rigidity.E3.global_iff_torsos, including the original graph as a torso."
+    - source: "Theorem 18"
+      lean: GlobalRigidity3D.five_connected
+      module: Solution
+      note: "Rigidity.E3.fiveConnected at univ, via Rigidity.E3.ggr_univ."
+    - source: "Theorem 19"
+      lean: GlobalRigidity3D.cover
+      module: Solution
+      note: "Rigidity.E3.global_iff_cover, including the equality condition."
+    - source: "Section 10"
+      lean: GlobalRigidity3D.quadratic_queries
+      module: Solution
+      note: "Rigidity.E3.quadratic_queries. The bound counts individual ranks in each batch."

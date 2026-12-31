@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.Piecewise
+module
+
+public import Rigidity.Euclidean3.Geometry.Piecewise
+
+@[expose] public section
 
 /-! Hinge count with the distinguished nine-set placed first.
 Charge an extra repeated pair only when it brings a fresh vertex of Y. -/

@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.LocalRigidity.Circuit
-import Rigidity.Converse
+module
+
+public import Rigidity.Euclidean3.LocalRigidity.Circuit
+public import Rigidity.Converse
+
+@[expose] public section
 
 /-! Generic global rigidity implies ordinary local rigidity, independently
 of the stress existence results. We first compute the rank of a clique. -/
@@ -27,7 +31,7 @@ lemma clique_growth (hp : AlgebraicGeneric p) (xs : X ⊆ V) (hv : v ∈ X)
   let W := LinearMap.range f
   have dim : Module.finrank ℝ W = 3 := by
     rw [show W = _ from rfl,LinearMap.finrank_range_of_inj
-      (show Function.Injective f from Pi.single_injective (fun _ : Fin n => Point 3) v)]
+      (show Function.Injective f from Pi.single_injective (M := fun _ : Fin n => Point 3) v)]
     simp [Point]
   have sub : F ⊔ W ≤ H := by
     refine sup_le (flex_anti (pairs_mono (erase_subset v X)) (pairs_mono xs)) ?_

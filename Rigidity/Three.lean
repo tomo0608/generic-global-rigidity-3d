@@ -1,5 +1,10 @@
-import Rigidity.Explicit
-import Rigidity.FourCut
+module
+
+public import Rigidity.FiniteExtrema
+public import Rigidity.Explicit
+public import Rigidity.FourCut
+
+@[expose] public section
 
 open Finset Function Filter
 open scoped Classical
@@ -38,7 +43,7 @@ theorem obstruction_three (hm : 2 ≤ m) (hx : AlgebraicGeneric x)
     intro r
     obtain ⟨u,hu⟩ := ok r
     exact ⟨u,funext fun e => hu e (in_inside.mpr ⟨mem_univ _,mem_univ _⟩)⟩
-  obtain ⟨S,fail,minimal⟩ := Set.Finite.exists_minimal_wrt id {A | ¬ P A}
+  obtain ⟨S,fail,minimal⟩ := Rigidity.minimal_in {A | ¬ P A}
     (Set.toFinite _) ⟨univ,b⟩
   have smaller (A) (lt : A ⊂ S) : P A := by
     by_contra no

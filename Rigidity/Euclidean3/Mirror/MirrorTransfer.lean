@@ -1,5 +1,9 @@
-import Rigidity.Euclidean3.Mirror.MirrorFrame
-import Rigidity.Euclidean3.Stress.GenericStress
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorFrame
+public import Rigidity.Euclidean3.Stress.GenericStress
+
+@[expose] public section
 
 /-! Rational transport of the stationary plane. The generator is
 first projected to the coordinate field. Its derivative need not be

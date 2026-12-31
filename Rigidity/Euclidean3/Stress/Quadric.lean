@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Geometry.AffineStar
+module
+
+public import Rigidity.Euclidean3.Geometry.AffineStar
+
+@[expose] public section
 
 /-! Orthogonality at ten generic homogeneous points forces skewness. -/
 noncomputable section
@@ -15,7 +19,7 @@ lemma symTerms_zero {M : Mat4} (h : symTerms M = 0) : Mᵀ = -M := by
   have e : ∀ i, symTerms M i = 0 := fun i => congrFun h i
   simp [symTerms,Fin.forall_fin_succ] at e
   ext i j
-  rw [transpose_apply,neg_apply]
+  change M j i = -M i j
   fin_cases i <;> fin_cases j <;> linarith! only [e]
 
 lemma paired_terms (M : Mat4) (p : Config n 3) (f : Fin 10 → Fin n) (i : Fin 10) :

@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorFlex
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorFlex
+
+@[expose] public section
 
 /-! Two derivations through the aligned realization. Each holds one
 deletion fixed and gives a nonzero pinned flex at the other deletion.

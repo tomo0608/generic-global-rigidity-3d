@@ -1,4 +1,8 @@
-import Rigidity.Euclidean3.Mirror.MirrorMetric
+module
+
+public import Rigidity.Euclidean3.Mirror.MirrorMetric
+
+@[expose] public section
 
 /-! A frame carries the fixed triangle and the additional closed pairs
 used to normalize the derivative. Scaling the points and the generator
